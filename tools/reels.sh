@@ -11,7 +11,7 @@
 set -uo pipefail
 BURA=$(cd "$(dirname "$0")/.." && pwd)
 source "$BURA/tools/anahtar.sh"
-SES_ID=fwRD2e4Vs09ZX7vfRCka
+SES_ID=${SES_ID:-tILIOdKERNNbBHVEXk7I}  # 23 Kas: yeni hesap, kütüphane sesi Hasan Yasin (eski klon fwRD2e4Vs09ZX7vfRCka kapalı hesapta)
 KARAKTER_TAVAN=1000
 bugun() { TZ=Europe/Istanbul date +%F; }
 kok() { echo "${REELS_KOK:-$BURA/kosular}/${1:-$(bugun)}-reels"; }  # REELS_KOK: gece betiği worktree'den ana kosular/ klasörünü gösterir

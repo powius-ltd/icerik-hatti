@@ -27,6 +27,8 @@ export async function brollUygula(fis: Fis, planSonucu: PlanSonucu, ayar: BrollA
     if (acik) throw new Error("Fişte broll: seçimi var ama hesapta broll ayarı yok (config/hesaplar/<hesap>.json).");
     return bos;
   }
+  // Her sahne açıkça "yok" diyorsa klasöre hiç bakma (23 Kas: b-roll klasörü silinince b-roll'süz fişler de duruyordu).
+  if (fis.sahneler.every((s) => s.broll === "yok")) return bos;
   const klipler = await kliplerBul(ayar, kosucu);
   const sahneler = planSonucu.plan.scenes.map((s, i) => ({ id: s.id, start: s.start, end: s.end, metin: fis.sahneler[i]!.metin, tur: fis.sahneler[i]!.tur, broll: fis.sahneler[i]!.cizim ? "yok" : fis.sahneler[i]!.broll }));
   const atamalar = new Map(brollAta(fis.fis_id, sahneler, klipler).map((a) => [a.sahneId, a]));

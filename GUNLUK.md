@@ -18,6 +18,13 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-11-23
+- PARK (yönetici, kullanıcı sözü "bir süre bakmayacağız"): yeni üretim ve ücretli çağrı yok.
+- Bitti: model-mutfak videosu (hangi işe hangi Claude modeli) yeni ElevenLabs hesabında kütüphane sesi Hasan Yasin ile üretildi, gönderilmedi: `kosular/2026-11-23-reels/model-mutfak/final.mp4` (teslim kopyası var). b-roll klasörü silinince b-roll'süz fişler de duruyordu; düzeltildi, 446 test yeşil.
+- Kalan: video izleme + paylaşım onayı; 18:00 için CLAUDE.md konusu (resmî belge doğrulandı, fiş yok); emek yanılsaması kaynağı doğrulanamadı (yayıncı 403), kullanılmaz.
+- Karar gereken: ses klonu (eski hesapta 3 örnek var, yeni hesapta klon yok; kütüphane sesi şimdilik yeterli dendi) · yeni ElevenLabs hesabı Starter, ~5.700 karakter kaldı, sıfırlama ~30 Kas · eski AISCALE hesabı ödeme gecikmiş.
+- 17–22 Kas hiç gönderi çıkmadı (ElevenLabs ödeme hatası).
+
 ## 2026-11-15
 - 16 Kas zamanlandı: 12:00 premium-istem, 15:00 sonu-guzel (Kahneman 1993, %69 = 22/32 makaleden), 18:00 animasyon-teknik, 22:00 claude-ekip. Gün 4/4.
 - 16 Kas için 3 video üretildi (ucuz tarama 0,026 $ → kullanıcı seçimi): premium-istem (emilkowalski/skills), animasyon-teknik (gongnyang/awesome-ai-motion; kaynak depo adını vermiyordu, içerikle eşleştirildi), claude-ekip (affaan-m/ECC). 15:00 slotu boş. Zamanlama sabah izlemeden sonra.
@@ -203,3 +210,5 @@
 - 2026-10-31 | Apify taraması haftalık: aylık 5 $'ın 4 $'ı 4 haftaya bölünür (hafta 1 $, 1 $ yedek onayla), her hafta Claude + pazarlama + startup × TikTok + Instagram, tarama başına en çok 50 video, ilk 10 rapora; ek seçenekler kapalı | güncellik ve deneme bütçesi | kullanıcı
 - 2026-10-31 | Haftalık tarama 6 × 30 video (önceki 50'nin yerine); yalnız konu başına en iyi 5 video indirilir (haftada 15), önce ücretsiz yt-dlp, Apify yedek; hafta tavanı 1 $ | indirme en pahalı kalem, bütçeye sığması için | kullanıcı
 - 2026-11-05 | Gündüz tek Reels üretimi `reels-uret` skill'i ve `tools/reels.sh` ile yürür; konu seçimi ve paylaşım onayı kullanıcıda kalır | elle 4 tam turdan sonra; her yeni sohbet araçları baştan arıyordu | kullanıcı
+- 2026-11-23 | Ses klon olmak zorunda değil, hazır Türkçe kütüphane sesi (Hasan Yasin) kullanılabilir | yeni hesapta klon yok | kullanıcı
+- 2026-11-23 | Videoda repo/marka anılmaz; repo gerekiyorsa yalnız açıklamada, tercihen anlatım konusu | tekrar tekrar mention sorununu önlemek | kullanıcı
