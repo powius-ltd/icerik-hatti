@@ -21,6 +21,8 @@
 ## 2026-11-27
 - Park kalktı (kullanıcı "content üretmeye devam"). skill-yaz üretildi (kendi skill'ini yaz; yeni tasarım: her sahne büyük çizim, liste kartı yok), 39,8 sn, −14,2 LUFS; ses 571 karakter. İzleme + paylaşım onayı bekliyor: `kosular/2026-11-27-reels/skill-yaz/final.mp4`.
 - node_modules silinmişti (uret "tsx: not found" ile düştü); `npm ci` ile kuruldu, typecheck yeşil.
+- skill-yaz 16:42'de yayında (kullanıcı "pasla direkt"): https://www.instagram.com/reel/DgP0FVOBDlu/ · Zernio 6b0988e0423a1d3e9ad3d612.
+- claude-not (CLAUDE.md proje not defteri) üretildi, 42 sn, −14,3 LUFS; izleme + paylaşım onayı bekliyor. Sözlüğe CLAUDE.md → "Klad em di" eklendi. Gürlük kapısı −0,23 dBTP ile kapakta durdu (doğrusal loudnorm tepeyi indiremiyor); elle alimiter → −1,24 dBTP. Bekleyen: gurluk.ts'ye sınırlayıcı.
 - Not: model-mutfak (23 Kas, gönderilmedi) eski pahali-model ile aynı konu (model seçimi); yayınlarsak tekrar olur.
 
 ## 2026-11-23

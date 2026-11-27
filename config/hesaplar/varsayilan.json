@@ -94,6 +94,7 @@
     "settings": { "stability": 0.5, "similarityBoost": 0.9, "style": 0, "useSpeakerBoost": true, "speed": 1.2 },
     "usdPer1kChars": 0.3,
     "lexicon": [
+      { "display": "CLAUDE.md", "spoken": "Klad em di" },
       { "display": "OpenMontage", "spoken": "Opın Montaj" },
       { "display": "Claude", "spoken": "Klad" },
         { "display": "Code", "spoken": "Kod" },

@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: taslak
 # Kaynak (doğrulama 27 Kas): code.claude.com/docs/en/skills — "Create a SKILL.md file with instructions, and Claude adds it to its toolkit"; description "helps Claude decide when to load the skill automatically"; "a skill's body loads only when it's used, so long reference material costs almost nothing until you need it"; "/skill-name" ile elle çağrı. support.claude.com/en/articles/12512180 — "Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. This feature requires code execution to be enabled"; Settings > Capabilities; yükleme Customize > Skills. Konu kullanıcı seçimi (27 Kas); önceki fişlerde yalnız hazır skill tanıtıldı. Tasarım: büyük çizim, az kart (kullanıcı 27 Kas). Repo yok, CTA SEMİNER.
 sahneler:
