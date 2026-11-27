@@ -18,6 +18,11 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-11-27
+- Park kalktı (kullanıcı "content üretmeye devam"). skill-yaz üretildi (kendi skill'ini yaz; yeni tasarım: her sahne büyük çizim, liste kartı yok), 39,8 sn, −14,2 LUFS; ses 571 karakter. İzleme + paylaşım onayı bekliyor: `kosular/2026-11-27-reels/skill-yaz/final.mp4`.
+- node_modules silinmişti (uret "tsx: not found" ile düştü); `npm ci` ile kuruldu, typecheck yeşil.
+- Not: model-mutfak (23 Kas, gönderilmedi) eski pahali-model ile aynı konu (model seçimi); yayınlarsak tekrar olur.
+
 ## 2026-11-23
 - PARK (yönetici, kullanıcı sözü "bir süre bakmayacağız"): yeni üretim ve ücretli çağrı yok.
 - Bitti: model-mutfak videosu (hangi işe hangi Claude modeli) yeni ElevenLabs hesabında kütüphane sesi Hasan Yasin ile üretildi, gönderilmedi: `kosular/2026-11-23-reels/model-mutfak/final.mp4` (teslim kopyası var). b-roll klasörü silinince b-roll'süz fişler de duruyordu; düzeltildi, 446 test yeşil.
@@ -212,3 +217,4 @@
 - 2026-11-05 | Gündüz tek Reels üretimi `reels-uret` skill'i ve `tools/reels.sh` ile yürür; konu seçimi ve paylaşım onayı kullanıcıda kalır | elle 4 tam turdan sonra; her yeni sohbet araçları baştan arıyordu | kullanıcı
 - 2026-11-23 | Ses klon olmak zorunda değil, hazır Türkçe kütüphane sesi (Hasan Yasin) kullanılabilir | yeni hesapta klon yok | kullanıcı
 - 2026-11-23 | Videoda repo/marka anılmaz; repo gerekiyorsa yalnız açıklamada, tercihen anlatım konusu | tekrar tekrar mention sorununu önlemek | kullanıcı
+- 2026-11-27 | Reels tasarımı: liste kartı yerine sahne başına büyük çizim + tek cümle | kullanıcı "büyük çizim, az kart" seçti | kullanıcı
