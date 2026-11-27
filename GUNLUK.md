@@ -2,7 +2,9 @@
 
 ## Bekleyen
 - Düzelt: `tools/gece-12.sh` gece yarısından sonra kuyruğa girince GUN "yarın"a kayıyor; gece kuyruğu komutu `GUN=<yayın günü>` ile verilmeli ya da betik 07:00 öncesini "bugün" saymalı (11 Kas iht-16 hatası).
-- Yarının ilk işi: Batu'nun 10 videosundan (Drive BATU YENİ ADS, kopya `/home/dev/teslim/icerik-hatti/batu-yeni-ads/`) kullanıcı izleyip seçecek; 12:00 ve 18:00'e Zernio ile zamanla. A06 ("günde 5.000 şirket sahibi" iddiası) sıraya girmez. 12 Kas'ta hiç gönderi çıkmadı.
+- Yarının ilk işi: claude-not'u kullanıcı izlesin → paylaşım onayı + saat (`bash tools/reels.sh paylas claude-not <SS:DD|simdi> 2026-11-27`, önce fişte paylasim_onay: evet); sonra yeni konu (aday: yeni sohbet aç / kota, Zeigarnik etkisi).
+- Düzelt: `src/uret/render/gurluk.ts` doğrusal loudnorm tepeyi −1 dBTP'ye indiremeyince uret kapak öncesi düşüyor (27 Kas claude-not −0,23 dBTP); normalize'dan önce alimiter ekle + test.
+- Karar: model-mutfak (23 Kas, gönderilmedi) eski pahali-model ile aynı konu; atılsın mı?
 - Sonraki paket (yönetici denetimi 12 Kas): GOREVLER.md'ye denetim maddesi, Sigorta ve verify bölümü ekle; IHT-16'da denetim yalnız RAPOR'daydı.
 - Karar (sabah sor): bizim 15:00/22:00 slotları için 13–15 Kas konuları (fiş yok; 28 konuluk takvim onaylanmadı).
 - Sosyal kanıt (park, 16:00): kullanıcı elindeki indirilmiş Shorts/Reels'i `/home/dev/gelen/icerik-hatti/sosyal-kanit/`e atacak; sonra tarama listesi (kişi, güçlü cümle, süre) ve ne üretileceği konuşulur. Sunucudan YouTube indirme hâlâ "bot" engelli (4 Kas, 4 istemci denendi); yeni video gerekirse laptoptan yt-dlp (girişsiz, 5–15 sn bekleme) ya da kullanıcının sitesi.
@@ -19,11 +21,11 @@
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
 ## 2026-11-27
-- Park kalktı (kullanıcı "content üretmeye devam"). skill-yaz üretildi (kendi skill'ini yaz; yeni tasarım: her sahne büyük çizim, liste kartı yok), 39,8 sn, −14,2 LUFS; ses 571 karakter. İzleme + paylaşım onayı bekliyor: `kosular/2026-11-27-reels/skill-yaz/final.mp4`.
-- node_modules silinmişti (uret "tsx: not found" ile düştü); `npm ci` ile kuruldu, typecheck yeşil.
-- skill-yaz 16:42'de yayında (kullanıcı "pasla direkt"): https://www.instagram.com/reel/DgP0FVOBDlu/ · Zernio 6b0988e0423a1d3e9ad3d612.
-- claude-not (CLAUDE.md proje not defteri) üretildi, 42 sn, −14,3 LUFS; izleme + paylaşım onayı bekliyor. Sözlüğe CLAUDE.md → "Klad em di" eklendi. Gürlük kapısı −0,23 dBTP ile kapakta durdu (doğrusal loudnorm tepeyi indiremiyor); elle alimiter → −1,24 dBTP. Bekleyen: gurluk.ts'ye sınırlayıcı.
-- Not: model-mutfak (23 Kas, gönderilmedi) eski pahali-model ile aynı konu (model seçimi); yayınlarsak tekrar olur.
+- Park kalktı (kullanıcı "content üretmeye devam"); tasarım kararı: sahne başına büyük çizim, liste kartı yok · a852c2d
+- skill-yaz (kendi skill'ini yaz) 16:42'de yayında: https://www.instagram.com/reel/DgP0FVOBDlu/ · Zernio 6b0988e0423a1d3e9ad3d612 · a852c2d
+- claude-not (CLAUDE.md) üretildi, 42 sn, −14,3 LUFS, −1,24 dBTP (elle sınırlayıcı); teslimde, paylaşım onayı bekliyor; sözlüğe CLAUDE.md → "Klad em di" · 8000ec8
+- node_modules silinmişti ("tsx: not found"); `npm ci` ile kuruldu, typecheck yeşil (repo dışı).
+- Ses: bugün 1.140 karakter (~0,18 $); yeni hesapta ~4.500 karakter kaldı, sıfırlama ~30 Kas.
 
 ## 2026-11-23
 - PARK (yönetici, kullanıcı sözü "bir süre bakmayacağız"): yeni üretim ve ücretli çağrı yok.
