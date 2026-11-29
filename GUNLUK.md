@@ -24,7 +24,7 @@
 - claude-not bugün 12:00'ye zamanlandı (kullanıcı) · Zernio 6b0bdf52755e81a1f31cb326; koşu klasörü 2026-11-29-reels'e taşındı (paylas saati klasör gününden alıyor). model-mutfak yedekte bekler (kullanıcı: "sıkışırsak atarız").
 - Organik durum raporu: `docs/analitik/2026-11-29-durum.md` (keşfe çıkan = kopyala-kullan + görsel sonuç; soyut anlatım 120–170; 22:00 ölü; ilk 3 sn kaybı).
 - IHT-17 hareketli koyu şablon (kullanıcı "şablon yap"): `hareket:` alanı, 5 kalıp (kanca, satirlar, istem, dev, kapanis), 460 test yeşil; claude-not-h ile önizleme (ses önbellekten, ücretsiz): `/home/dev/teslim/icerik-hatti/2026-11-29-reels/claude-not-h.mp4`. Tasarım denemeleri `docs/tasarim/2026-11-29-mockup/`.
-- Yeni şablonla 3 kopyala-kullan videosu (kullanıcı seçimi): musteri-cevap, teklif-yaz hazır (34 sn, −14,2 LUFS, ≤ −1,1 dBTP elle sınırlayıcı), kanca-yaz agir kuyruğunda (ses üretildi). Ses ~1.430 karakter (~0,21 $).
+- Yeni şablonla 3 kopyala-kullan videosu (kullanıcı seçimi): musteri-cevap, teklif-yaz hazır (34 sn, −14,2 LUFS, ≤ −1,1 dBTP elle sınırlayıcı), kanca-yaz da hazır (agir --ram 4 kuyrukta 57 dk takıldı: boş RAM 5 GB < 4+2; --ram 3 ile koştu). Ses ~1.430 karakter (~0,21 $).
 - Ses tepesi kapısı yine düştü (−0,23 dBTP); elle alimiter. Kalıcı düzeltme Bekleyen'de.
 - Okunuş örnekleri (Klad / Klod / Claude, ~100 karakter): `/home/dev/teslim/icerik-hatti/okunus-ornek/`.
 
