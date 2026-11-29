@@ -1,0 +1,14 @@
+@font-face{font-family:Poppins;src:url(../../../assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Poppins;src:url(../../../assets/fonts/Poppins-Bold.ttf);font-weight:600 700}
+@font-face{font-family:Serif;src:url(../../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Mono;src:url(../../../assets/fonts/JetBrainsMono-Variable.ttf)}
+:root{--kagit:#F3EDE0;--mur:#101B33;--mavi:#2F86E8;--koyu:#1B5FB5;--ak:#FFFFFF;--gri:#C9C2B2;--ten:#E9B48C;--bg-dark:#0F1218;--win:#171C26;--row:#232A38;--fg:#F4F6FA;--muted:#98A4BA;--accent:#4DA3FF}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Poppins;font-weight:800;position:relative}
+i{font-family:Serif;font-weight:400;font-style:italic}
+.marka{position:absolute;left:65px;top:150px;font-size:26px;letter-spacing:6px;font-weight:700}
+.marka:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mavi);margin-right:12px;vertical-align:middle}
+.alt{position:absolute;left:50%;transform:translateX(-50%);top:1480px;background:var(--ak);color:var(--mur);font-size:46px;padding:10px 28px;border-radius:14px;box-shadow:0 6px 0 var(--mur);white-space:nowrap}
+.alt b{color:var(--mavi)}
+.guv{position:absolute;inset:0;pointer-events:none;outline:2px dashed rgba(255,0,0,.0)}
