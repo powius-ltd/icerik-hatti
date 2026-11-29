@@ -227,3 +227,4 @@
 - 2026-11-23 | Ses klon olmak zorunda değil, hazır Türkçe kütüphane sesi (Hasan Yasin) kullanılabilir | yeni hesapta klon yok | kullanıcı
 - 2026-11-23 | Videoda repo/marka anılmaz; repo gerekiyorsa yalnız açıklamada, tercihen anlatım konusu | tekrar tekrar mention sorununu önlemek | kullanıcı
 - 2026-11-27 | Reels tasarımı: liste kartı yerine sahne başına büyük çizim + tek cümle | kullanıcı "büyük çizim, az kart" seçti | kullanıcı
+- 2026-11-29 | Claude okunuşu "Klad" kalır (Klod ve İngilizce okunuş da dinlendi) | kullanıcı örnekleri dinleyip seçti | kullanıcı
