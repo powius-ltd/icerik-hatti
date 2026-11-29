@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: taslak
 # Kaynak (doğrulama 27 Kas): code.claude.com/docs/en/memory — "Claude reads them at the start of every session"; proje ./CLAUDE.md "Team members via source control", ~/.claude/CLAUDE.md "Only you (all projects)"; "Run /init to generate a starting CLAUDE.md automatically"; "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence"; "Use 2-space indentation" instead of "Format code properly" (somut örnek; videodaki örnek bizim uyarlamamız); "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration." Konu kullanıcı seçimi 27 Kas. Komut ekranda yok, yalnız açıklamada. Repo yok, CTA SEMİNER.
 sahneler:

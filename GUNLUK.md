@@ -2,9 +2,9 @@
 
 ## Bekleyen
 - Düzelt: `tools/gece-12.sh` gece yarısından sonra kuyruğa girince GUN "yarın"a kayıyor; gece kuyruğu komutu `GUN=<yayın günü>` ile verilmeli ya da betik 07:00 öncesini "bugün" saymalı (11 Kas iht-16 hatası).
-- Yarının ilk işi: claude-not'u kullanıcı izlesin → paylaşım onayı + saat (`bash tools/reels.sh paylas claude-not <SS:DD|simdi> 2026-11-27`, önce fişte paylasim_onay: evet); sonra yeni konu (aday: yeni sohbet aç / kota, Zeigarnik etkisi).
+- Sıradaki: okunuş seçimi (Klad/Klod/Claude) + tasarım yönü (ilk kare sonuç, 25–30 sn) kullanıcı kararı; sonra hafta videoları (günde 1, 12:00/18:00).
 - Düzelt: `src/uret/render/gurluk.ts` doğrusal loudnorm tepeyi −1 dBTP'ye indiremeyince uret kapak öncesi düşüyor (27 Kas claude-not −0,23 dBTP); normalize'dan önce alimiter ekle + test.
-- Karar: model-mutfak (23 Kas, gönderilmedi) eski pahali-model ile aynı konu; atılsın mı?
+- model-mutfak yedek (29 Kas kararı): boş gün olursa atılır.
 - Sonraki paket (yönetici denetimi 12 Kas): GOREVLER.md'ye denetim maddesi, Sigorta ve verify bölümü ekle; IHT-16'da denetim yalnız RAPOR'daydı.
 - Karar (sabah sor): bizim 15:00/22:00 slotları için 13–15 Kas konuları (fiş yok; 28 konuluk takvim onaylanmadı).
 - Sosyal kanıt (park, 16:00): kullanıcı elindeki indirilmiş Shorts/Reels'i `/home/dev/gelen/icerik-hatti/sosyal-kanit/`e atacak; sonra tarama listesi (kişi, güçlü cümle, süre) ve ne üretileceği konuşulur. Sunucudan YouTube indirme hâlâ "bot" engelli (4 Kas, 4 istemci denendi); yeni video gerekirse laptoptan yt-dlp (girişsiz, 5–15 sn bekleme) ya da kullanıcının sitesi.
@@ -19,6 +19,11 @@
 - rclone ortak client_id 2026'da kapanıyor: kendi Google client_id'si (~10 dk).
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
+
+## 2026-11-29
+- claude-not bugün 12:00'ye zamanlandı (kullanıcı) · Zernio 6b0bdf52755e81a1f31cb326; koşu klasörü 2026-11-29-reels'e taşındı (paylas saati klasör gününden alıyor). model-mutfak yedekte bekler (kullanıcı: "sıkışırsak atarız").
+- Organik durum raporu: `docs/analitik/2026-11-29-durum.md` (keşfe çıkan = kopyala-kullan + görsel sonuç; soyut anlatım 120–170; 22:00 ölü; ilk 3 sn kaybı).
+- Okunuş örnekleri (Klad / Klod / Claude, ~100 karakter): `/home/dev/teslim/icerik-hatti/okunus-ornek/`.
 
 ## 2026-11-27
 - Park kalktı (kullanıcı "content üretmeye devam"); tasarım kararı: sahne başına büyük çizim, liste kartı yok · a852c2d
