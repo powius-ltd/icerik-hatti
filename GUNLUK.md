@@ -23,6 +23,8 @@
 ## 2026-11-29
 - claude-not bugün 12:00'ye zamanlandı (kullanıcı) · Zernio 6b0bdf52755e81a1f31cb326; koşu klasörü 2026-11-29-reels'e taşındı (paylas saati klasör gününden alıyor). model-mutfak yedekte bekler (kullanıcı: "sıkışırsak atarız").
 - Organik durum raporu: `docs/analitik/2026-11-29-durum.md` (keşfe çıkan = kopyala-kullan + görsel sonuç; soyut anlatım 120–170; 22:00 ölü; ilk 3 sn kaybı).
+- IHT-17 hareketli koyu şablon (kullanıcı "şablon yap"): `hareket:` alanı, 5 kalıp (kanca, satirlar, istem, dev, kapanis), 460 test yeşil; claude-not-h ile önizleme (ses önbellekten, ücretsiz): `/home/dev/teslim/icerik-hatti/2026-11-29-reels/claude-not-h.mp4`. Tasarım denemeleri `docs/tasarim/2026-11-29-mockup/`.
+- Ses tepesi kapısı yine düştü (−0,23 dBTP); elle alimiter. Kalıcı düzeltme Bekleyen'de.
 - Okunuş örnekleri (Klad / Klod / Claude, ~100 karakter): `/home/dev/teslim/icerik-hatti/okunus-ornek/`.
 
 ## 2026-11-27

@@ -66,7 +66,7 @@ export function planKur(fis: Fis, sozler: readonly KonusKelime[], sureSn: number
     const a = araliklar[i]!;
     const yon = etkinYon(s, fis.gorsel_yon);
     const baglam = { sira: i + 1, toplam: fis.sahneler.length };
-    const secim: KalipSecimi = s.sablon ? { template: "sablon", kind: "motion", params: { ...s.sablon, ilk: a.ilk }, neden: `şablon: ${s.sablon.kalip}` } : s.cizim ? cizimEsle(s, s.cizim) : yon === "karma" ? karmaEsle(karmaDizi[i]!, s, a, baglam) : yonEsle(yon, s, a, baglam);
+    const secim: KalipSecimi = s.hareket ? { template: "hareketli", kind: "motion", params: { ...s.hareket, ilk: a.ilk }, neden: `hareketli: ${s.hareket.kalip}` } : s.sablon ? { template: "sablon", kind: "motion", params: { ...s.sablon, ilk: a.ilk }, neden: `şablon: ${s.sablon.kalip}` } : s.cizim ? cizimEsle(s, s.cizim) : yon === "karma" ? karmaEsle(karmaDizi[i]!, s, a, baglam) : yonEsle(yon, s, a, baglam);
     emphasis.push(...vurgular(s.ekranYazisi, kelimeler(s.metin), a.ilk));
     kalipler.push({ no: s.no, yon: etkinYon(s, fis.gorsel_yon) ?? "eski", template: secim.template, neden: secim.neden });
     const { start, end } = sinirlar[i]!;

@@ -29,6 +29,7 @@
     "sablon-zemin-acik": "#E8EEF6",
     "sablon-izgara-acik": "rgba(47,134,232,.17)",
     "sablon-izgara-mavi": "rgba(255,255,255,.16)",
+    "hareket-izgara": "rgba(255,255,255,.035)",
     "sablon-cizgi": "#C9C2B2",
     "sablon-soluk": "#59647A",
     "font-vurgu": "InstrumentSerif,serif",

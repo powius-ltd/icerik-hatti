@@ -2,6 +2,7 @@
 import { parse } from "yaml";
 import { z } from "zod";
 import { sahneTuruSema } from "../ortak/tipler.ts";
+import { HareketSahne } from "../uret/render/hareketli.ts";
 import { SablonSahne } from "../uret/render/sablon.ts";
 
 export const kaynakSema = z.object({
@@ -38,6 +39,8 @@ export const fisSahneSema = z.object({
   cizimTam: z.boolean().optional(),
   /** Sabit şablon sahnesi; varsa kalıp `sablon` olur, yön, çizim ve b-roll atlanır. */
   sablon: SablonSahne.optional(),
+  /** Hareketli koyu şablon sahnesi (IHT-17); varsa kalıp `hareketli` olur, yön, çizim ve b-roll atlanır. */
+  hareket: HareketSahne.optional(),
   broll: z.string().regex(/^(?:(?:HK|BR)-\d+|yok)$/, "BR-12, HK-01 ya da yok olmalı").optional(),
 });
 export type FisSahne = z.infer<typeof fisSahneSema>;
