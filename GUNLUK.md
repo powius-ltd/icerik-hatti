@@ -2,7 +2,8 @@
 
 ## Bekleyen
 - Düzelt: `tools/gece-12.sh` gece yarısından sonra kuyruğa girince GUN "yarın"a kayıyor; gece kuyruğu komutu `GUN=<yayın günü>` ile verilmeli ya da betik 07:00 öncesini "bugün" saymalı (11 Kas iht-16 hatası).
-- Sıradaki: okunuş seçimi (Klad/Klod/Claude) + tasarım yönü (ilk kare sonuç, 25–30 sn) kullanıcı kararı; sonra hafta videoları (günde 1, 12:00/18:00).
+- Sıradaki: kanca-yaz hazır, yayınlanmadı (`kosular/2026-11-29-reels/kanca-yaz`, teslimde); kullanıcı saat verince paylaş. Yeni üretim için konu onayı gerekir.
+- Düzelt: gürlük kapısı düşünce uret fişe video/kapak yazmıyor, durum=hata bırakıyor; paylaşmadan önce fişte elle `video: final.mp4` + `kapak: kapak.png` gerekiyor (29 Kas üç kez).
 - Düzelt: `src/uret/render/gurluk.ts` doğrusal loudnorm tepeyi −1 dBTP'ye indiremeyince uret kapak öncesi düşüyor (27 Kas claude-not −0,23 dBTP); normalize'dan önce alimiter ekle + test.
 - model-mutfak yedek (29 Kas kararı): boş gün olursa atılır.
 - Sonraki paket (yönetici denetimi 12 Kas): GOREVLER.md'ye denetim maddesi, Sigorta ve verify bölümü ekle; IHT-16'da denetim yalnız RAPOR'daydı.
@@ -25,6 +26,7 @@
 - Organik durum raporu: `docs/analitik/2026-11-29-durum.md` (keşfe çıkan = kopyala-kullan + görsel sonuç; soyut anlatım 120–170; 22:00 ölü; ilk 3 sn kaybı).
 - IHT-17 hareketli koyu şablon (kullanıcı "şablon yap"): `hareket:` alanı, 5 kalıp (kanca, satirlar, istem, dev, kapanis), 460 test yeşil; claude-not-h ile önizleme (ses önbellekten, ücretsiz): `/home/dev/teslim/icerik-hatti/2026-11-29-reels/claude-not-h.mp4`. Tasarım denemeleri `docs/tasarim/2026-11-29-mockup/`.
 - Yeni şablonla 3 kopyala-kullan videosu (kullanıcı seçimi): musteri-cevap, teklif-yaz hazır (34 sn, −14,2 LUFS, ≤ −1,1 dBTP elle sınırlayıcı), kanca-yaz da hazır (agir --ram 4 kuyrukta 57 dk takıldı: boş RAM 5 GB < 4+2; --ram 3 ile koştu). Ses ~1.430 karakter (~0,21 $).
+- musteri-cevap ~15:2x'te yayında (kullanıcı "hemen"): https://www.instagram.com/reel/DgU0gexqeuG/ · Zernio 6b0c190c86f5abfdd649a553. teklif-yaz bugün 18:30'a zamanlandı · Zernio 6b0c194f7b002341026d7cc2. Bugün başka üretim yok (kullanıcı).
 - Ses tepesi kapısı yine düştü (−0,23 dBTP); elle alimiter. Kalıcı düzeltme Bekleyen'de.
 - Okunuş örnekleri (Klad / Klod / Claude, ~100 karakter): `/home/dev/teslim/icerik-hatti/okunus-ornek/`.
 

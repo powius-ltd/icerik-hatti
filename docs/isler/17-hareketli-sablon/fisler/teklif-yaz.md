@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: taslak
 # Konu kullanıcı seçimi 29 Kas (kopyala-kullan). Rakam/iddia yok; istem bizim. Repo yok, CTA SEMİNER.
 sahneler:
