@@ -3,7 +3,7 @@
 ## Bekleyen
 - Sabah 3 Ara: gece koşusu (`GUN=2026-12-03 … gece-12.sh takvim`) videolarını izle → kullanıcı "tamam" → 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem zamanla (`paylasim_onay: evet` + `reels.sh paylas <id> SS:DD 2026-12-03`); teslim `/home/dev/teslim/icerik-hatti/2026-12-03-dort-reels/`.
 - Düzelt (küçük): uret gürlük/kapak öncesi düşerse fişe video/kapak yazmıyor; sınırlayıcıdan sonra düşme beklenmiyor, olursa elle `video:`/`kapak:`.
-- Düzelt: `tools/gece-12.sh` gece yarısından sonra kuyruğa girince GUN "yarın"a kayıyor; gece kuyruğu komutu `GUN=<yayın günü>` ile verilmeli ya da betik 07:00 öncesini "bugün" saymalı (11 Kas iht-16 hatası).
+- Düzelt: `tools/gece-12.sh` gece yarısından sonra koşunca GUN "yarın"a kayıyor. `GUN=… agir …` biçimi İŞE YARAMAZ: agir kuyruk betiğine yalnız PATH'i yazıyor (2 Ara görüldü). Doğrusu `agir … -- env GUN=<gün> bash tools/gece-12.sh takvim`; kalıcısı betiğin 07:00 öncesini "bugün" sayması (11 Kas iht-16 hatası).
 - Sonraki paket (yönetici denetimi 12 Kas): GOREVLER.md'ye denetim maddesi, Sigorta ve verify bölümü ekle; IHT-16'da denetim yalnız RAPOR'daydı.
 - Karar (sabah sor): bizim 15:00/22:00 slotları için 13–15 Kas konuları (fiş yok; 28 konuluk takvim onaylanmadı).
 - Sosyal kanıt (park, 16:00): kullanıcı elindeki indirilmiş Shorts/Reels'i `/home/dev/gelen/icerik-hatti/sosyal-kanit/`e atacak; sonra tarama listesi (kişi, güçlü cümle, süre) ve ne üretileceği konuşulur. Sunucudan YouTube indirme hâlâ "bot" engelli (4 Kas, 4 istemci denendi); yeni video gerekirse laptoptan yt-dlp (girişsiz, 5–15 sn bekleme) ya da kullanıcının sitesi.
@@ -22,7 +22,7 @@
 ## 2026-12-02
 - Bugün 3 Reels zamanlandı (kullanıcı): 12:00 model-mutfak · Zernio 6b0fc3ff831e0a4cbe868045; 15:00 haftalik-rapor (yeni, kopyala-kullan, 36 sn, −14,4 LUFS, −1,6 dBTP elle sınırlayıcı, ses 506 karakter ~0,07 $) · Zernio 6b0fc601a229b03e1d28ca89; 18:00 kanca-yaz · Zernio 6b0fc402831e0a4cbe868065. Koşular `kosular/2026-12-02-reels/`e taşındı.
 - Ses tepesi kapısı yine düştü (−0,48 dBTP); elle alimiter. Kalıcı düzeltme: `gurluk.ts` doğrusal loudnorm sonrası alimiter (limit 0,8); iki gerçek ham videoda −1,64 / −1,46 dBTP, −14,3 LUFS; 461 test yeşil · c584f59.
-- 3 Ara fişleri yazıldı (kullanıcı konu seçimi, kopyala-kullan, hareketli şablon): 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem; takvim `docs/takvim/2026-H49.tsv`; gece worktree (`gece-iht-12`) main'e ileri sarıldı (eski koddaydı). Gece kuyruğu komutu yöneticiye bildirildi; ses ~1.500 karakter (~0,23 $).
+- 3 Ara fişleri yazıldı (kullanıcı konu seçimi, kopyala-kullan, hareketli şablon): 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem; takvim `docs/takvim/2026-H49.tsv`; gece worktree (`gece-iht-12`) main'e ileri sarıldı (eski koddaydı). Gece kuyruğunda (kullanıcı: yönetici yok, sen koy): agir id 1202-103626-20486, `env GUN=2026-12-03`; ses ~1.500 karakter (~0,23 $).
 
 ## 2026-11-29
 - claude-not bugün 12:00'ye zamanlandı (kullanıcı) · Zernio 6b0bdf52755e81a1f31cb326; koşu klasörü 2026-11-29-reels'e taşındı (paylas saati klasör gününden alıyor). model-mutfak yedekte bekler (kullanıcı: "sıkışırsak atarız").
