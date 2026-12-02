@@ -2,10 +2,8 @@
 
 ## Bekleyen
 - Düzelt: `tools/gece-12.sh` gece yarısından sonra kuyruğa girince GUN "yarın"a kayıyor; gece kuyruğu komutu `GUN=<yayın günü>` ile verilmeli ya da betik 07:00 öncesini "bugün" saymalı (11 Kas iht-16 hatası).
-- Sıradaki: kanca-yaz hazır, yayınlanmadı (`kosular/2026-11-29-reels/kanca-yaz`, teslimde); kullanıcı saat verince paylaş. Yeni üretim için konu onayı gerekir.
 - Düzelt: gürlük kapısı düşünce uret fişe video/kapak yazmıyor, durum=hata bırakıyor; paylaşmadan önce fişte elle `video: final.mp4` + `kapak: kapak.png` gerekiyor (29 Kas üç kez).
 - Düzelt: `src/uret/render/gurluk.ts` doğrusal loudnorm tepeyi −1 dBTP'ye indiremeyince uret kapak öncesi düşüyor (27 Kas claude-not −0,23 dBTP); normalize'dan önce alimiter ekle + test.
-- model-mutfak yedek (29 Kas kararı): boş gün olursa atılır.
 - Sonraki paket (yönetici denetimi 12 Kas): GOREVLER.md'ye denetim maddesi, Sigorta ve verify bölümü ekle; IHT-16'da denetim yalnız RAPOR'daydı.
 - Karar (sabah sor): bizim 15:00/22:00 slotları için 13–15 Kas konuları (fiş yok; 28 konuluk takvim onaylanmadı).
 - Sosyal kanıt (park, 16:00): kullanıcı elindeki indirilmiş Shorts/Reels'i `/home/dev/gelen/icerik-hatti/sosyal-kanit/`e atacak; sonra tarama listesi (kişi, güçlü cümle, süre) ve ne üretileceği konuşulur. Sunucudan YouTube indirme hâlâ "bot" engelli (4 Kas, 4 istemci denendi); yeni video gerekirse laptoptan yt-dlp (girişsiz, 5–15 sn bekleme) ya da kullanıcının sitesi.
@@ -20,6 +18,10 @@
 - rclone ortak client_id 2026'da kapanıyor: kendi Google client_id'si (~10 dk).
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
+
+## 2026-12-02
+- Bugün 3 Reels zamanlandı (kullanıcı): 12:00 model-mutfak · Zernio 6b0fc3ff831e0a4cbe868045; 15:00 haftalik-rapor (yeni, kopyala-kullan, 36 sn, −14,4 LUFS, −1,6 dBTP elle sınırlayıcı, ses 506 karakter ~0,07 $) · Zernio 6b0fc601a229b03e1d28ca89; 18:00 kanca-yaz · Zernio 6b0fc402831e0a4cbe868065. Koşular `kosular/2026-12-02-reels/`e taşındı.
+- Ses tepesi kapısı yine düştü (−0,48 dBTP); elle alimiter. Kalıcı düzeltme Bekleyen'de.
 
 ## 2026-11-29
 - claude-not bugün 12:00'ye zamanlandı (kullanıcı) · Zernio 6b0bdf52755e81a1f31cb326; koşu klasörü 2026-11-29-reels'e taşındı (paylas saati klasör gününden alıyor). model-mutfak yedekte bekler (kullanıcı: "sıkışırsak atarız").
