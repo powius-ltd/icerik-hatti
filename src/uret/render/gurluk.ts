@@ -43,9 +43,15 @@ export function parseLoudnorm(stderr: string): LoudnormStats {
 
 const measureFilter = (t: GurlukHedefi) => `loudnorm=I=${t.targetLufs}:TP=${t.truePeakDb}:LRA=${t.lra}:print_format=json`;
 
-/** İkinci geçiş: birinci geçişin ölçümüyle doğrusal loudnorm. */
+/** Tepe sınırlayıcı tavanı (doğrusal): −1,94 dB; gerçek tepe ~−1,6 dBTP'de kalır, gürlüğe etkisi ~0,1 LU (2 Ara ölçümü). */
+const LIMIT_DOGRUSAL = 0.8;
+
+/**
+ * İkinci geçiş: birinci geçişin ölçümüyle doğrusal loudnorm, ardından tepe sınırlayıcı.
+ * Doğrusal loudnorm tepeyi her zaman −1 dBTP'ye indiremiyor (27 Kas −0,23, 2 Ara −0,48 dBTP); sınırlayıcı bunu kapatır.
+ */
 export function normalizeFilter(t: GurlukHedefi, m: LoudnormStats): string {
-  return `loudnorm=I=${t.targetLufs}:TP=${t.truePeakDb}:LRA=${t.lra}:measured_I=${m.inputI}:measured_TP=${m.inputTp}:measured_LRA=${m.inputLra}:measured_thresh=${m.inputThresh}:offset=${m.targetOffset}:linear=true,aresample=${SAMPLE_RATE}`;
+  return `loudnorm=I=${t.targetLufs}:TP=${t.truePeakDb}:LRA=${t.lra}:measured_I=${m.inputI}:measured_TP=${m.inputTp}:measured_LRA=${m.inputLra}:measured_thresh=${m.inputThresh}:offset=${m.targetOffset}:linear=true,aresample=${SAMPLE_RATE},alimiter=limit=${LIMIT_DOGRUSAL}:level=false:attack=1:release=50`;
 }
 
 async function olc(yol: string, hedef: GurlukHedefi, kosucu: Kosucu): Promise<LoudnormStats> {
