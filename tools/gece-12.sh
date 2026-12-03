@@ -17,7 +17,7 @@ GUN=${GUN:-$(TZ=Europe/Istanbul date -d tomorrow +%F)}
 KOK=$ANA/kosular/$GUN-reels   # reels.sh ile aynı koşu kökü
 export REELS_KOK=$ANA/kosular
 TESLIM=/home/dev/teslim/icerik-hatti/$GUN-dort-reels
-SES_ID=fwRD2e4Vs09ZX7vfRCka
+SES_ID=${SES_ID:-tILIOdKERNNbBHVEXk7I}  # 3 Ara: eski klon kapalı hesapta (404), reels.sh ile aynı ses
 SES_TAVAN_USD=1.20     # dört video (4 Kas kararı)
 VIDEO_TAVAN_USD=0.30   # 1.000 karakter × 0,3 $/1k
 KARAKTER_TAVAN=1000
