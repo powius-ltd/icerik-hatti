@@ -7,7 +7,7 @@ spec: {"out": "ad", "hook": "ust yazi", "hook_sn": 3.0, "cta": {"ses": "cta/x.mp
 - Ses: -14 LUFS (olcup duzeltir). Cikti 1080x1920 H.264/AAC.
 """
 import sys, json, subprocess, os, re
-K = "/home/dev/cikti/aiscale-testimonial"
+K = "/home/dev/projeler/icerik-hatti/medya/aiscale-testimonial"
 W, H = 1080, 1920
 
 def tr_upper(s):

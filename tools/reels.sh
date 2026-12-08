@@ -39,7 +39,7 @@ case "${1:-}" in
   kanca)
     spec=$2; K=$(kok "${4:-}")/$3; ad=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["out"])' "$spec") || exit 1
     python3 "$BURA/tools/testimonial/build.py" "$spec" || exit 1
-    KAN=/home/dev/cikti/aiscale-testimonial/cikti/$ad.mp4
+    KAN=/home/dev/projeler/icerik-hatti/medya/aiscale-testimonial/cikti/$ad.mp4
     birlestir "$KAN" "$K" || exit 1
     echo "kanca + gövde: $K/final.mp4 ($(sure "$K/final.mp4") sn)" ;;
   izgara)
@@ -53,7 +53,7 @@ case "${1:-}" in
     ara=$(awk -v b="$bas" -v s="$son" 'BEGIN{printf "%.2f", (s-b)/10}')
     ffmpeg -v error -y -ss "$bas" -t "$(awk -v b="$bas" -v s="$son" 'BEGIN{print s-b}')" -i "$K/final.mp4" -vf "fps=1/$ara,scale=270:-2,tile=5x2" -frames:v 1 "$O" && echo "$O" ;;
   teslim)
-    G=${3:-$(bugun)}; K=$(kok "$G")/$2; T=/home/dev/teslim/icerik-hatti/$G-reels
+    G=${3:-$(bugun)}; K=$(kok "$G")/$2; T=/home/dev/projeler/icerik-hatti/teslim/$G-reels
     [ -s "$K/final.mp4" ] || { echo "$2: final.mp4 yok; önce uret"; exit 1; }
     mkdir -p "$T" && cp "$K/final.mp4" "$T/$2.mp4" && cp "$K/kapak.png" "$T/$2-kapak.png" && cp "$K/aciklama.txt" "$T/$2-aciklama.txt" || exit 1
     echo "$T/$2.mp4 ($(sure "$T/$2.mp4") sn)" ;;
