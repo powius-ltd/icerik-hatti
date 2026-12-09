@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<style>
+:root{--zemin:#0F1218;--vurgu:#FFB347;--vurgu-ikincil:#5CE1E6;--metin:#F4F6FA;--metin-sessiz:#98A2B3}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--zemin);font-family:Poppins,Arial,sans-serif;color:var(--metin)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--zemin)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.baslik{position:absolute;left:70px;right:70px;top:1330px;font-size:124px;font-weight:800;line-height:1.02;letter-spacing:-3px;text-align:center}
+.baslik span{display:block}
+.baslik .v{color:var(--vurgu)}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="baslik" id="bsl"><span id="b1">Tek istem,</span><span id="b2" class="v">hazır site</span></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function(){
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(css("--zemin"));
+const cam = new THREE.PerspectiveCamera(35, 1080/1920, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(css("--zemin")), 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(new THREE.Color(css("--vurgu-ikincil")), 1.6); rim.position.set(-4, 2, -3); scene.add(rim);
+const mat = (c, extra) => new THREE.MeshStandardMaterial(Object.assign({color: new THREE.Color(css(c)), flatShading: true, roughness: .55, metalness: .1}, extra||{}));
+const maskot = new THREE.Group(); scene.add(maskot);
+const govde = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), mat("--vurgu")); govde.scale.set(1.1, 1, 1); maskot.add(govde);
+const kafa = new THREE.Group(); kafa.position.y = .15; maskot.add(kafa);
+const goz = new THREE.MeshStandardMaterial({color: new THREE.Color(css("--zemin")), flatShading: true});
+const bebek = new THREE.MeshStandardMaterial({color: new THREE.Color(css("--metin")), emissive: new THREE.Color(css("--metin")), emissiveIntensity: .6, flatShading: true});
+const gozler = [];
+for (const x of [-.38, .38]) {
+  const g = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 0), goz); g.position.set(x, .2, .93); g.scale.set(1, 1.3, .5); kafa.add(g);
+  const p = new THREE.Mesh(new THREE.IcosahedronGeometry(.07, 0), bebek); p.position.set(x, .24, 1.03); kafa.add(p); gozler.push(g);
+}
+const anten = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .5, 5), mat("--metin-sessiz")); anten.position.set(0, 1.15, 0); kafa.add(anten);
+const uc = new THREE.Mesh(new THREE.IcosahedronGeometry(.14, 0), mat("--vurgu-ikincil", {emissive: new THREE.Color(css("--vurgu-ikincil")), emissiveIntensity: .5})); uc.position.set(0, 1.45, 0); kafa.add(uc);
+for (const x of [-1, 1]) { const k = new THREE.Mesh(new THREE.ConeGeometry(.22, .4, 5), mat("--vurgu-ikincil")); k.position.set(x * 1.12, 0, 0); k.rotation.z = -x * Math.PI / 2; kafa.add(k); }
+for (const x of [-.45, .45]) { const a = new THREE.Mesh(new THREE.IcosahedronGeometry(.28, 0), mat("--metin-sessiz")); a.position.set(x, -.95, .1); a.scale.set(1, .7, 1.2); maskot.add(a); }
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+// Saf fonksiyon: sahne yalnız t'ye bağlı (rAF, Date, random yok).
+function kare(t) {
+  // 0-1.2 sn: yukarıdan düşüp zıplayarak iner (sönümlü sekme)
+  const g = clamp(t / 1.2, 0, 1);
+  const sek = Math.abs(Math.cos(g * Math.PI * 2.5)) * Math.pow(1 - g, 1.5);
+  const y = t < 1.2 ? sek * 4.5 : 0;
+  maskot.position.set(0, -.2 + y, 0);
+  const yere = t < 1.2 ? 1 - clamp(y / .3, 0, 1) : 1; // yere değdikçe ezil
+  const ez = t < 1.2 ? .12 * yere * (1 - g) : 0;
+  maskot.scale.set(1 + ez, 1 - ez, 1 + ez);
+  // 1.6-3.6 sn: kafa sallama (sağ-sol), sonra hafif onay
+  const s = clamp((t - 1.6) / 2, 0, 1);
+  kafa.rotation.y = Math.sin(s * Math.PI * 4) * .45 * Math.sin(s * Math.PI);
+  kafa.rotation.z = Math.sin(s * Math.PI * 4 + 1) * .12 * Math.sin(s * Math.PI);
+  maskot.rotation.y = -.5 * (1 - ease(t / 1.2));
+  uc.position.y = 1.45 + Math.sin(t * 6) * .04;
+  const kirp = Math.abs(Math.sin(t * 1.9 * Math.PI)) > .985 ? .1 : 1; // göz kırpma
+  gozler.forEach(e => e.scale.y = 1.3 * kirp);
+  // kamera 0 -> 5 sn hafif yaklaşır
+  const z = 12.5 - 2.6 * ease(t / 5);
+  cam.position.set(0, 1.2, z); cam.lookAt(0, -.9, 0);
+  renderer.render(scene, cam);
+}
+const tl = gsap.timeline({ paused: true });
+const sur = { t: 0 };
+tl.to(sur, { t: 5, duration: 5, ease: "none", onUpdate: () => kare(sur.t) }, 0);
+tl.fromTo("#b1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 1.0);
+tl.fromTo("#b2", { opacity: 0, y: 80, scale: 1.2 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: "back.out(2)" }, 1.4);
+kare(0);
+window.__timelines["main"] = tl;
+})();
+</script>
+</body></html>
