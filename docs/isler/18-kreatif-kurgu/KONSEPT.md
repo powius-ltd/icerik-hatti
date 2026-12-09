@@ -31,3 +31,11 @@ Biçim (her video, 30–45 sn): **vaka hikâyesi → tek ders → AI ile uygula*
 
 Kimlik: her serinin tek renk + kapak kalıbı + açılış sesi; seri numarası ("Para Defteri #3"). Maliyet: ses ~0,1 $/video, gerisi 0 $.
 Ölçüt: 2 hafta, eşit yaşta 3 sn kalma, ortalama izleme, kayıt, SEMİNER yorumu; mevcut format ortalamasıyla kıyas.
+
+## Güncelleme 10 Ara: dört bölümlü kalıp + "sınıf" dili (kullanıcı)
+Seriler "sınıf": Satış Sınıfı (Pzt), Pazarlama Sınıfı (Sal), Finans Sınıfı (Çar), Yönetim Sınıfı (Per), AI Atölyesi (Cum).
+1. **Kanca (0–3 sn):** vakanın merak açığı; seri adı burada yok.
+2. **Giriş / jenerik (≤ 2 sn):** sabit kısa ident: ders zili sesi + sınıf tabelası "ŞİRKET OKULU · Pazarlama Sınıfı · Ders 3"; anlatı: "Şirket Okulu'nun pazarlama sınıfındayız." Her videoda aynı, ezberlenen imza.
+3. **Ders (≈ 30 sn):** hikâye → tek ilke → kendi işine çevir.
+4. **CTA (≤ 5 sn):** "Bu dersin Claude istemi için yorumlara SEMİNER" ya da "Sonraki ders yarın: Finans Sınıfı".
+Kural: giriş kancadan sonra gelir, asla önce (ilk 3 sn kaybı); ≤ 2 sn.

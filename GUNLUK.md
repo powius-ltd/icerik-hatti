@@ -174,6 +174,7 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-10 | Yeni konsept "Şirket Okulu": 5 sınıf (Satış, Pazarlama, Finans, Yönetim, AI Atölyesi), video kalıbı kanca → ≤2 sn seri girişi → ders → CTA; Higgsfield sürekli üretimde kullanılmaz | yazı-kart format izlenmiyor; kredi sürdürülemez (5 sn = 35 kredi) | kullanıcı
 - 2026-12-09 | Maskot: kendi karakterimiz, yön B "Tuş" (klavye tuşu gövde, dakik/kuru espri); Claude maskotu kullanılmaz; maskot konuşmaz, patron sesi anlatır | marka riski; kullanıcı 3 yön paftasından seçti (docs/tasarim/2026-12-09-maskot) | kullanıcı
 - 2026-12-09 | Videolara kreatiflik: sahne çeşitliliği + ritim ve ilk karede gerçek sonuç önce (0 $), maskot skeçi sonra ücretli test | son videolarda her sahne aynı düzen, ilk 3 sn kaybı (29 Kas raporu) | kullanıcı
 - 2026-12-02 | 3 Ara günde 3 Reels: 12/15/18; 22:00 bırakıldı | durum raporu 22:00'yi ölü buldu | kullanıcı
