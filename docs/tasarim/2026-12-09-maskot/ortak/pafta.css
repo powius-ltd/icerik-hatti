@@ -1,0 +1,36 @@
+/* Maskot paftası ortak düzeni (1080x1920). Hesap belirteçleri: config/hesaplar/varsayilan.json. */
+@font-face{font-family:Poppins;src:url(../../../../assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Poppins;src:url(../../../../assets/fonts/Poppins-Bold.ttf);font-weight:600 700}
+:root{
+  --zemin:#0F1218; --yuzey:#171C26; --yuzey-satir:#232A38; --cizgi:#2E3647; --cizgi-yumusak:rgba(255,255,255,.08);
+  --metin:#F4F6FA; --metin-sessiz:#98A4BA; --metin-soluk:#5F6B82;
+  --vurgu:#4DA3FF; --vurgu-yumusak:rgba(77,163,255,.16); --vurgu-isik:rgba(77,163,255,.20);
+  --basari:#4CB782; --acik-zemin:#E8EEF6; --silhuet:#000000;
+  --koselik-pencere:30px; --koselik-satir:16px; --koselik-hap:999px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--zemin);font-family:Poppins,sans-serif;color:var(--metin)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1;pointer-events:none}
+.panel{position:absolute;border-radius:var(--koselik-pencere);border:1px solid var(--cizgi-yumusak);background:var(--yuzey);overflow:hidden}
+.yazi{position:absolute;z-index:2}
+.ust{position:absolute;left:60px;right:60px;top:56px;height:170px}
+.ust .etiket{font-size:26px;font-weight:700;letter-spacing:4px;color:var(--vurgu)}
+.ust .ad{font-size:92px;font-weight:800;line-height:1;letter-spacing:-2px;margin-top:6px}
+.ust .kisilik{font-size:30px;font-weight:600;color:var(--metin-sessiz);margin-top:10px}
+.renkler{position:absolute;right:0;top:8px;display:flex;gap:12px}
+.renkler i{display:block;width:54px;height:54px;border-radius:var(--koselik-hap);border:2px solid var(--cizgi)}
+#on{left:60px;top:250px;width:960px;height:880px;background:radial-gradient(circle at 50% 46%,var(--vurgu-isik),transparent 62%),var(--yuzey)}
+.ifade{top:1160px;width:225px;height:310px}
+.ifade .yazi,#on .yazi,.alt .yazi{left:0;right:0;bottom:16px;text-align:center;font-size:24px;font-weight:700;color:var(--metin-sessiz)}
+#on .yazi{bottom:auto;top:26px;left:30px;text-align:left;font-size:26px}
+.alt{top:1500px;width:470px;height:380px}
+#reels{left:60px;background:var(--zemin)}
+#reels .yazi{bottom:auto;top:20px;left:24px;text-align:left}
+#reels .sahte-baslik{position:absolute;left:24px;top:72px;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-1px}
+#reels .sahte-baslik b{color:var(--vurgu)}
+#reels .sahte-kart{position:absolute;left:24px;top:200px;width:250px;height:150px;border-radius:var(--koselik-satir);background:var(--yuzey);border:1px solid var(--cizgi)}
+#reels .sahte-kart s{display:block;height:14px;margin:22px 20px 0;border-radius:var(--koselik-hap);background:var(--yuzey-satir)}
+#kucuk{position:absolute;right:20px;bottom:20px;width:160px;height:160px;border:2px dashed var(--cizgi)}
+#kucuk .yazi{top:-34px;bottom:auto;font-size:20px}
+#silhuet{left:550px;background:var(--acik-zemin)}
+#silhuet .yazi{color:var(--metin-soluk)}

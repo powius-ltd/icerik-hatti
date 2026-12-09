@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Maskot yön B: Tuş</title>
+<link rel="stylesheet" href="../ortak/pafta.css"/>
+<style>
+/* Yön B belirteçleri: hesap mavisi tuş gövde, açık yüz plakası, koyu göz. */
+:root{
+  --maskot-govde:#4DA3FF; --maskot-govde-golge:#2A6CC0; --maskot-plaka:#F4F6FA; --maskot-vurgu:#4CB782;
+  --maskot-goz:#0F1218; --maskot-goz-aki:#F4F6FA; --maskot-parlak:#FFFFFF;
+  --maskot-agiz-ic:#E0605A; --maskot-kontur:#0A0D14; --maskot-isik-kenar:#9FD0FF;
+}
+</style>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="../../2026-12-09-3d-spike/vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<script src="../ortak/yuz.js"></script>
+<script src="../ortak/pafta.js"></script>
+</head>
+<body>
+<script>
+(function(){
+const BILGI = {etiket: "YÖN B · SADE-GEOMETRİK", ad: "Tuş", kisilik: "Dakik, sakin, kuru espri; klavye tuşu gövde, yüzen eller.",
+  renkler: ["--maskot-govde", "--maskot-govde-golge", "--maskot-plaka", "--maskot-goz"]};
+
+// Yuvarlatılmış kare taban, yukarı doğru daralan tuş başlığı (y ekseni boyunca).
+function tusGeo(T, a, kose, boy, daral){
+  const s = new T.Shape(), h = a/2;
+  s.moveTo(-h + kose, -h); s.lineTo(h - kose, -h); s.quadraticCurveTo(h, -h, h, -h + kose);
+  s.lineTo(h, h - kose); s.quadraticCurveTo(h, h, h - kose, h); s.lineTo(-h + kose, h);
+  s.quadraticCurveTo(-h, h, -h, h - kose); s.lineTo(-h, -h + kose); s.quadraticCurveTo(-h, -h, -h + kose, -h);
+  const g = new T.ExtrudeGeometry(s, {depth: boy, bevelEnabled: true, bevelThickness: .14, bevelSize: .12, bevelSegments: 6, curveSegments: 10});
+  g.rotateX(-Math.PI/2); g.computeBoundingBox();
+  const p = g.attributes.position, y0 = g.boundingBox.min.y, y1 = g.boundingBox.max.y;
+  for (let i = 0; i < p.count; i++) { const k = 1 - daral*(p.getY(i) - y0)/(y1 - y0); p.setX(i, p.getX(i)*k); p.setZ(i, p.getZ(i)*k); }
+  g.translate(0, -(y0 + y1)/2, 0); return g;
+}
+function plakaGeo(T, w, h, r){
+  const s = new T.Shape();
+  s.moveTo(-w/2 + r, -h/2); s.lineTo(w/2 - r, -h/2); s.quadraticCurveTo(w/2, -h/2, w/2, -h/2 + r); s.lineTo(w/2, h/2 - r);
+  s.quadraticCurveTo(w/2, h/2, w/2 - r, h/2); s.lineTo(-w/2 + r, h/2); s.quadraticCurveTo(-w/2, h/2, -w/2, h/2 - r);
+  s.lineTo(-w/2, -h/2 + r); s.quadraticCurveTo(-w/2, -h/2, -w/2 + r, -h/2);
+  return new T.ExtrudeGeometry(s, {depth: .03, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3, curveSegments: 10});
+}
+
+function yap(ctx){
+  const T = ctx.THREE, Y = ctx.yuz;
+  const kok = new T.Group(), tas = new T.Group(), ic = new T.Group();
+  kok.add(tas); tas.add(ic); ic.position.y = 1.12;
+  const govde = ctx.kontur(new T.Mesh(ctx.yumusat(tusGeo(T, 1.56, .36, 1.42, .3), .5), ctx.mat("--maskot-govde")), .03); ic.add(govde);
+  // Tuş tabanı (anahtar sapı) = ayak; sade iki blok.
+  for (const x of [-.36, .36]) { const a = ctx.kontur(new T.Mesh(new T.CapsuleGeometry(.13, .1, 6, 12), ctx.mat("--maskot-govde-golge")), .08);
+    a.position.set(x, -.96, .1); a.rotation.z = Math.PI/2; a.scale.set(1, 1.2, 1.3); ic.add(a); }
+  // Yüz plakası: ön yüzün eğimine yaslanır.
+  const yuz = new T.Group(); yuz.position.set(0, -.06, .82); yuz.rotation.x = -.19; ic.add(yuz);
+  const plaka = new T.Mesh(plakaGeo(T, 1.06, .86, .22), ctx.mat("--maskot-plaka")); plaka.position.z = -.04; yuz.add(plaka);
+  const gozler = [-1, 1].map(s => { const g = Y.goz({r: .12, sx: .78, sy: 1.75, tekParilti: true}); g.grup.position.set(s*.25, .07, .04); yuz.add(g.grup); return g; });
+  const kaslar = [-1, 1].map(s => { const k = Y.kas({g: .2, y: .33, taraf: s}); k.grup.position.set(s*.26, .33, .05); yuz.add(k.grup); return k; });
+  const agiz = Y.agiz({g: .2}); agiz.grup.position.set(0, -.22, .05); yuz.add(agiz.grup);
+  // Tuşun tepesinde küçük çentik (F/J tuşu kabartması): imza ayrıntısı.
+  const centik = new T.Mesh(new T.CapsuleGeometry(.07, .34, 6, 12), ctx.mat("--maskot-govde-golge")); centik.rotation.z = Math.PI/2; centik.position.set(0, .87, .05); ic.add(centik);
+  // Yüzen eller: kol yok, yalnız top el.
+  const kollar = [-1, 1].map(s => { const pv = new T.Group(); pv.position.set(s*.95, -.2, .25); ic.add(pv);
+    const el = ctx.kontur(new T.Mesh(new T.SphereGeometry(.16, 20, 14), ctx.mat("--maskot-govde-golge")), .08); el.position.y = -.28; pv.add(el); return pv; });
+
+  function poz(ad, t){
+    const p = window.MaskotYuz.IFADELER[ad];
+    Y.govde(kok, tas, p, t);
+    gozler.forEach(g => g.uygula(p)); kaslar.forEach(k => k.uygula(p)); agiz.uygula(p);
+    kollar.forEach((pv, i) => Y.kolAci(pv, i ? 1 : -1, p.kol[i], i === 1 && p.cene));
+  }
+  return {kok, poz};
+}
+window.Pafta.kur(BILGI, yap);
+})();
+</script>
+</body></html>

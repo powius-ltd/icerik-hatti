@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Maskot yön C: Balon</title>
+<link rel="stylesheet" href="../ortak/pafta.css"/>
+<style>
+/* Yön C belirteçleri: limon sarısı balon gövde (lacivert zeminin karşıt rengi), koyu uzuv, beyaz göz. */
+:root{
+  --maskot-govde:#FFD84D; --maskot-govde-golge:#E8B23A; --maskot-uzuv:#141B2B; --maskot-vurgu:#4DA3FF;
+  --maskot-goz:#141B2B; --maskot-goz-aki:#FFFFFF; --maskot-parlak:#FFFFFF;
+  --maskot-agiz-ic:#E0605A; --maskot-kontur:#0A0D14; --maskot-isik-kenar:#4DA3FF;
+}
+</style>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="../../2026-12-09-3d-spike/vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<script src="../ortak/yuz.js"></script>
+<script src="../ortak/pafta.js"></script>
+</head>
+<body>
+<script>
+(function(){
+const BILGI = {etiket: "YÖN C · KARAKTERLİ", ad: "Balon", kisilik: "Kuşkucu, esprili; konuşma balonu, kuyruğunda zıplar.",
+  renkler: ["--maskot-govde", "--maskot-uzuv", "--maskot-goz-aki", "--maskot-vurgu"]};
+
+// Yastık gibi şişkin konuşma balonu: yuvarlak köşeli dikdörtgen + sol altta kuyruk (tek şekil).
+function balonGeo(T, w, h, r, d){
+  const s = new T.Shape(), x0 = -w/2, y0 = -h/2;
+  s.moveTo(x0 + w*.36, y0); s.quadraticCurveTo(x0 + w*.24, y0 - h*.2, x0 + w*.1, y0 - h*.32); // kuyruk
+  s.quadraticCurveTo(x0 + w*.05, y0 - h*.35, x0 + w*.07, y0 - h*.28);
+  s.quadraticCurveTo(x0 + w*.15, y0 - h*.1, x0 + w*.14, y0);
+  s.lineTo(x0 + r, y0);
+  s.quadraticCurveTo(x0, y0, x0, y0 + r); s.lineTo(x0, -y0 - r); s.quadraticCurveTo(x0, -y0, x0 + r, -y0);
+  s.lineTo(-x0 - r, -y0); s.quadraticCurveTo(-x0, -y0, -x0, -y0 - r); s.lineTo(-x0, y0 + r);
+  s.quadraticCurveTo(-x0, y0, -x0 - r, y0); s.lineTo(x0 + w*.36, y0);
+  const g = new T.ExtrudeGeometry(s, {depth: d, bevelEnabled: true, bevelThickness: .26, bevelSize: .2, bevelSegments: 10, curveSegments: 18});
+  g.translate(0, 0, -d/2); return g;
+}
+
+function yap(ctx){
+  const T = ctx.THREE, Y = ctx.yuz;
+  const kok = new T.Group(), tas = new T.Group(), ic = new T.Group();
+  kok.add(tas); tas.add(ic); ic.position.y = 1.45;
+  const govde = ctx.kontur(new T.Mesh(ctx.yumusat(balonGeo(T, 1.9, 1.36, .5, .36), .2), ctx.mat("--maskot-govde")), .03); ic.add(govde);
+  // Kuyruk ucu = tek ayak: kuyruğun üstünde dengede durur.
+  const ayak = ctx.kontur(new T.Mesh(new T.SphereGeometry(.16, 20, 14), ctx.mat("--maskot-uzuv")), .06);
+  ayak.position.set(-.8, -1.08, 0); ayak.scale.set(1.5, .6, 1.2); ic.add(ayak);
+  // Asimetrik gözler (biri büyük): kuşkucu bakış imzası.
+  const yuz = new T.Group(); yuz.position.z = .44; ic.add(yuz);
+  const gozler = [[-1, .27], [1, .21]].map(([s, r]) => { const g = Y.goz({r, akli: true, sy: 1.12}); g.grup.position.set(s*.33, .12, 0); yuz.add(g.grup); return g; });
+  const kaslar = [[-1, .3], [1, .26]].map(([s, g]) => { const k = Y.kas({g, y: .5, taraf: s}); k.grup.position.set(s*.34, .5, .05); yuz.add(k.grup); return k; });
+  const agiz = Y.agiz({g: .34}); agiz.grup.position.set(.05, -.3, .02); yuz.add(agiz.grup);
+  // İnce koyu kollar + top eller (çizgi film eldiveni yerine gövde rengi).
+  const kollar = [-1, 1].map(s => { const pv = new T.Group(); pv.position.set(s*1.08, -.18, .1); ic.add(pv);
+    const kol = new T.Mesh(new T.CapsuleGeometry(.05, .34, 4, 10), ctx.mat("--maskot-govde-golge")); kol.position.y = -.2; pv.add(kol);
+    const el = ctx.kontur(new T.Mesh(new T.SphereGeometry(.12, 18, 12), ctx.mat("--maskot-govde")), .1); el.position.y = -.42; pv.add(el); return pv; });
+
+  // Kişilik: nötrde bile tek kaş kalkık + sırıtış (kuru espri).
+  const KISILIK = {notr: {kas: [.9, -.25], kasAci: [.35, -.2], agiz: "sirit"}, dusunme: {agiz: "sirit"}};
+  function poz(ad, t){
+    const p = Object.assign({}, window.MaskotYuz.IFADELER[ad], KISILIK[ad] || {});
+    Y.govde(kok, tas, p, t);
+    gozler.forEach(g => g.uygula(p)); kaslar.forEach(k => k.uygula(p)); agiz.uygula(p);
+    kollar.forEach((pv, i) => Y.kolAci(pv, i ? 1 : -1, p.kol[i], i === 1 && p.cene));
+  }
+  return {kok, poz};
+}
+window.Pafta.kur(BILGI, yap);
+})();
+</script>
+</body></html>

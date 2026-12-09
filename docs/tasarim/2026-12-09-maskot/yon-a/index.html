@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Maskot yön A: Pıtır</title>
+<link rel="stylesheet" href="../ortak/pafta.css"/>
+<style>
+/* Yön A belirteçleri: buz mavisi yumuşak gövde, koyu göz, mercan yanak. */
+:root{
+  --maskot-govde:#CFE6FF; --maskot-govde-golge:#8FBFF0; --maskot-vurgu:#4DA3FF;
+  --maskot-goz:#141B2B; --maskot-goz-aki:#F4F6FA; --maskot-parlak:#FFFFFF;
+  --maskot-yanak:#FF9DB0; --maskot-agiz-ic:#FF8396; --maskot-kontur:#0A0D14; --maskot-isik-kenar:#4DA3FF;
+}
+</style>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="../../2026-12-09-3d-spike/vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<script src="../ortak/yuz.js"></script>
+<script src="../ortak/pafta.js"></script>
+</head>
+<body>
+<script>
+(function(){
+const BILGI = {etiket: "YÖN A · YUMUŞAK", ad: "Pıtır", kisilik: "Meraklı, saf soruyu soran; armut gövde, tek kıvrım perçem.",
+  renkler: ["--maskot-govde", "--maskot-govde-golge", "--maskot-goz", "--maskot-yanak"]};
+
+function yap(ctx){
+  const T = ctx.THREE, Y = ctx.yuz;
+  const kok = new T.Group(), tas = new T.Group(), ic = new T.Group();
+  kok.add(tas); tas.add(ic); ic.position.y = 1;
+  // Armut gövde: altta geniş, tepede daralır (tek parça baş+gövde, bebek şeması: göz orta hattın altında).
+  const profil = new T.SplineCurve([[0,-1],[.6,-.97],[.9,-.74],[.99,-.38],[.95,.05],[.82,.42],[.6,.74],[.32,.94],[0,1]].map(p => new T.Vector2(p[0], p[1]))).getPoints(48);
+  profil[0].x = 0; profil[profil.length-1].x = 0;
+  const govde = ctx.kontur(new T.Mesh(new T.LatheGeometry(profil, 64), ctx.mat("--maskot-govde")), .035);
+  govde.scale.z = .92; ic.add(govde);
+  // Soru işaretinin başı gibi açık kıvrım + uç topu; kökü başın içine gömülü.
+  const percem = new T.Group(); percem.position.set(0, .93, 0); ic.add(percem);
+  const kivrim = ctx.kontur(new T.Mesh(new T.TorusGeometry(.17, .07, 14, 40, Math.PI*1.15), ctx.mat("--maskot-govde")), .1);
+  kivrim.position.set(-.17, .12, 0); kivrim.rotation.z = -.55; percem.add(kivrim);
+  const uc = ctx.kontur(new T.Mesh(new T.SphereGeometry(.095, 16, 12), ctx.mat("--maskot-govde")), .08);
+  uc.position.set(-.17 + .17*Math.cos(Math.PI*1.15 - .55), .12 + .17*Math.sin(Math.PI*1.15 - .55), 0); percem.add(uc);
+  // Ayaklar.
+  for (const x of [-.4, .4]) { const a = ctx.kontur(new T.Mesh(new T.SphereGeometry(.24, 24, 14), ctx.mat("--maskot-govde-golge")), .06);
+    a.position.set(x, -.98, .22); a.scale.set(1, .5, 1.25); ic.add(a); }
+  // Kollar: kısa yuvarlak kütük.
+  const kollar = [-1, 1].map(s => { const pv = new T.Group(); pv.position.set(s*.93, -.2, .22); ic.add(pv);
+    const k = ctx.kontur(new T.Mesh(new T.CapsuleGeometry(.13, .24, 8, 16), ctx.mat("--maskot-govde")), .09); k.position.y = -.2; pv.add(k); return pv; });
+  // Yüz.
+  const yuz = new T.Group(); yuz.position.z = .02; ic.add(yuz);
+  const gozler = [-1, 1].map(s => { const g = Y.goz({r: .17, sy: 1.3}); g.grup.position.set(s*.36, .02, .83); g.grup.rotation.y = s*.38; yuz.add(g.grup); return g; });
+  const kaslar = [-1, 1].map(s => { const k = Y.kas({g: .2, y: .34, taraf: s}); k.grup.position.set(s*.38, .34, .82); k.grup.rotation.y = s*.4; yuz.add(k.grup); return k; });
+  for (const s of [-1, 1]) { const y = new T.Mesh(new T.SphereGeometry(.12, 20, 12), ctx.mat("--maskot-yanak")); y.position.set(s*.62, -.2, .66); y.scale.set(1.3, .8, .35); y.rotation.y = s*.75; yuz.add(y); }
+  const agiz = Y.agiz({g: .24}); agiz.grup.position.set(0, -.22, .9); yuz.add(agiz.grup);
+
+  function poz(ad, t){
+    const p = window.MaskotYuz.IFADELER[ad];
+    Y.govde(kok, tas, p, t);
+    gozler.forEach(g => g.uygula(p)); kaslar.forEach(k => k.uygula(p)); agiz.uygula(p);
+    kollar.forEach((pv, i) => Y.kolAci(pv, i ? 1 : -1, p.kol[i], i === 1 && p.cene));
+    percem.rotation.z = p.egim*.8 + (p.ezil > .05 ? -.3 : 0);
+  }
+  return {kok, poz};
+}
+window.Pafta.kur(BILGI, yap);
+})();
+</script>
+</body></html>
