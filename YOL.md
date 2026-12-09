@@ -34,10 +34,12 @@ Patron hesabı için tek yeni repo; parçalar viral-uyarla, kreatif-studyo, sosy
 ## Şimdi (≤ 2)
 **Açık (2 Ara):** günde 3 Reels (12/15/18, 22:00 bırakıldı), hareketli koyu şablon + kopyala-kullan konular; konu gündüz seçilir, fiş yazılır, gece `gece-12.sh takvim` üretir, sabah izle + zamanla. Açık: ses klonu kararı.
 **Hedef (kullanıcı, 7 Kas): günde 4 içerik; konular haftalık önceden belirlenip zamanlanır, kullanıcı yalnız izler.**
+- **[H] 18-kreatif-kurgu** (9 Ara, kullanıcı "düz şablondan öte kreatiflik"): her sahne ayrı kompozisyon (dev tipografi, gerçek ekrana zoom, önce/sonra, kamera hareketi, ses efekti, müziğe kesme) + ilk karede gerçek sonuç. Önce en iyi örneklerden teardown, sonra 1 video ile deneme. Maskot skeçi ayrı ücretli test (aşağıda Sonra). 0 $.
 - **[M] 16-haftalik-hat**: Pazar onaylı 28 konuluk hafta takvimi → gece toplu üretim → sabah izle + "tamam" → 12/15/18/22. Kullanıcıdan gerekenler tablosu SPEC'te. SPEC: `docs/isler/16-haftalik-hat/SPEC.md`
-- **[H] 15-izgara-kanca**: ÖĞRENCİ KURDU serisi (4'lü ızgara kanca + 3 adımlı gazete gövde) + iki haftalık takvim (12/22 araç, 15 serbest, 18 seri). SPEC: `docs/isler/15-izgara-kanca/SPEC.md`
 
 ## Sonra
+- [M] Maskot / karakter skeçi (9 Ara, kullanıcı seçti): tekrar eden 3D karakterle kısa diyalog sahnesi (`animasyon-reklam` skill); 18 oturunca, koşmadan tutar + tavan onayı (video başı tahmini 2–5 $).
+- **[M] 15-izgara-kanca**: ÖĞRENCİ KURDU serisi (4'lü ızgara kanca + 3 adımlı gazete gövde) + iki haftalık takvim (12/22 araç, 15 serbest, 18 seri). SPEC: `docs/isler/15-izgara-kanca/SPEC.md`
 - [M] Gece betiğine (`tools/gece-12.sh`) ızgara kanca desteği: ÖĞRENCİ KURDU da gece toplu üretilsin (6 Kas).
 - [M] Otomasyon sırası (31 Eki): kodla çizim kalıbı → konu havuzu + hazır metinle tablo girişi → 04-bul (viral-uyarla `tara` taşınır, haftalık sayaç: 6 × 30 video, konu başına 5 indirme, 1 $/hafta) → elle tam tur → skill → zamanlanmış `tablo yokla`. Tempo: günde 4 Reels (12, 15, 18, 22), gece toplu üretim, Drive'da onay.
 - [M] 02-uret-ses: onaylı fişten ElevenLabs patron sesi + HyperFrames video + kapak + açıklama (KS `production/voice`, `hf-engine`, `orders/{cover,caption}`). Klon kararına bağlı: "yapı klonu" ise genel HF sahneleri, "görsel klon" ise 05'i bekler.

@@ -1,6 +1,7 @@
 # Günlük
 
 ## Bekleyen
+- 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
 - Sabah 3 Ara: gece koşusu (`GUN=2026-12-03 … gece-12.sh takvim`) videolarını izle → kullanıcı "tamam" → 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem zamanla (`paylasim_onay: evet` + `reels.sh paylas <id> SS:DD 2026-12-03`); teslim `/home/dev/teslim/icerik-hatti/2026-12-03-dort-reels/`.
 - Düzelt (küçük): uret gürlük/kapak öncesi düşerse fişe video/kapak yazmıyor; sınırlayıcıdan sonra düşme beklenmiyor, olursa elle `video:`/`kapak:`.
 - Düzelt: `tools/gece-12.sh` gece yarısından sonra koşunca GUN "yarın"a kayıyor. `GUN=… agir …` biçimi İŞE YARAMAZ: agir kuyruk betiğine yalnız PATH'i yazıyor (2 Ara görüldü). Doğrusu `agir … -- env GUN=<gün> bash tools/gece-12.sh takvim`; kalıcısı betiğin 07:00 öncesini "bugün" sayması (11 Kas iht-16 hatası).
@@ -173,6 +174,7 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-09 | Videolara kreatiflik: sahne çeşitliliği + ritim ve ilk karede gerçek sonuç önce (0 $), maskot skeçi sonra ücretli test | son videolarda her sahne aynı düzen, ilk 3 sn kaybı (29 Kas raporu) | kullanıcı
 - 2026-12-02 | 3 Ara günde 3 Reels: 12/15/18; 22:00 bırakıldı | durum raporu 22:00'yi ölü buldu | kullanıcı
 - 2026-11-15 | Konu taraması ucuz kip: tek etiket (#claudecode), 10 Reels, takipçi adımı yok, sıralama beğeni+yorum; ~0,03 $ (`tools/tara.sh`) | ilk tarama 0,19 $ (60 Reels 0,156 + 20 profil 0,052); video indirme ücretsiz | kullanıcı, sohbet
 - 2026-11-15 | Batu/Drive UGC reklam videoları organik hesaba atılmaz (A04–A10 rafa); 4 slotun hepsi bizim içerik | patron: "shadow yiyor" | kullanıcı, sohbet
