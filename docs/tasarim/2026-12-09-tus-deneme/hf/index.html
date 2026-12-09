@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<script src="maskot/ortak/yuz.js"></script>
+<script src="maskot/yon-b/tus.js"></script>
+<style>@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:JetBrainsMono;src:url(assets/fonts/JetBrainsMono-Variable.ttf);font-weight:100 800}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.ttf);font-weight:600 700}
+@font-face{font-family:InstrumentSerif;src:url(assets/fonts/InstrumentSerif-Italic.ttf);font-weight:400;font-style:italic}
+:root{--bg-dark:#0F1218;--surface-window:#171C26;--surface-window-bar:#1D2330;--surface-row:#232A38;--line-dark:#2E3647;--line-soft:rgba(255,255,255,.08);--fg-on-dark:#F4F6FA;--text-muted-on-dark:#98A4BA;--text-faint-on-dark:#5F6B82;--accent:#4DA3FF;--accent-soft:rgba(77,163,255,.16);--accent-glow:rgba(77,163,255,.20);--success:#4CB782;--success-soft:rgba(76,183,130,.16);--danger:#E0605A;--danger-soft:rgba(224,96,90,.14);--scrim:rgba(8,10,15,.82);--broll-overlay:rgba(8,10,15,.35);--scrim-none:rgba(8,10,15,0);--cap-stroke:rgba(8,9,12,.92);--cap-shadow:rgba(0,0,0,.55);--cizim-kagit:#F3EDE0;--cizim-murekkep:#101B33;--cizim-vurgu:#2F86E8;--sablon-kart:#FFFFFF;--sablon-zemin-acik:#E8EEF6;--sablon-izgara-acik:rgba(47,134,232,.17);--sablon-izgara-mavi:rgba(255,255,255,.16);--hareket-izgara:rgba(255,255,255,.035);--sablon-cizgi:#C9C2B2;--sablon-soluk:#59647A;--font-vurgu:InstrumentSerif,serif;--radius-window:30px;--radius-row:16px;--radius-pill:999px;--shadow-window:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);--safe-left:65px;--safe-w:950px;--font-display:Poppins,sans-serif;--font-mono:JetBrainsMono,monospace}
+/* Tuş v2 belirteçleri (maskot/yon-b/index-v2.html ile aynı) + sahne ışığı hesap renklerinden. */
+:root{--maskot-govde:#2F6BEA;--maskot-govde-golge:#1D47B0;--maskot-plaka:#F4F6FA;--maskot-goz:#0F1218;--maskot-goz-aki:#F4F6FA;--maskot-parlak:#FFFFFF;--maskot-agiz-ic:#E0605A;--maskot-kontur:#0A0D14;--maskot-isik-kenar:#CFE6FF;--maskot-hale:#F4F6FA;--maskot-isik:var(--fg-on-dark);--maskot-zemin-isik:var(--bg-dark)}
+#tus{position:absolute;left:0;top:0;width:10px;height:10px;z-index:40;pointer-events:none;visibility:hidden}
+
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg-dark);font-family:var(--font-display);color:var(--fg-on-dark)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.zemin{position:absolute;inset:0;background:var(--bg-dark)}
+
+
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.sc .bgl{position:absolute;inset:0;background:var(--bg-dark)}
+.sc .glow{position:absolute;left:-210px;top:200px;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 62%)}
+.sc .edge{position:absolute;left:0;top:0;width:1080px;height:4px;background:var(--accent)}
+.sc .hd{position:absolute;left:var(--safe-left);top:330px;width:var(--safe-w)}
+.sc .hd .kick{font-size:30px;font-weight:700;letter-spacing:5px;color:var(--accent);text-transform:uppercase}
+.sc .hd .nm{margin-top:14px;font-size:88px;font-weight:800;letter-spacing:-2.5px;line-height:1;white-space:nowrap}
+.sc .win{position:absolute;left:var(--safe-left);top:var(--win-top,548px);width:var(--safe-w);height:700px;border-radius:var(--radius-window);background:var(--surface-window);box-shadow:var(--shadow-window);overflow:hidden}
+.sc .win .bar{height:72px;background:var(--surface-window-bar);border-bottom:1px solid var(--line-soft);display:flex;align-items:center;padding:0 28px;gap:12px}
+.sc .win .bar i{width:18px;height:18px;border-radius:50%;background:var(--line-dark);display:block}
+.sc .win .bar span{margin-left:18px;font-family:var(--font-mono);font-size:26px;color:var(--text-muted-on-dark)}
+
+
+.sc .hz-z{position:absolute;inset:0;background:var(--bg-dark)}
+.sc .hz-g{position:absolute;inset:0;background-image:linear-gradient(var(--hareket-izgara) 2px,transparent 2px),linear-gradient(90deg,var(--hareket-izgara) 2px,transparent 2px);background-size:72px 72px}
+.sc .hz-i{position:absolute;left:-300px;top:300px;width:1700px;height:1700px;border-radius:50%;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%)}
+.sc .hz-h{position:absolute;left:var(--safe-left);right:var(--safe-left);top:230px;font-weight:800;line-height:1.02;letter-spacing:-3.5px;color:var(--fg-on-dark)}
+.sc .hz-h span{display:inline-block}
+.sc .hz-h i{font-family:var(--font-vurgu);font-weight:400;font-style:italic;color:var(--accent);font-size:1.14em;letter-spacing:-1px}
+.sc .hz-w{position:absolute;left:45px;width:990px;top:640px;height:840px;background:var(--surface-window);border-radius:36px;box-shadow:var(--shadow-window);overflow:hidden;transform-origin:50% 0}
+.sc .hz-w .bar{height:72px;background:var(--surface-window-bar);display:flex;align-items:center;gap:14px;padding-left:30px}
+.sc .hz-w .bar span{width:18px;height:18px;border-radius:50%;background:var(--line-dark)}
+.sc .hz-s{margin:36px 36px 0 auto;width:720px;min-height:160px;background:var(--surface-row);border-radius:28px 28px 6px 28px;padding:28px 32px;font-family:var(--font-mono);font-weight:500;font-size:34px;line-height:1.42;color:var(--fg-on-dark)}
+.sc .hz-c{display:inline-block;width:16px;height:38px;background:var(--accent);vertical-align:-6px;margin-left:2px}
+.sc .hz-k{margin:30px 36px;background:var(--fg-on-dark);color:var(--cizim-murekkep);border-radius:26px;padding:34px 40px;position:relative}
+.sc .hz-k h3{font-size:42px;color:var(--cizim-vurgu);margin:0 0 12px;font-weight:800}
+.sc .hz-k em{display:block;font-style:normal;font-size:32px;margin:16px 0 6px}
+.sc .hz-k .b{display:block;height:18px;border-radius:9px;background:var(--sablon-cizgi);margin:8px 0;transform-origin:0 50%}
+.sc .hz-k .b.kisa{width:70%}
+.sc .hz-t{position:absolute;right:30px;top:24px;width:96px;height:96px;border-radius:50%;background:var(--cizim-vurgu);display:flex;align-items:center;justify-content:center}
+.sc .hz-t svg{width:56px;fill:none;stroke:var(--fg-on-dark);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.sc .hz-r{position:absolute;left:var(--safe-left);right:var(--safe-left);top:420px;height:1140px;display:flex;flex-direction:column;justify-content:center;gap:50px}
+.sc .hz-l{display:flex;align-items:center;gap:36px;background:var(--surface-window);border-radius:28px;padding:40px 44px;box-shadow:0 0 0 1px var(--line-soft)}
+.sc .hz-l b{font-size:96px;color:var(--accent);width:80px;line-height:1;font-weight:800}
+.sc .hz-l div{font-size:58px;line-height:1.1;font-weight:800;color:var(--fg-on-dark)}
+.sc .hz-l small{display:block;font-family:var(--font-mono);font-weight:500;font-size:32px;color:var(--text-muted-on-dark);margin-top:8px}
+.sc .hz-l.sec{background:var(--accent)}
+.sc .hz-l.sec b,.sc .hz-l.sec div{color:var(--bg-dark)}
+.sc .hz-l.sec small{color:var(--bg-dark)}
+.sc .hz-mk{position:absolute;left:var(--safe-left);right:var(--safe-left);top:420px;height:1140px;display:flex;align-items:center}
+.sc .hz-m{position:relative;width:100%;background:var(--surface-window);border-radius:36px;box-shadow:var(--shadow-window);padding:56px 52px;font-family:var(--font-mono);font-weight:500;font-size:52px;line-height:1.5;color:var(--fg-on-dark)}
+.sc .hz-m .v{background:linear-gradient(var(--accent-soft),var(--accent-soft)) no-repeat 0 0/0% 100%;color:var(--accent);border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sc .hz-d{position:absolute;right:-10px;bottom:-50px;background:var(--fg-on-dark);color:var(--bg-dark);font-weight:800;font-size:60px;padding:18px 40px;border-radius:18px;box-shadow:10px 10px 0 var(--accent)}
+.sc .hz-v{position:absolute;left:var(--safe-left);right:var(--safe-left);top:420px;height:1140px;display:flex;flex-wrap:wrap;align-content:center;column-gap:.22em;font-weight:800;font-size:132px;line-height:1.08;letter-spacing:-4px;color:var(--fg-on-dark)}
+.sc .hz-v span{display:inline-block}
+.sc .hz-v i{font-family:var(--font-vurgu);font-weight:400;font-style:italic;color:var(--accent);font-size:1.14em;letter-spacing:-1px}
+.sc .hz-u{position:absolute;left:0;right:0;top:560px;text-align:center;font-size:36px;font-weight:800;letter-spacing:10px;color:var(--text-muted-on-dark)}
+.sc .hz-p{position:absolute;left:125px;top:640px;width:830px;text-align:center;background:var(--fg-on-dark);color:var(--bg-dark);font-size:118px;font-weight:800;letter-spacing:2px;padding:34px 0;border-radius:var(--radius-window);box-shadow:14px 14px 0 var(--accent)}
+.sc .hz-y{position:absolute;left:var(--safe-left);width:var(--safe-w);top:930px;height:124px;background:var(--surface-window);border:2px solid var(--line-dark);border-radius:62px;display:flex;align-items:center;gap:24px;padding:0 26px;font-size:42px;font-weight:600;color:var(--fg-on-dark)}
+.sc .hz-y em{width:76px;height:76px;border-radius:50%;background:var(--accent);color:var(--bg-dark);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;font-weight:700}
+.cap-g.hapk{left:0;right:0;width:fit-content;max-width:var(--safe-w);margin:0 auto;top:1560px!important;font-size:52px!important;background:var(--accent);padding:10px 30px;border-radius:14px;gap:0 16px}
+.cap-g.hapk .w{color:var(--bg-dark);-webkit-text-stroke:0;text-shadow:none}
+
+
+.marka{position:absolute;left:var(--safe-left);top:150px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800;letter-spacing:7px;color:var(--fg-on-dark);opacity:.92}
+.marka i{width:16px;height:16px;border-radius:5px;background:var(--accent);display:block;transform:rotate(45deg)}
+
+
+.cap-g{position:absolute;left:var(--safe-left);width:var(--safe-w);display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;line-height:1.12}
+.cap-g .w{display:inline-block;font-weight:800;letter-spacing:-.5px;color:var(--fg-on-dark);-webkit-text-stroke:10px var(--cap-stroke);paint-order:stroke fill;text-shadow:0 6px 22px var(--cap-shadow)}
+.cap-g.cta{left:70px;width:calc(var(--safe-w) + 20px);padding:34px 40px;border-radius:var(--radius-window);background:var(--scrim);border-left:8px solid var(--accent);justify-content:flex-start;gap:0 18px}
+.cap-g.cta .w{-webkit-text-stroke:0;text-shadow:none}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.948" data-width="1080" data-height="1920">
+<div class="zemin"></div>
+<div class="sc" id="sc-s1" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div class="hz-z"></div><div class="hz-g"></div><div class="hz-i"></div><div class="hz-h" id="sc-s1-h" style="font-size:92px"><span id="sc-s1-bw0">Kötü</span> <span id="sc-s1-bw1">cevapta</span> <span id="sc-s1-bw2"><i>yeni</i></span> <span id="sc-s1-bw3"><i>sohbet</i></span> <span id="sc-s1-bw4">açma</span></div><div class="hz-w" id="sc-s1-w"><div class="bar"><span></span><span></span><span></span></div><div class="hz-s"><span id="sc-s1-t"></span><span class="hz-c" id="sc-s1-c"></span></div><div class="hz-k" id="sc-s1-k"><div class="hz-t" id="sc-s1-ok"><svg viewBox="0 0 56 56"><path d="M10 30L23 42L47 14"/></svg></div><h3>Claude soruyor</h3><em id="sc-s1-e0">Kime yazıyoruz?</em><span class="b" id="sc-s1-b00"></span><span class="b kisa" id="sc-s1-b01"></span><em id="sc-s1-e1">Amaç ne?</em><span class="b" id="sc-s1-b10"></span><span class="b kisa" id="sc-s1-b11"></span><em id="sc-s1-e2">Ton nasıl?</em><span class="b" id="sc-s1-b20"></span><span class="b kisa" id="sc-s1-b21"></span></div></div></div>
+<div class="sc" id="sc-s2" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div class="hz-z"></div><div class="hz-g"></div><div class="hz-i"></div><div class="hz-h" id="sc-s2-h" style="font-size:92px"><span id="sc-s2-bw0">Sebep:</span> <span id="sc-s2-bw1"><i>eksik</i></span> <span id="sc-s2-bw2">bilgi</span></div><div class="hz-r"><div class="hz-l" id="sc-s2-l0"><b>1</b><div>Kime</div></div><div class="hz-l" id="sc-s2-l1"><b>2</b><div>Ne için</div></div><div class="hz-l sec" id="sc-s2-l2"><b>3</b><div>Hangi tonda</div></div></div></div>
+<div class="sc" id="sc-s3" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div class="hz-z"></div><div class="hz-g"></div><div class="hz-i"></div><div class="hz-h" id="sc-s3-h" style="font-size:92px"><span id="sc-s3-bw0">İstem</span> <span id="sc-s3-bw1"><i>şu</i></span></div><div class="hz-mk"><div class="hz-m" id="sc-s3-m"><span class="ch">C</span><span class="ch">e</span><span class="ch">v</span><span class="ch">a</span><span class="ch">b</span><span class="ch">ı</span><span class="ch">n</span><span class="ch"> </span><span class="v"><span class="ch">g</span><span class="ch">e</span><span class="ch">n</span><span class="ch">e</span><span class="ch">l</span><span class="ch"> </span><span class="ch">k</span><span class="ch">a</span><span class="ch">l</span><span class="ch">d</span><span class="ch">ı</span></span><span class="ch">.</span><span class="ch"> </span><span class="ch">Y</span><span class="ch">a</span><span class="ch">z</span><span class="ch">m</span><span class="ch">a</span><span class="ch">d</span><span class="ch">a</span><span class="ch">n</span><span class="ch"> </span><span class="ch">ö</span><span class="ch">n</span><span class="ch">c</span><span class="ch">e</span><span class="ch"> </span><span class="ch">b</span><span class="ch">a</span><span class="ch">n</span><span class="ch">a</span><span class="ch"> </span><span class="v"><span class="ch">3</span><span class="ch"> </span><span class="ch">s</span><span class="ch">o</span><span class="ch">r</span><span class="ch">u</span></span><span class="ch"> </span><span class="ch">s</span><span class="ch">o</span><span class="ch">r</span><span class="ch">.</span><span class="ch"> </span><span class="v"><span class="ch">C</span><span class="ch">e</span><span class="ch">v</span><span class="ch">a</span><span class="ch">p</span><span class="ch">l</span><span class="ch">a</span><span class="ch">r</span><span class="ch">ı</span><span class="ch">m</span><span class="ch">l</span><span class="ch">a</span></span><span class="ch"> </span><span class="ch">y</span><span class="ch">e</span><span class="ch">n</span><span class="ch">i</span><span class="ch">d</span><span class="ch">e</span><span class="ch">n</span><span class="ch"> </span><span class="ch">y</span><span class="ch">a</span><span class="ch">z</span><span class="ch">.</span><div class="hz-d" id="sc-s3-d" style="transform:rotate(-6deg)">KOPYALA ↓</div></div></div></div>
+<div class="sc" id="sc-s4" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div class="hz-z"></div><div class="hz-g"></div><div class="hz-i"></div><div class="hz-h" id="sc-s4-h" style="font-size:92px"><span id="sc-s4-bw0">Bilmen</span> <span id="sc-s4-bw1"><i>gereken</i></span></div><div class="hz-r"><div class="hz-l sec" id="sc-s4-l0"><b>1</b><div>Soruları geçiştirme</div></div><div class="hz-l" id="sc-s4-l1"><b>2</b><div>Net cevap, iyi sonuç</div></div></div></div>
+<div class="sc" id="sc-s5" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><div class="hz-z"></div><div class="hz-g"></div><div class="hz-i"></div><div class="hz-h" id="sc-s5-h" style="font-size:92px"><span id="sc-s5-bw0">Önce</span> <span id="sc-s5-bw1"><i>kaydet,</i></span> <span id="sc-s5-bw2">sonra</span> <span id="sc-s5-bw3">dene</span></div><div class="hz-u" id="sc-s5-u">YORUMLARA YAZ</div><div class="hz-p" id="sc-s5-d" style="transform:rotate(-3deg)">SEMİNER</div><div class="hz-y"><em>SEN</em><span id="sc-s5-t"></span></div></div>
+<div class="marka" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow><i></i>AISCALE</div>
+<div class="clip cap-g hapk" id="cg0" style="top:1330px;font-size:78px" data-start="0" data-duration="0.98" data-track-index="8"><span class="w" id="cw0">Claude</span><span class="w" id="cw1">kötü</span><span class="w" id="cw2">cevap</span></div>
+<div class="clip cap-g hapk" id="cg1" style="top:1330px;font-size:80px" data-start="0.98" data-duration="0.88" data-track-index="9"><span class="w" id="cw3">verince</span><span class="w" id="cw4">yeni</span></div>
+<div class="clip cap-g hapk" id="cg2" style="top:1330px;font-size:80px" data-start="1.86" data-duration="1.12" data-track-index="10"><span class="w" id="cw5">sohbet</span><span class="w" id="cw6">açma.</span></div>
+<div class="clip cap-g hapk" id="cg3" style="top:1330px;font-size:80px" data-start="2.98" data-duration="0.693" data-track-index="11"><span class="w" id="cw7">Tek</span><span class="w" id="cw8">cümleyle</span></div>
+<div class="clip cap-g hapk" id="cg4" style="top:1330px;font-size:80px" data-start="3.673" data-duration="1.147" data-track-index="12"><span class="w" id="cw9">düzelttir.</span></div>
+<div class="clip cap-g hapk" id="cg5" style="top:1330px;font-size:80px" data-start="4.82" data-duration="0.8" data-track-index="13"><span class="w" id="cw10">Kötü</span><span class="w" id="cw11">cevabın</span></div>
+<div class="clip cap-g hapk" id="cg6" style="top:1330px;font-size:78px" data-start="5.62" data-duration="1.12" data-track-index="14"><span class="w" id="cw12">sebebi</span><span class="w" id="cw13">çoğu</span><span class="w" id="cw14">zaman</span></div>
+<div class="clip cap-g hapk" id="cg7" style="top:1330px;font-size:80px" data-start="6.74" data-duration="1.2" data-track-index="15"><span class="w" id="cw15">eksik</span><span class="w" id="cw16">bilgi:</span></div>
+<div class="clip cap-g hapk" id="cg8" style="top:1330px;font-size:80px" data-start="7.94" data-duration="0.72" data-track-index="8"><span class="w" id="cw17">kime,</span></div>
+<div class="clip cap-g hapk" id="cg9" style="top:1330px;font-size:80px" data-start="8.66" data-duration="0.72" data-track-index="9"><span class="w" id="cw18">ne</span><span class="w" id="cw19">için,</span></div>
+<div class="clip cap-g hapk" id="cg10" style="top:1330px;font-size:80px" data-start="9.38" data-duration="1.2" data-track-index="10"><span class="w" id="cw20">hangi</span><span class="w" id="cw21">tonda.</span></div>
+<div class="clip cap-g hapk" id="cg11" style="top:1330px;font-size:80px" data-start="10.58" data-duration="1.04" data-track-index="11"><span class="w" id="cw22">İstem</span><span class="w" id="cw23">şu:</span></div>
+<div class="clip cap-g hapk" id="cg12" style="top:1330px;font-size:80px" data-start="11.62" data-duration="0.88" data-track-index="12"><span class="w" id="cw24">cevabın</span><span class="w" id="cw25">genel</span></div>
+<div class="clip cap-g hapk" id="cg13" style="top:1330px;font-size:80px" data-start="12.5" data-duration="0.88" data-track-index="13"><span class="w" id="cw26">kaldı.</span></div>
+<div class="clip cap-g hapk" id="cg14" style="top:1330px;font-size:80px" data-start="13.38" data-duration="0.88" data-track-index="14"><span class="w" id="cw27">Yazmadan</span><span class="w" id="cw28">önce</span></div>
+<div class="clip cap-g hapk" id="cg15" style="top:1330px;font-size:80px" data-start="14.26" data-duration="0.8" data-track-index="15"><span class="w" id="cw29">bana</span><span class="w" id="cw30">üç</span><span class="w" id="cw31">soru</span></div>
+<div class="clip cap-g hapk" id="cg16" style="top:1330px;font-size:80px" data-start="15.06" data-duration="0.56" data-track-index="8"><span class="w" id="cw32">sor.</span></div>
+<div class="clip cap-g hapk" id="cg17" style="top:1330px;font-size:80px" data-start="15.62" data-duration="0.8" data-track-index="9"><span class="w" id="cw33">Cevaplarımla</span></div>
+<div class="clip cap-g hapk" id="cg18" style="top:1330px;font-size:80px" data-start="16.42" data-duration="1.2" data-track-index="10"><span class="w" id="cw34">yeniden</span><span class="w" id="cw35">yaz.</span></div>
+<div class="clip cap-g hapk" id="cg19" style="top:1330px;font-size:80px" data-start="17.62" data-duration="1.2" data-track-index="11"><span class="w" id="cw36">Bilmen</span><span class="w" id="cw37">gereken:</span></div>
+<div class="clip cap-g hapk" id="cg20" style="top:1330px;font-size:80px" data-start="18.82" data-duration="0.48" data-track-index="12"><span class="w" id="cw38">soruları</span></div>
+<div class="clip cap-g hapk" id="cg21" style="top:1330px;font-size:80px" data-start="19.3" data-duration="1.12" data-track-index="13"><span class="w" id="cw39">geçiştirme.</span></div>
+<div class="clip cap-g hapk" id="cg22" style="top:1330px;font-size:80px" data-start="20.42" data-duration="0.96" data-track-index="14"><span class="w" id="cw40">Cevabın</span><span class="w" id="cw41">ne</span><span class="w" id="cw42">kadar</span></div>
+<div class="clip cap-g hapk" id="cg23" style="top:1330px;font-size:80px" data-start="21.38" data-duration="1.2" data-track-index="15"><span class="w" id="cw43">netse</span><span class="w" id="cw44">sonuç</span><span class="w" id="cw45">o</span></div>
+<div class="clip cap-g hapk" id="cg24" style="top:1330px;font-size:80px" data-start="22.58" data-duration="0.96" data-track-index="8"><span class="w" id="cw46">kadar</span><span class="w" id="cw47">iyi.</span></div>
+<div class="clip cap-g hapk" id="cg25" style="top:1330px;font-size:80px" data-start="23.54" data-duration="0.72" data-track-index="9"><span class="w" id="cw48">Kaydet,</span></div>
+<div class="clip cap-g hapk" id="cg26" style="top:1330px;font-size:80px" data-start="24.26" data-duration="0.8" data-track-index="10"><span class="w" id="cw49">bir</span><span class="w" id="cw50">sonraki</span><span class="w" id="cw51">kötü</span></div>
+<div class="clip cap-g hapk" id="cg27" style="top:1330px;font-size:80px" data-start="25.06" data-duration="1.2" data-track-index="11"><span class="w" id="cw52">cevapta</span><span class="w" id="cw53">dene.</span></div>
+<div class="clip cap-g hapk" id="cg28" style="top:1330px;font-size:80px" data-start="26.26" data-duration="0.56" data-track-index="12"><span class="w" id="cw54">Claude'u</span></div>
+<div class="clip cap-g hapk" id="cg29" style="top:1330px;font-size:80px" data-start="26.82" data-duration="0.84" data-track-index="13"><span class="w" id="cw55">seminerde</span><span class="w" id="cw56">canlı</span></div>
+<div class="clip cap-g hapk" id="cg30" style="top:1330px;font-size:80px" data-start="27.66" data-duration="1.08" data-track-index="14"><span class="w" id="cw57">gösteriyoruz.</span></div>
+<div class="clip cap-g hapk" id="cg31" style="top:1330px;font-size:78px" data-start="28.74" data-duration="1.16" data-track-index="15"><span class="w" id="cw58">Yorumlara</span><span class="w" id="cw59">SEMİNER</span></div>
+<div class="clip cap-g hapk" id="cg32" style="top:1330px;font-size:80px" data-start="29.9" data-duration="0.6" data-track-index="8"><span class="w" id="cw60">yaz,</span></div>
+<div class="clip cap-g hapk" id="cg33" style="top:1330px;font-size:80px" data-start="30.5" data-duration="0.88" data-track-index="9"><span class="w" id="cw61">linki</span><span class="w" id="cw62">DM'den</span></div>
+<div class="clip cap-g hapk" id="cg34" style="top:1330px;font-size:80px" data-start="31.38" data-duration="0.568" data-track-index="10"><span class="w" id="cw63">atayım.</span></div>
+<canvas id="tus" width="10" height="10" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></canvas>
+<audio id="ses" src="assets/ses-son.wav" data-start="0" data-duration="31.948" data-track-index="9"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#sc-s1",{opacity:1},0);
+tl.set("#sc-s1",{opacity:0},4.74);
+tl.fromTo("#sc-s1 .hz-i",{scale:0.8,opacity:0.4},{scale:1.15,opacity:1,duration:3,ease:"sine.inOut",yoyo:true,repeat:1},0);
+tl.fromTo("#sc-s1-bw0",{opacity:1,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},0);
+tl.fromTo("#sc-s1-bw1",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},0.37);
+tl.fromTo("#sc-s1-bw2",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},0.59);
+tl.fromTo("#sc-s1-bw3",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},0.81);
+tl.fromTo("#sc-s1-bw4",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},1.03);
+tl.fromTo("#sc-s1-w",{y:700,rotation:4},{y:0,rotation:0,duration:0.7,ease:"power4.out"},0.6);
+{const o={n:0},el=document.querySelector("#sc-s1-t"),s="Cevabın genel kaldı. Önce bana 3 soru sor, sonra yeniden yaz.",a=Array.from(s);tl.to(o,{n:61,duration:0.4,ease:"none",onUpdate:function(){el.textContent=a.slice(0,Math.round(o.n)).join("");}},3.04);}
+tl.fromTo("#sc-s1-c",{opacity:0},{opacity:1,duration:0.3,ease:"sine.inOut",repeat:1,yoyo:true},3.04);
+tl.fromTo("#sc-s1-c",{opacity:1},{opacity:0,duration:0.1,ease:"power2.out"},3.64);
+tl.fromTo("#sc-s1-k",{opacity:0,y:60,scale:0.92},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},2.37);
+tl.fromTo("#sc-s1-e0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25},2.87);
+tl.fromTo("#sc-s1-b00",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},2.961);
+tl.fromTo("#sc-s1-b01",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},3.052);
+tl.fromTo("#sc-s1-e1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25},3.143);
+tl.fromTo("#sc-s1-b10",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},3.234);
+tl.fromTo("#sc-s1-b11",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},3.326);
+tl.fromTo("#sc-s1-e2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.25},3.417);
+tl.fromTo("#sc-s1-b20",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},3.508);
+tl.fromTo("#sc-s1-b21",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},3.599);
+tl.fromTo("#sc-s1-ok",{scale:0,rotation:-90},{scale:1,rotation:0,duration:0.45,ease:"back.out(3)"},3.79);
+tl.to("#sc-s1-w",{scale:1.03,duration:2.2,ease:"sine.inOut"},2.67);
+tl.set("#sc-s2",{opacity:1},4.74);
+tl.set("#sc-s2",{opacity:0},10.52);
+tl.fromTo("#sc-s2 .hz-i",{scale:0.8,opacity:0.4},{scale:1.15,opacity:1,duration:3,ease:"sine.inOut",yoyo:true,repeat:1},4.74);
+tl.fromTo("#sc-s2-bw0",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},4.74);
+tl.fromTo("#sc-s2-bw1",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},5.11);
+tl.fromTo("#sc-s2-bw2",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},5.33);
+tl.fromTo("#sc-s2-l0",{x:1100,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.5,ease:"power4.out"},8);
+tl.fromTo("#sc-s2-l1",{x:1100,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.5,ease:"power4.out"},8.72);
+tl.fromTo("#sc-s2-l2",{x:1100,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.5,ease:"power4.out"},9.44);
+tl.fromTo("#sc-s2-l2",{scale:1},{scale:1.05,duration:0.25,yoyo:true,repeat:1,ease:"sine.inOut"},9.99);
+tl.set("#sc-s3",{opacity:1},10.52);
+tl.set("#sc-s3",{opacity:0},17.56);
+tl.fromTo("#sc-s3 .hz-i",{scale:0.8,opacity:0.4},{scale:1.15,opacity:1,duration:3,ease:"sine.inOut",yoyo:true,repeat:2},10.52);
+tl.fromTo("#sc-s3-bw0",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},10.52);
+tl.fromTo("#sc-s3-bw1",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},10.89);
+tl.set("#sc-s3-m .ch",{opacity:0},0);
+tl.to("#sc-s3-m .ch",{opacity:1,duration:0.01,ease:"none",stagger:0.029},11.68);
+tl.to("#sc-s3-m .v",{backgroundSize:"100% 100%",duration:0.4,ease:"power2.out",stagger:0.15},14.045);
+tl.fromTo("#sc-s3-d",{scale:2.4,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-6,duration:0.35,ease:"power4.in"},15.68);
+tl.set("#sc-s4",{opacity:1},17.56);
+tl.set("#sc-s4",{opacity:0},23.48);
+tl.fromTo("#sc-s4 .hz-i",{scale:0.8,opacity:0.4},{scale:1.15,opacity:1,duration:3,ease:"sine.inOut",yoyo:true,repeat:1},17.56);
+tl.fromTo("#sc-s4-bw0",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},17.56);
+tl.fromTo("#sc-s4-bw1",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},17.93);
+tl.fromTo("#sc-s4-l0",{x:1100,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.5,ease:"power4.out"},18.88);
+tl.fromTo("#sc-s4-l0",{scale:1},{scale:1.05,duration:0.25,yoyo:true,repeat:1,ease:"sine.inOut"},19.43);
+tl.fromTo("#sc-s4-l1",{x:1100,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.5,ease:"power4.out"},20.48);
+tl.set("#sc-s5",{opacity:1},23.48);
+tl.set("#sc-s5",{opacity:0},31.948);
+tl.fromTo("#sc-s5 .hz-i",{scale:0.8,opacity:0.4},{scale:1.15,opacity:1,duration:3,ease:"sine.inOut",yoyo:true,repeat:2},23.48);
+tl.fromTo("#sc-s5-bw0",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},23.48);
+tl.fromTo("#sc-s5-bw1",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},23.85);
+tl.fromTo("#sc-s5-bw2",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},24.07);
+tl.fromTo("#sc-s5-bw3",{opacity:0,y:60,scale:1.25},{opacity:1,y:0,scale:1,duration:0.32,ease:"back.out(2.2)"},24.29);
+tl.fromTo("#sc-s5-u",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},23.48);
+tl.fromTo("#sc-s5-d",{scale:1.7,opacity:0,rotation:-3},{scale:1,opacity:1,rotation:-3,duration:0.35,ease:"power4.in"},23.63);
+{const o={n:0},el=document.querySelector("#sc-s5-t"),s="SEMİNER",a=Array.from(s);tl.to(o,{n:7,duration:0.7,ease:"none",onUpdate:function(){el.textContent=a.slice(0,Math.round(o.n)).join("");}},29.44);}
+tl.set("#cg0",{yPercent:-50},0);
+tl.fromTo("#cg0",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},0);
+tl.set("#cg0",{opacity:0},0.98);
+tl.fromTo("#cw0",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},0);
+tl.fromTo("#cw1",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},0.48);
+tl.fromTo("#cw1",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},0.48);
+tl.fromTo("#cw2",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},0.72);
+tl.set("#cg1",{yPercent:-50},0);
+tl.fromTo("#cg1",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},0.98);
+tl.set("#cg1",{opacity:0},1.86);
+tl.fromTo("#cw3",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},1.04);
+tl.fromTo("#cw4",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},1.68);
+tl.fromTo("#cw4",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},1.68);
+tl.set("#cg2",{yPercent:-50},0);
+tl.fromTo("#cg2",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},1.86);
+tl.set("#cg2",{opacity:0},2.98);
+tl.fromTo("#cw5",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},1.92);
+tl.fromTo("#cw6",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},2.32);
+tl.set("#cg3",{yPercent:-50},0);
+tl.fromTo("#cg3",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},2.98);
+tl.set("#cg3",{opacity:0},3.673);
+tl.fromTo("#cw7",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},3.04);
+tl.fromTo("#cw8",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},3.24);
+tl.set("#cg4",{yPercent:-50},0);
+tl.fromTo("#cg4",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},3.673);
+tl.set("#cg4",{opacity:0},4.82);
+tl.fromTo("#cw9",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},3.733);
+tl.set("#cg5",{yPercent:-50},0);
+tl.fromTo("#cg5",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},4.82);
+tl.set("#cg5",{opacity:0},5.62);
+tl.fromTo("#cw10",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},4.88);
+tl.fromTo("#cw11",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},5.2);
+tl.set("#cg6",{yPercent:-50},0);
+tl.fromTo("#cg6",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},5.62);
+tl.set("#cg6",{opacity:0},6.74);
+tl.fromTo("#cw12",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},5.68);
+tl.fromTo("#cw13",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},6.16);
+tl.fromTo("#cw14",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},6.48);
+tl.set("#cg7",{yPercent:-50},0);
+tl.fromTo("#cg7",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},6.74);
+tl.set("#cg7",{opacity:0},7.94);
+tl.fromTo("#cw15",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},6.8);
+tl.fromTo("#cw15",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},6.8);
+tl.fromTo("#cw16",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},7.2);
+tl.fromTo("#cw16",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},7.2);
+tl.set("#cg8",{yPercent:-50},0);
+tl.fromTo("#cg8",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},7.94);
+tl.set("#cg8",{opacity:0},8.66);
+tl.fromTo("#cw17",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},8);
+tl.set("#cg9",{yPercent:-50},0);
+tl.fromTo("#cg9",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},8.66);
+tl.set("#cg9",{opacity:0},9.38);
+tl.fromTo("#cw18",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},8.72);
+tl.fromTo("#cw19",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},8.88);
+tl.set("#cg10",{yPercent:-50},0);
+tl.fromTo("#cg10",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},9.38);
+tl.set("#cg10",{opacity:0},10.58);
+tl.fromTo("#cw20",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},9.44);
+tl.fromTo("#cw21",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},9.76);
+tl.set("#cg11",{yPercent:-50},0);
+tl.fromTo("#cg11",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},10.58);
+tl.set("#cg11",{opacity:0},11.62);
+tl.fromTo("#cw22",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},10.64);
+tl.fromTo("#cw22",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},10.64);
+tl.fromTo("#cw23",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},11.04);
+tl.set("#cg12",{yPercent:-50},0);
+tl.fromTo("#cg12",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},11.62);
+tl.set("#cg12",{opacity:0},12.5);
+tl.fromTo("#cw24",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},11.68);
+tl.fromTo("#cw25",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},12.24);
+tl.set("#cg13",{yPercent:-50},0);
+tl.fromTo("#cg13",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},12.5);
+tl.set("#cg13",{opacity:0},13.38);
+tl.fromTo("#cw26",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},12.56);
+tl.set("#cg14",{yPercent:-50},0);
+tl.fromTo("#cg14",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},13.38);
+tl.set("#cg14",{opacity:0},14.26);
+tl.fromTo("#cw27",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},13.44);
+tl.fromTo("#cw28",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},14);
+tl.set("#cg15",{yPercent:-50},0);
+tl.fromTo("#cg15",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},14.26);
+tl.set("#cg15",{opacity:0},15.06);
+tl.fromTo("#cw29",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},14.32);
+tl.fromTo("#cw30",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},14.64);
+tl.fromTo("#cw31",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},14.88);
+tl.set("#cg16",{yPercent:-50},0);
+tl.fromTo("#cg16",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},15.06);
+tl.set("#cg16",{opacity:0},15.62);
+tl.fromTo("#cw32",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},15.12);
+tl.set("#cg17",{yPercent:-50},0);
+tl.fromTo("#cg17",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},15.62);
+tl.set("#cg17",{opacity:0},16.42);
+tl.fromTo("#cw33",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},15.68);
+tl.set("#cg18",{yPercent:-50},0);
+tl.fromTo("#cg18",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},16.42);
+tl.set("#cg18",{opacity:0},17.62);
+tl.fromTo("#cw34",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},16.48);
+tl.fromTo("#cw35",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},16.92);
+tl.set("#cg19",{yPercent:-50},0);
+tl.fromTo("#cg19",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},17.62);
+tl.set("#cg19",{opacity:0},18.82);
+tl.fromTo("#cw36",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},17.68);
+tl.fromTo("#cw36",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},17.68);
+tl.fromTo("#cw37",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},18.08);
+tl.fromTo("#cw37",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},18.08);
+tl.set("#cg20",{yPercent:-50},0);
+tl.fromTo("#cg20",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},18.82);
+tl.set("#cg20",{opacity:0},19.3);
+tl.fromTo("#cw38",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},18.88);
+tl.set("#cg21",{yPercent:-50},0);
+tl.fromTo("#cg21",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},19.3);
+tl.set("#cg21",{opacity:0},20.42);
+tl.fromTo("#cw39",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},19.36);
+tl.set("#cg22",{yPercent:-50},0);
+tl.fromTo("#cg22",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},20.42);
+tl.set("#cg22",{opacity:0},21.38);
+tl.fromTo("#cw40",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},20.48);
+tl.fromTo("#cw41",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},20.96);
+tl.fromTo("#cw42",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},21.12);
+tl.set("#cg23",{yPercent:-50},0);
+tl.fromTo("#cg23",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},21.38);
+tl.set("#cg23",{opacity:0},22.58);
+tl.fromTo("#cw43",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},21.44);
+tl.fromTo("#cw44",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},22.08);
+tl.fromTo("#cw45",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},22.48);
+tl.set("#cg24",{yPercent:-50},0);
+tl.fromTo("#cg24",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},22.58);
+tl.set("#cg24",{opacity:0},23.54);
+tl.fromTo("#cw46",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},22.64);
+tl.fromTo("#cw47",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},22.92);
+tl.set("#cg25",{yPercent:-50},0);
+tl.fromTo("#cg25",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},23.54);
+tl.set("#cg25",{opacity:0},24.26);
+tl.fromTo("#cw48",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},23.6);
+tl.set("#cg26",{yPercent:-50},0);
+tl.fromTo("#cg26",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},24.26);
+tl.set("#cg26",{opacity:0},25.06);
+tl.fromTo("#cw49",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},24.32);
+tl.fromTo("#cw50",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},24.48);
+tl.fromTo("#cw51",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},24.88);
+tl.set("#cg27",{yPercent:-50},0);
+tl.fromTo("#cg27",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},25.06);
+tl.set("#cg27",{opacity:0},26.26);
+tl.fromTo("#cw52",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},25.12);
+tl.fromTo("#cw53",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},25.56);
+tl.set("#cg28",{yPercent:-50},0);
+tl.fromTo("#cg28",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},26.26);
+tl.set("#cg28",{opacity:0},26.82);
+tl.fromTo("#cw54",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},26.32);
+tl.set("#cg29",{yPercent:-50},0);
+tl.fromTo("#cg29",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},26.82);
+tl.set("#cg29",{opacity:0},27.66);
+tl.fromTo("#cw55",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},26.88);
+tl.fromTo("#cw56",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},27.48);
+tl.set("#cg30",{yPercent:-50},0);
+tl.fromTo("#cg30",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},27.66);
+tl.set("#cg30",{opacity:0},28.74);
+tl.fromTo("#cw57",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},27.72);
+tl.set("#cg31",{yPercent:-50},0);
+tl.fromTo("#cg31",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},28.74);
+tl.set("#cg31",{opacity:0},29.9);
+tl.fromTo("#cw58",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},28.8);
+tl.fromTo("#cw59",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},29.44);
+tl.fromTo("#cw59",{color:"#0F1218"},{color:"#F4F6FA",duration:0.09,ease:"none"},29.44);
+tl.set("#cg32",{yPercent:-50},0);
+tl.fromTo("#cg32",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},29.9);
+tl.set("#cg32",{opacity:0},30.5);
+tl.fromTo("#cw60",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},29.96);
+tl.set("#cg33",{yPercent:-50},0);
+tl.fromTo("#cg33",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},30.5);
+tl.set("#cg33",{opacity:0},31.38);
+tl.fromTo("#cw61",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},30.56);
+tl.fromTo("#cw62",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},30.88);
+tl.set("#cg34",{yPercent:-50},0);
+tl.fromTo("#cg34",{opacity:0,y:10},{opacity:1,y:0,duration:0.22,ease:"power3.out"},31.38);
+tl.set("#cg34",{opacity:0},31.948);
+tl.fromTo("#cw63",{opacity:0.5},{opacity:1,duration:0.09,ease:"none"},31.44);
+// Tuş: üç görünme anı (MASKOT.md 1-4). Kutu = tuval; kesişim testi docs/tasarim/2026-12-09-tus-deneme/RAPOR.md.
+(function(){
+const PLAN = [
+  {bas: 0, son: 2.1, x: 640, y: 402, w: 270, h: 234, dusus: 360, ayna: true, cikis: true, kaliplar: [{ad: "giris", bas: 0}, {ad: "merak", bas: .75}]},
+  {bas: 16.55, son: 17.5, x: 65, y: 1250, w: 240, h: 250, cikis: true, kaliplar: [{ad: "saskin", bas: 16.55}]},
+  {bas: 30.45, son: 31.948, x: 65, y: 1250, w: 240, h: 250, kaliplar: [{ad: "sevinc", bas: 30.5}]}
+];
+window.__tusPlan = PLAN;
+const s = window.Tus.sahne({tuval: document.getElementById("tus"), plan: PLAN});
+const sur = {t: 0};
+tl.to(sur, {t: 31.948, duration: 31.948, ease: "none", onUpdate: () => s.kare(sur.t)}, 0);
+window.__tusKare = s.kare;
+s.kare(0);
+})();
+window.__timelines["main"] = tl;
+</script>
+</body></html>

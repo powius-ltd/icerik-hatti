@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Maskot yön B v2: Tuş</title>
+<link rel="stylesheet" href="../ortak/pafta.css"/>
+<style>
+/* Tuş v2 belirteçleri: kobalt gövde (vurgu mavisinden koyu ve morumsu), açık hale + koyu kontur, güçlü kenar ışığı. */
+:root{
+  --maskot-govde:#2F6BEA; --maskot-govde-golge:#1D47B0; --maskot-plaka:#F4F6FA; --maskot-vurgu:#4CB782;
+  --maskot-goz:#0F1218; --maskot-goz-aki:#F4F6FA; --maskot-parlak:#FFFFFF;
+  --maskot-agiz-ic:#E0605A; --maskot-kontur:#0A0D14; --maskot-isik-kenar:#CFE6FF; --maskot-hale:#F4F6FA;
+}
+</style>
+<script>window.module={exports:{}};window.exports=window.module.exports;</script>
+<script src="../../2026-12-09-3d-spike/vendor/three.cjs"></script>
+<script>window.THREE=window.module.exports;</script>
+<script src="../ortak/yuz.js"></script>
+<script src="../ortak/pafta.js"></script>
+<script src="tus.js"></script>
+</head>
+<body>
+<script>
+(function(){
+const BILGI = {etiket: "YÖN B v2 · ENTER TUŞU", ad: "Tuş", kisilik: "Dakik, sakin, kuru espri; Enter tuşu gövde, kablo kuyruk.",
+  renkler: ["--maskot-govde", "--maskot-govde-golge", "--maskot-plaka", "--maskot-hale"]};
+window.Pafta.kur(BILGI, window.Tus.yap);
+})();
+</script>
+</body></html>
