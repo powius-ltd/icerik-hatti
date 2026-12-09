@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080"/>
+<title>Yön 2: Kontur (kalın çizgi + riso baskı)</title>
+<link rel="stylesheet" href="../ortak/ortak.css"/>
+<style>
+/* Yön 2 belirteçleri: 3 riso mürekkebi + siyah kontur + kâğıt. Sabit renk yalnız burada. */
+:root{
+  --riso-kagit:#F6EFDF; --riso-kontur:#1E1A2C; --riso-pembe:#FF5C9E; --riso-mavi:#2F6BDB; --riso-sari:#FFD23A;
+  --riso-ten:#F2B489;
+  --hat-kalin:9px; --kayma-x:8px; --kayma-y:6px;
+  --font-baslik:"Baloo 2"; --font-el:"Patrick Hand";
+}
+.m-kagit{fill:var(--riso-kagit)} .m-pembe{fill:var(--riso-pembe)} .m-mavi{fill:var(--riso-mavi)}
+.m-sari{fill:var(--riso-sari)} .m-kontur{fill:var(--riso-kontur)} .m-ten{fill:var(--riso-ten)}
+/* her parça: kâğıt örtü (alttakini kapatır) + kaymış mürekkep + üstte titrek kontur */
+.ortu{fill:var(--riso-kagit)}
+.murekkep{transform:translate(var(--kayma-x),var(--kayma-y));mix-blend-mode:multiply}
+.hat{fill:none;stroke:var(--riso-kontur);stroke-width:var(--hat-kalin);stroke-linejoin:round;stroke-linecap:round}
+.hat-ince{fill:none;stroke:var(--riso-kontur);stroke-width:4;stroke-linecap:round}
+.zemin{fill:var(--riso-kagit)}
+.tram-mavi{fill:url(#tram-mavi)} .tram-pembe{fill:url(#tram-pembe)}
+.baslik{font-family:var(--font-baslik);font-weight:800;color:var(--riso-kagit);-webkit-text-stroke:10px var(--riso-kontur);paint-order:stroke fill;
+  text-shadow:var(--kayma-x) var(--kayma-y) 0 var(--golge,var(--riso-mavi));line-height:1;letter-spacing:1px}
+.el{font-family:var(--font-el);color:var(--riso-kontur)}
+.grenli{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Titrek çizgi: kontur katmanına; seed her 2 karede değişince "çizgi kaynar". -->
+    <filter id="titrek" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="tram-mavi" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="7" cy="7" r="3.4" class="m-mavi"/></pattern>
+    <pattern id="tram-pembe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="6" cy="6" r="2.6" class="m-pembe"/></pattern>
+    <filter id="gren" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.3" result="a"/>
+      <feFlood style="flood-color:var(--riso-kontur)" flood-opacity=".25"/><feComposite in2="a" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<section class="kare" id="kanca"><svg viewBox="0 0 1080 1920" id="sahne-kanca"></svg>
+  <div class="yazi baslik" style="left:60px;top:130px;font-size:104px">Kuaförün koltukları</div>
+  <div class="yazi baslik" style="left:60px;top:250px;font-size:104px">neden</div>
+  <div class="yazi baslik" style="left:50px;top:320px;font-size:310px;color:var(--riso-pembe);--golge:var(--riso-sari);transform:rotate(-4deg)">SALI</div>
+  <div class="yazi baslik" style="left:110px;top:612px;font-size:150px;transform:rotate(2deg)">günü boş?</div>
+  <div class="yazi baslik" style="left:250px;top:930px;font-size:62px;transform:rotate(-8deg);--golge:var(--riso-pembe)">z z z</div>
+</section>
+
+<section class="kare" id="giris"><svg viewBox="0 0 1080 1920" id="sahne-giris"></svg>
+  <div class="yazi baslik" style="left:0;width:1080px;text-align:center;top:930px;font-size:150px;transform:rotate(-3deg)">ŞİRKET</div>
+  <div class="yazi baslik" style="left:0;width:1080px;text-align:center;top:1080px;font-size:150px;transform:rotate(-3deg)">OKULU</div>
+  <div class="yazi baslik" style="left:0;width:1080px;text-align:center;top:1290px;font-size:70px;--golge:var(--riso-pembe)">Pazarlama Sınıfı</div>
+  <div class="yazi baslik" style="left:690px;top:1440px;font-size:76px;color:var(--riso-sari);--golge:var(--riso-pembe);transform:rotate(9deg);text-align:center;line-height:.9">DERS<br/><span style="font-size:150px">1</span></div>
+</section>
+
+<script>
+(() => {
+  // Parça = [mürekkep, şekil]. Her parça: örtü + kaymış mürekkep + titrek kontur. Tekrar kullanılabilir kütüphane.
+  const ciz = (parcalar, ek = "") => parcalar.map(([m, s]) =>
+    `<g class="ortu">${s}</g><g class="murekkep m-${m}">${s}</g><g class="hat" filter="url(#titrek)">${s}</g>`).join("") + ek;
+  const koltuk = (x, y) => `<g transform="translate(${x} ${y})">${ciz([
+    ["mavi", `<rect x="-14" y="140" width="28" height="80"/>`],
+    ["mavi", `<ellipse cx="0" cy="228" rx="86" ry="20"/>`],
+    ["pembe", `<path d="M-72,-70 Q-76,-110 0,-112 Q76,-110 72,-70 L64,80 L-64,80 Z"/>`],
+    ["pembe", `<rect x="-100" y="60" width="200" height="84" rx="34"/>`],
+    ["sari", `<rect x="-116" y="40" width="44" height="26" rx="12"/><rect x="72" y="40" width="44" height="26" rx="12"/>`],
+  ])}</g>`;
+  const ayna = (x, y) => `<g transform="translate(${x} ${y})">${ciz([["mavi", `<rect x="-82" y="-120" width="164" height="230" rx="80"/>`]])}
+    <path d="M-40,-50 l26,-30 M-46,-14 l50,-58" class="hat-ince" style="stroke:var(--riso-kagit);stroke-width:10"/></g>`;
+  const selin = (x, y) => `<g transform="translate(${x} ${y}) rotate(-6)">
+    <path d="M150,-120 L60,360" class="hat" style="stroke-width:18"/><path d="M150,-120 L60,360" style="stroke:var(--riso-sari);stroke-width:8;fill:none"/>
+    ${ciz([["sari", `<path d="M20,340 L100,340 L120,420 L0,420 Z"/>`]])}
+    <path d="M-20,230 C-30,300 -10,330 -30,400 M30,230 C40,300 20,330 40,400" class="hat" style="stroke-width:30"/>
+    <path d="M-20,230 C-30,300 -10,330 -30,400 M30,230 C40,300 20,330 40,400" style="stroke:var(--riso-ten);stroke-width:14;fill:none"/>
+    ${ciz([["kontur", `<ellipse cx="-34" cy="404" rx="30" ry="14"/><ellipse cx="46" cy="404" rx="30" ry="14"/>`],
+      ["mavi", `<path d="M-60,30 Q0,-10 60,30 Q90,140 70,250 L-70,250 Q-90,140 -60,30Z"/>`]])}
+    <path d="M50,60 C110,90 90,10 128,-10 M-52,60 C-70,140 40,130 96,60" class="hat" style="stroke-width:30"/>
+    <path d="M50,60 C110,90 90,10 128,-10 M-52,60 C-70,140 40,130 96,60" style="stroke:var(--riso-ten);stroke-width:14;fill:none"/>
+    ${ciz([["ten", `<circle cx="0" cy="-50" r="66"/>`], ["kontur", `<path d="M-68,-50 Q-70,-126 0,-122 Q70,-126 68,-50 Q50,-96 0,-92 Q-50,-96 -68,-50Z"/><circle cx="10" cy="-140" r="32"/>`],
+      ["pembe", `<ellipse cx="4" cy="-8" rx="18" ry="24"/>`]])}
+    <path d="M-38,-52 q14,10 28,0 M14,-52 q14,10 28,0" class="hat-ince" style="stroke-width:6"/>
+    <path d="M-50,-80 l18,6 M50,-80 l-18,6" class="hat-ince"/></g>`;
+  const orumcek = (x, y) => `<g transform="translate(${x} ${y}) scale(1.6)" class="hat-ince" style="stroke-width:3">
+    <path d="M0,0 L90,0 M0,0 L0,90 M0,0 L80,50 M0,0 L50,85 M0,0 L90,26"/>
+    <path d="M30,0 Q22,10 28,24 Q14,22 0,30 M60,0 Q48,22 58,44 Q30,46 0,60 M80,50 Q70,70 50,85"/>
+    <path d="M58,44 L58,120"/>${ciz([["kontur", `<circle cx="58" cy="128" r="10"/>`]])}</g>`;
+
+  document.getElementById("sahne-kanca").innerHTML = `
+    <rect width="1080" height="1920" class="zemin"/>
+    <rect x="0" y="780" width="1080" height="620" class="tram-mavi" opacity=".55"/>
+    <path d="M-10,1400 L1090,1400" class="hat" filter="url(#titrek)"/>
+    <rect x="0" y="1400" width="1080" height="520" class="m-sari"/>
+    <rect x="0" y="1400" width="1080" height="520" class="tram-pembe" opacity=".35"/>
+    <g transform="translate(610 836) rotate(-2)">${ciz([["sari", `<rect x="-230" y="-50" width="460" height="100" rx="20"/>`]])}
+      <text x="0" y="22" text-anchor="middle" style="font:800 62px var(--font-baslik);fill:var(--riso-kontur)">SELİN KUAFÖR</text></g>
+    ${ayna(400, 1050)}${ayna(620, 1050)}${ayna(840, 1050)}
+    <ellipse cx="400" cy="1504" rx="110" ry="22" class="tram-mavi"/><ellipse cx="620" cy="1504" rx="110" ry="22" class="tram-mavi"/><ellipse cx="840" cy="1504" rx="110" ry="22" class="tram-mavi"/>
+    ${koltuk(400, 1280)}${koltuk(620, 1280)}${koltuk(840, 1280)}
+    ${orumcek(522, 1150)}
+    <g transform="translate(150 900) rotate(-5)">${ciz([["kagit", `<rect x="-74" y="-70" width="148" height="150" rx="10"/>`], ["pembe", `<rect x="-74" y="-70" width="148" height="46" rx="10"/>`]])}
+      <text x="0" y="-36" text-anchor="middle" style="font:800 34px var(--font-baslik);fill:var(--riso-kagit)">SALI</text>
+      <text x="0" y="56" text-anchor="middle" style="font:800 78px var(--font-baslik);fill:var(--riso-kontur)">9</text></g>
+    ${selin(150, 1130)}
+    <text x="540" y="1700" text-anchor="middle" style="font:56px var(--font-el);fill:var(--riso-kontur)">salı, 14:20 · bir tek örümcek uğradı</text>
+    <rect width="1080" height="1920" filter="url(#gren)" class="grenli"/>`;
+
+  const isinlar = Array.from({ length: 18 }, (_, i) => {
+    const a = (i / 18) * Math.PI * 2, b = a + 0.12;
+    return `M0,0 L${Math.cos(a) * 900},${Math.sin(a) * 900} L${Math.cos(b) * 900},${Math.sin(b) * 900}Z`;
+  }).join(" ");
+  document.getElementById("sahne-giris").innerHTML = `
+    <rect width="1080" height="1920" class="m-mavi"/>
+    <g transform="translate(540 560)"><path d="${isinlar}" class="m-sari" opacity=".9"/></g>
+    <rect width="1080" height="1920" class="tram-pembe" opacity=".18"/>
+    <g transform="translate(540 540) rotate(14)">${ciz([
+      ["kontur", `<rect x="-22" y="-250" width="44" height="70" rx="14"/>`],
+      ["sari", `<path d="M-150,120 Q-160,-180 0,-200 Q160,-180 150,120 L196,170 L-196,170 Z"/>`],
+      ["pembe", `<rect x="-210" y="160" width="420" height="44" rx="20"/>`],
+      ["kontur", `<circle cx="20" cy="236" r="40"/>`]])}
+      <path d="M-90,-120 Q-110,0 -96,100" class="hat-ince" style="stroke:var(--riso-kagit);stroke-width:16"/></g>
+    <g class="hat" style="stroke-width:14" filter="url(#titrek)">
+      <path d="M210,330 l-80,-60 M190,470 l-110,-10 M220,610 l-90,50 M870,330 l80,-60 M890,470 l110,-10 M860,610 l90,50"/></g>
+    <g transform="translate(540 1335)">${ciz([["pembe", `<rect x="-330" y="-60" width="660" height="110" rx="55"/>`]])}</g>
+    <g transform="translate(800 1560) rotate(9)">${ciz([["kontur", `<circle r="150"/>`]])}</g>
+    <rect width="1080" height="1920" filter="url(#gren)" class="grenli"/>`;
+})();
+</script>
+</body>
+</html>

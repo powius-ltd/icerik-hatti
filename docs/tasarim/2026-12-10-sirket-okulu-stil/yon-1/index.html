@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080"/>
+<title>Yön 1: Makas (kâğıt kolaj)</title>
+<link rel="stylesheet" href="../ortak/ortak.css"/>
+<style>
+/* Yön 1 belirteçleri: kraft zemin + 5 kâğıt rengi + kopça. Sabit renk yalnız burada. */
+:root{
+  --kagit-zemin:#C79B6A; --kagit-krem:#F4EBDA; --kagit-kirmizi:#D8452B; --kagit-lacivert:#233250;
+  --kagit-hardal:#E8A93A; --kagit-gumus:#B9C3C9; --kagit-ten:#E9B48F; --kagit-kopca:#9A7A2C;
+  --kagit-golge:#2A1A0C; --kagit-lif:#5A3A1C; --kagit-cizgi:#7FA3C8; --kagit-bant:#EFE3B8;
+  --font-baslik:"Archivo Black"; --font-el:"Caveat";
+}
+.zemin{fill:var(--kagit-zemin)} .krem{fill:var(--kagit-krem)} .kirmizi{fill:var(--kagit-kirmizi)}
+.lacivert{fill:var(--kagit-lacivert)} .hardal{fill:var(--kagit-hardal)} .gumus{fill:var(--kagit-gumus)}
+.ten{fill:var(--kagit-ten)} .kopca{fill:var(--kagit-kopca)} .cizgi{stroke:var(--kagit-cizgi);stroke-width:3}
+.bant{fill:var(--kagit-bant);opacity:.82}
+.golge-renk{flood-color:var(--kagit-golge)} .lif-renk{flood-color:var(--kagit-lif)}
+.lif{mix-blend-mode:multiply;opacity:.35}
+/* Kanca: her kelime öbeği ayrı kesilmiş şerit; yırtık kenar yalnız arka plana (yazı bozulmasın). */
+.serit{position:absolute;font-family:var(--font-baslik);color:var(--kagit-lacivert);padding:14px 30px 22px;line-height:1}
+.serit::before{content:"";position:absolute;inset:0;background:var(--serit-renk,var(--kagit-krem));filter:url(#yirtik);z-index:-1}
+.serit{isolation:isolate}
+.el{font-family:var(--font-el);font-weight:700;color:var(--kagit-lacivert)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Yırtık kenar + kâğıt gölgesi: aynı filtre her parçada; seed farkı her parçayı ayrı keser. -->
+    <filter id="yirtik" x="-6%" y="-12%" width="112%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDropShadow in="d" dx="4" dy="7" stdDeviation="3" class="golge-renk" flood-opacity=".38"/>
+    </filter>
+    <filter id="yirtik2" x="-6%" y="-6%" width="112%" height="115%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="g"/>
+      <feDisplacementMap in="SourceGraphic" in2="g" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDropShadow in="d" dx="3" dy="6" stdDeviation="2.5" class="golge-renk" flood-opacity=".34"/>
+    </filter>
+    <filter id="lif" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -1.05" result="a"/>
+      <feFlood class="lif-renk" result="f"/>
+      <feComposite in="f" in2="a" operator="in"/>
+    </filter>
+    <pattern id="duvar-kagidi" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" class="krem"/><rect x="0" width="22" height="60" class="hardal" opacity=".22"/>
+    </pattern>
+    <pattern id="doseme" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" class="lacivert"/><rect width="60" height="60" class="krem"/><rect x="60" y="60" width="60" height="60" class="krem"/>
+    </pattern>
+    <!-- Berber koltuğu: ayrı kesilmiş 5 parça, tekrar kullanılabilir. -->
+    <g id="koltuk">
+      <rect x="-14" y="150" width="28" height="90" class="gumus" filter="url(#yirtik2)"/>
+      <ellipse cx="0" cy="250" rx="80" ry="18" class="gumus" filter="url(#yirtik2)"/>
+      <rect x="-70" y="-60" width="140" height="150" rx="40" class="kirmizi" filter="url(#yirtik2)"/>
+      <rect x="-92" y="80" width="184" height="66" rx="26" class="kirmizi" filter="url(#yirtik2)"/>
+      <rect x="-96" y="50" width="30" height="22" rx="10" class="lacivert" filter="url(#yirtik2)"/>
+      <rect x="66" y="50" width="30" height="22" rx="10" class="lacivert" filter="url(#yirtik2)"/>
+      <circle cx="0" cy="150" r="7" class="kopca"/>
+    </g>
+    <g id="ayna">
+      <ellipse rx="92" ry="128" class="krem" filter="url(#yirtik2)"/>
+      <ellipse rx="74" ry="108" class="gumus"/>
+      <path d="M-40,-60 L-10,-90 M-48,-20 L10,-80" class="cizgi" style="stroke:var(--kagit-krem);stroke-width:8;stroke-linecap:round" opacity=".7"/>
+    </g>
+    <rect id="bant" x="-50" y="-16" width="100" height="32" class="bant"/>
+  </defs>
+</svg>
+
+<!-- ============ KANCA ============ -->
+<section class="kare" id="kanca">
+<svg viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" class="zemin"/>
+  <!-- duvar ve döşeme: iki büyük yırtık kâğıt -->
+  <g transform="rotate(-1.2 540 1150)">
+    <rect x="30" y="820" width="1020" height="600" fill="url(#duvar-kagidi)" filter="url(#yirtik)"/>
+  </g>
+  <g transform="rotate(.8 540 1500)">
+    <rect x="10" y="1390" width="1060" height="260" fill="url(#doseme)" filter="url(#yirtik)"/>
+  </g>
+  <!-- tabela -->
+  <g transform="translate(590 840) rotate(-3)">
+    <rect x="-250" y="-52" width="500" height="104" class="hardal" filter="url(#yirtik)"/>
+    <text x="0" y="22" text-anchor="middle" style="font:58px var(--font-baslik);fill:var(--kagit-lacivert);letter-spacing:4px">SELİN KUAFÖR</text>
+    <use href="#bant" transform="translate(-240 -46) rotate(-30) scale(.7)"/>
+    <use href="#bant" transform="translate(240 -46) rotate(28) scale(.7)"/>
+  </g>
+  <!-- aynalar + boş koltuklar -->
+  <use href="#ayna" transform="translate(410 1060) rotate(-2)"/>
+  <use href="#ayna" transform="translate(640 1056) rotate(1.5)"/>
+  <use href="#ayna" transform="translate(870 1064) rotate(-1)"/>
+  <use href="#koltuk" transform="translate(410 1270) rotate(-1.5)"/>
+  <use href="#koltuk" transform="translate(640 1262) rotate(1)"/>
+  <use href="#koltuk" transform="translate(870 1274) rotate(-.6)"/>
+  <!-- takvim: "SALI" -->
+  <g transform="translate(150 960) rotate(4)">
+    <rect x="-80" y="-90" width="160" height="180" class="krem" filter="url(#yirtik)"/>
+    <rect x="-80" y="-90" width="160" height="52" class="kirmizi"/>
+    <text x="0" y="-52" text-anchor="middle" style="font:34px var(--font-baslik);fill:var(--kagit-krem)">SALI</text>
+    <text x="0" y="56" text-anchor="middle" class="el" style="font-size:104px;fill:var(--kagit-lacivert);font-family:var(--font-el);font-weight:700">9</text>
+    <use href="#bant" transform="translate(0 -96) scale(.6)"/>
+  </g>
+  <!-- Selin: kâğıt kukla, eklemleri kopçalı; telefona bakıyor -->
+  <g transform="translate(160 1180)">
+    <rect x="-36" y="210" width="28" height="170" class="lacivert" filter="url(#yirtik2)"/>
+    <rect x="10" y="210" width="28" height="170" class="lacivert" filter="url(#yirtik2)" transform="rotate(4 24 210)"/>
+    <path d="M-70,40 Q0,0 70,40 L86,240 L-86,240 Z" class="hardal" filter="url(#yirtik2)"/>
+    <path d="M-40,70 L40,70 L54,236 L-54,236 Z" class="krem" filter="url(#yirtik2)"/>
+    <rect x="50" y="48" width="26" height="104" rx="12" class="ten" filter="url(#yirtik2)" transform="rotate(8 63 54)"/>
+    <rect x="-76" y="48" width="26" height="104" rx="12" class="ten" filter="url(#yirtik2)" transform="rotate(-8 -63 54)"/>
+    <rect x="-26" y="84" width="52" height="84" rx="8" class="lacivert" filter="url(#yirtik2)" transform="rotate(-6 0 126)"/>
+    <rect x="10" y="134" width="58" height="26" rx="12" class="ten" filter="url(#yirtik2)" transform="rotate(-14 62 146)"/>
+    <rect x="-68" y="134" width="58" height="26" rx="12" class="ten" filter="url(#yirtik2)" transform="rotate(14 -62 146)"/>
+    <circle cx="63" cy="54" r="7" class="kopca"/><circle cx="-63" cy="54" r="7" class="kopca"/>
+    <circle cx="56" cy="146" r="6" class="kopca"/><circle cx="-56" cy="146" r="6" class="kopca"/>
+    <circle cx="0" cy="-30" r="58" class="ten" filter="url(#yirtik2)"/>
+    <path d="M-62,-30 Q-58,-100 0,-96 Q58,-100 62,-30 Q40,-70 0,-66 Q-40,-70 -62,-30Z" class="lacivert" filter="url(#yirtik2)"/>
+    <circle cx="-10" cy="-120" r="30" class="lacivert" filter="url(#yirtik2)"/>
+    <path d="M14,-14 q12,10 24,0" style="fill:none;stroke:var(--kagit-lacivert);stroke-width:6;stroke-linecap:round"/>
+    <path d="M-30,-14 q12,10 24,0" style="fill:none;stroke:var(--kagit-lacivert);stroke-width:6;stroke-linecap:round"/>
+    <circle cx="0" cy="12" r="6" class="kirmizi"/>
+      </g>
+  <g transform="translate(300 1720) rotate(-3)">
+    <rect x="-230" y="-56" width="460" height="100" class="krem" filter="url(#yirtik)"/>
+    <text x="0" y="14" text-anchor="middle" style="font-family:var(--font-el);font-weight:700;font-size:56px;fill:var(--kagit-lacivert)">salı 14:20 · 0 müşteri</text>
+    <use href="#bant" transform="translate(-220 -50) rotate(-35) scale(.6)"/>
+  </g>
+  <rect width="1080" height="1920" filter="url(#lif)" class="lif"/>
+</svg>
+<div class="serit yazi" style="left:62px;top:196px;font-size:96px;transform:rotate(-2.5deg)">Kuaförün</div>
+<div class="serit yazi" style="left:96px;top:330px;font-size:78px;transform:rotate(1.4deg)">koltukları neden</div>
+<div class="serit yazi" style="left:46px;top:452px;font-size:128px;transform:rotate(-1.6deg);--serit-renk:var(--kagit-kirmizi);color:var(--kagit-krem)">SALI günü</div>
+<div class="serit yazi" style="left:430px;top:612px;font-size:128px;transform:rotate(3deg);--serit-renk:var(--kagit-hardal)">boş?</div>
+</section>
+
+<!-- ============ GİRİŞ / IDENT ============ -->
+<section class="kare" id="giris">
+<svg viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" class="zemin"/>
+  <!-- defter yaprağı -->
+  <g transform="rotate(-2.5 540 980)">
+    <rect x="110" y="520" width="860" height="1000" class="krem" filter="url(#yirtik)"/>
+    <g class="cizgi" opacity=".55">
+      <line x1="110" y1="700" x2="970" y2="700"/><line x1="110" y1="790" x2="970" y2="790"/><line x1="110" y1="880" x2="970" y2="880"/>
+      <line x1="110" y1="970" x2="970" y2="970"/><line x1="110" y1="1060" x2="970" y2="1060"/><line x1="110" y1="1150" x2="970" y2="1150"/>
+      <line x1="110" y1="1240" x2="970" y2="1240"/><line x1="110" y1="1330" x2="970" y2="1330"/><line x1="110" y1="1420" x2="970" y2="1420"/>
+    </g>
+    <line x1="220" y1="520" x2="220" y2="1520" style="stroke:var(--kagit-kirmizi);stroke-width:3" opacity=".7"/>
+    <use href="#bant" transform="translate(170 530) rotate(-38) scale(1.1)"/>
+    <use href="#bant" transform="translate(910 530) rotate(34) scale(1.1)"/>
+  </g>
+  <!-- ders zili: kesik kâğıt çan + "çın" şeritleri -->
+  <g transform="translate(540 330) rotate(-12)">
+    <path d="M-110,90 Q-110,-70 0,-90 Q110,-70 110,90 L140,120 L-140,120 Z" class="hardal" filter="url(#yirtik)"/>
+    <rect x="-150" y="112" width="300" height="34" rx="14" class="lacivert" filter="url(#yirtik2)"/>
+    <circle cx="0" cy="160" r="30" class="lacivert" filter="url(#yirtik2)"/>
+    <rect x="-18" y="-130" width="36" height="50" rx="10" class="lacivert" filter="url(#yirtik2)"/>
+    <circle cx="0" cy="-100" r="7" class="kopca"/>
+  </g>
+  <g class="kirmizi">
+    <rect x="200" y="250" width="90" height="22" filter="url(#yirtik2)" transform="rotate(-20 245 261)"/>
+    <rect x="180" y="340" width="110" height="22" filter="url(#yirtik2)" transform="rotate(4 235 351)"/>
+    <rect x="800" y="230" width="90" height="22" filter="url(#yirtik2)" transform="rotate(24 845 241)"/>
+    <rect x="800" y="330" width="110" height="22" filter="url(#yirtik2)" transform="rotate(-2 855 341)"/>
+  </g>
+  <rect width="1080" height="1920" filter="url(#lif)" class="lif"/>
+</svg>
+<div class="serit yazi" style="left:170px;top:640px;font-size:104px;transform:rotate(-3deg);--serit-renk:var(--kagit-lacivert);color:var(--kagit-krem);letter-spacing:3px">ŞİRKET</div>
+<div class="serit yazi" style="left:330px;top:780px;font-size:104px;transform:rotate(1.5deg);--serit-renk:var(--kagit-lacivert);color:var(--kagit-krem);letter-spacing:3px">OKULU</div>
+<div class="serit yazi" style="left:180px;top:990px;font-size:72px;transform:rotate(-1deg);--serit-renk:var(--kagit-kirmizi);color:var(--kagit-krem)">Pazarlama Sınıfı</div>
+<div class="yazi el" style="left:300px;top:1120px;font-size:240px;transform:rotate(-4deg)">Ders 1</div>
+<div class="yazi" style="left:250px;top:1140px"><svg width="700" height="330" viewBox="0 0 560 300" preserveAspectRatio="none">
+  <path d="M40,160 C30,40 300,10 500,60 C560,90 540,250 300,270 C120,285 40,230 60,120" style="fill:none;stroke:var(--kagit-kirmizi);stroke-width:9;stroke-linecap:round"/>
+</svg></div>
+</section>
+</body>
+</html>
