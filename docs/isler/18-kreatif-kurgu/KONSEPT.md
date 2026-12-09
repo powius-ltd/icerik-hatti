@@ -11,3 +11,23 @@ Kaynak: ORNEK.md, FORMATLAR.md (kanıt zayıf, satıcı ağırlıklı), bizim an
 
 Ölçüt (eşit yaşta, 48 sa): 3 sn kalma, ortalama izleme, kayıt, SEMİNER yorumu; mevcut format ortalamasıyla kıyas.
 Tuş maskotu P1 ve P3'te yan karakter olarak denenebilir; ana kanca değil.
+
+## Güncelleme 10 Ara: "Şirket Okulu" (ücretsiz hat, kredisiz)
+Kullanıcı: Higgsfield sürekli üretimde kredi sorunu, kullanılmaz; seriler satış, pazarlama, finans, şirket yönetimi; komple bilgi birikimi.
+
+Biçim (her video, 30–45 sn): **vaka hikâyesi → tek ders → AI ile uygula**.
+1. 0–3 sn merak açığı: gerçek bir şirket/kişi vakası ("IKEA mağazası neden labirent gibi?").
+2. 3–25 sn hikâye: klon ses anlatı + hareketli çizim/3D (HTML hattı), stok b-roll (ücretsiz), agy görsel (ücretsiz kota).
+3. 25–38 sn ders: tek cümlelik ilke, kendi işine çevir.
+4. 38–45 sn uygulama: "Bunu Claude'a şöyle yaptır" istemi + "yorumlara SEMİNER".
+
+| Gün | Seri | Örnek bölümler |
+|---|---|---|
+| Pzt | Satış Masası | Fiyatı söyledikten sonra susmak; "pahalı" itirazı; ilk 10 müşteri |
+| Sal | Pazarlama Odası | IKEA labirenti; Red Bull ürünü değil hikâyeyi satar; çapa fiyat |
+| Çar | Para Defteri | Ciro değil nakit öldürür; fiyat artırmanın matematiği; abonelik tuzağı |
+| Per | Patron Notu | İlk işe alım hatası; Amazon 2 pizza kuralı; toplantı maliyeti |
+| Cum | AI Atölye | Haftanın AI aracı/istemi (mevcut kopyala-kullan) |
+
+Kimlik: her serinin tek renk + kapak kalıbı + açılış sesi; seri numarası ("Para Defteri #3"). Maliyet: ses ~0,1 $/video, gerisi 0 $.
+Ölçüt: 2 hafta, eşit yaşta 3 sn kalma, ortalama izleme, kayıt, SEMİNER yorumu; mevcut format ortalamasıyla kıyas.
