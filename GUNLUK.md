@@ -1,6 +1,7 @@
 # Günlük
 
 ## Bekleyen
+- sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render ~5,4 sn/kare → 40 sn ≈ 43 dk (hedef ≤10 dk, ana oturumun hız işi); (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
 - 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta taslağı `docs/isler/19-sirket-okulu/KONU-HAVUZU.md`.
 - 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
 - Sabah 3 Ara: gece koşusu (`GUN=2026-12-03 … gece-12.sh takvim`) videolarını izle → kullanıcı "tamam" → 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem zamanla (`paylasim_onay: evet` + `reels.sh paylas <id> SS:DD 2026-12-03`); teslim `/home/dev/teslim/icerik-hatti/2026-12-03-dort-reels/`.
@@ -20,6 +21,9 @@
 - rclone ortak client_id 2026'da kapanıyor: kendi Google client_id'si (~10 dk).
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
+
+## 2026-12-10
+- sirket-okulu skill (skill-kur): müfredat 14 parça, onaylı 54 kural (+D10, B11, I5 deneme/karneden), kör deneme finans-01-nakit 10 sn kesit (render 10 dk 53 sn, ~5,4 sn/kare; ident ve altyazı F1 ihlali düzeltildi), karne GEÇTİ 0/9/10, Orta maddeler işlendi · 28e9518
 
 ## 2026-12-02
 - Bugün 3 Reels zamanlandı (kullanıcı): 12:00 model-mutfak · Zernio 6b0fc3ff831e0a4cbe868045; 15:00 haftalik-rapor (yeni, kopyala-kullan, 36 sn, −14,4 LUFS, −1,6 dBTP elle sınırlayıcı, ses 506 karakter ~0,07 $) · Zernio 6b0fc601a229b03e1d28ca89; 18:00 kanca-yaz · Zernio 6b0fc402831e0a4cbe868065. Koşular `kosular/2026-12-02-reels/`e taşındı.
