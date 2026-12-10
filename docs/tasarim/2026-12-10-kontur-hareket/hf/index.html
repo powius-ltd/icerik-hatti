@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Şirket Okulu · Kontur hareket denemesi (kanca + giriş)</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="kontur.js"></script>
+<link rel="stylesheet" href="ortak/ortak.css"/>
+<style>
+/* Yön 2 belirteçleri (yon-2/index.html ile aynı). Sabit renk yalnız burada. */
+:root{
+  --riso-kagit:#F6EFDF; --riso-kontur:#1E1A2C; --riso-pembe:#FF5C9E; --riso-mavi:#2F6BDB; --riso-sari:#FFD23A;
+  --riso-ten:#F2B489;
+  --hat-kalin:9px; --kayma-x:8px; --kayma-y:6px;
+  --font-baslik:"Baloo 2"; --font-el:"Patrick Hand";
+}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--riso-kagit)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.m-kagit{fill:var(--riso-kagit)} .m-pembe{fill:var(--riso-pembe)} .m-mavi{fill:var(--riso-mavi)}
+.m-sari{fill:var(--riso-sari)} .m-kontur{fill:var(--riso-kontur)} .m-ten{fill:var(--riso-ten)}
+.ortu{fill:var(--riso-kagit)}
+.murekkep{transform:translate(var(--kayma-x),var(--kayma-y));mix-blend-mode:multiply}
+.hat{fill:none;stroke:var(--riso-kontur);stroke-width:var(--hat-kalin);stroke-linejoin:round;stroke-linecap:round}
+.hat-ince{fill:none;stroke:var(--riso-kontur);stroke-width:4;stroke-linecap:round}
+.zemin{fill:var(--riso-kagit)}
+.tram-mavi{fill:url(#tram-mavi)} .tram-pembe{fill:url(#tram-pembe)}
+.sahne{position:absolute;inset:0}
+.baslik{font-family:var(--font-baslik);font-weight:800;color:var(--riso-kagit);-webkit-text-stroke:10px var(--riso-kontur);paint-order:stroke fill;
+  text-shadow:var(--kayma-x) var(--kayma-y) 0 var(--golge,var(--riso-mavi));line-height:1;letter-spacing:1px;filter:url(#titrek-yazi)}
+.el{font-family:var(--font-el);color:var(--riso-kontur)}
+/* Gren: önceden çizilmiş 360 px karo (feTurbulence her karede 7-9 sn sürüyordu). */
+.grenli{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:url(gren-karo.png) repeat}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Çizgi kaynaması: gürültü önceden çizilmiş 3 görsel (gurultu-N.jpg); kare(t) 12 fps'te görseli değiştirir.
+         feTurbulence her karede hesaplanınca kare başı 5-10 sn sürüyordu. Görsel yerel koordinatı ±1 ekran kaplar. -->
+    <filter id="titrek" x="-5%" y="-5%" width="110%" height="110%" primitiveUnits="userSpaceOnUse">
+      <feImage class="gurultu" href="gurultu-0.jpg" x="-1080" y="-1920" width="3240" height="5760" preserveAspectRatio="none" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="titrek-yazi" x="-5%" y="-10%" width="110%" height="120%" primitiveUnits="userSpaceOnUse">
+      <feImage class="gurultu" href="gurultu-1.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="none" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="tram-mavi" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="7" cy="7" r="3.4" class="m-mavi"/></pattern>
+    <pattern id="tram-pembe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="6" cy="6" r="2.6" class="m-pembe"/></pattern>
+  </defs>
+</svg>
+
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.6" data-width="1080" data-height="1920">
+  <div class="sahne" id="kanca" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sahne-kanca" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="k-1" style="left:60px;top:130px;font-size:104px">Kuaförün koltukları</div>
+    <div class="yazi baslik" id="k-2" style="left:60px;top:250px;font-size:104px">neden</div>
+    <div class="yazi baslik" id="k-3" style="left:50px;top:320px;font-size:310px;color:var(--riso-pembe);--golge:var(--riso-sari)">SALI</div>
+    <div class="yazi baslik" id="k-4" style="left:110px;top:612px;font-size:150px">günü boş?</div>
+    <div class="yazi baslik" id="k-z" style="left:250px;top:930px;font-size:62px;--golge:var(--riso-pembe)">z z z</div>
+    <div class="yazi el" id="k-alt" style="left:0;width:1080px;text-align:center;top:1650px;font-size:56px"></div>
+  </div>
+  <div class="sahne" id="giris" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sahne-giris" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="g-1" style="left:0;width:1080px;text-align:center;top:930px;font-size:150px">ŞİRKET</div>
+    <div class="yazi baslik" id="g-2" style="left:0;width:1080px;text-align:center;top:1080px;font-size:150px">OKULU</div>
+    <div class="yazi baslik" id="g-3" style="left:0;width:1080px;text-align:center;top:1290px;font-size:70px;--golge:var(--riso-pembe)">Pazarlama Sınıfı</div>
+    <div class="yazi baslik" id="g-4" style="left:690px;top:1440px;font-size:76px;color:var(--riso-sari);--golge:var(--riso-pembe);text-align:center;line-height:.9">DERS<br/><span style="font-size:150px">1</span></div>
+  </div>
+  <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="perde" style="position:absolute;left:0;top:0" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></svg>
+  <div class="grenli"></div>
+</div>
+
+<script>
+(() => {
+  const K = window.Kontur;
+  const FPS = 12;                       // "ikilerle" kısıtlı animasyon: tüm hareket 12 fps adımda
+  const SURE = 5.6, GECIS = 3.0, GIRIS = 3.3;
+  const c01 = (x) => Math.max(0, Math.min(1, x));
+  const ilerle = (t, bas, sure) => c01((t - bas) / sure);
+  const geri = (p) => { const q = p - 1; return 1 + 2.7 * q * q * q + 1.7 * q * q; };   // outBack
+  const sek = (p) => {                  // outBounce
+    const n = 7.5625, d = 2.75;
+    if (p < 1 / d) return n * p * p;
+    if (p < 2 / d) return n * (p -= 1.5 / d) * p + 0.75;
+    if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + 0.9375;
+    return n * (p -= 2.625 / d) * p + 0.984375;
+  };
+  const sozde = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }; // adıma bağlı sabit "rastgele"
+  const $ = (id) => document.getElementById(id);
+  const el = { kanca: $("kanca"), giris: $("giris"), sk: $("sahne-kanca"), sg: $("sahne-giris"), perde: $("perde"), gurultu: [...document.querySelectorAll(".gurultu")],
+    k1: $("k-1"), k2: $("k-2"), k3: $("k-3"), k4: $("k-4"), kz: $("k-z"), kalt: $("k-alt"), g1: $("g-1"), g2: $("g-2"), g3: $("g-3"), g4: $("g-4") };
+
+  // Damga: büyükten oturur (outBack), görünmeden önce gizli. temel: duruş dönüşü.
+  const damga = (d, t, bas, temel = "", sure = 0.25, buyuk = 1.8) => {
+    if (t < bas) { d.style.opacity = 0; return; }
+    const s = buyuk + (1 - buyuk) * geri(ilerle(t, bas, sure));
+    d.style.opacity = 1; d.style.transform = `${temel} scale(${s.toFixed(3)})`; d.style.transformOrigin = "30% 60%";
+  };
+  const ALT = "salı, 14:20 · bir tek örümcek uğradı";
+
+  function kanca(t, adim) {
+    // Ekran sarsıntısı: SALI oturunca 0,25-0,5 sn (ilk kare kancayı taşımalı: tüm başlık ≤ 0,6 sn)
+    const sars = t > 0.25 && t < 0.5 ? 1 - ilerle(t, 0.25, 0.25) : 0;
+    const sx = (sozde(adim) - 0.5) * 36 * sars, sy = (sozde(adim + 9) - 0.5) * 36 * sars;
+    el.kanca.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+
+    const koltuklar = [400, 620, 840].map((x, i) => {
+      const p = ilerle(t, i * 0.08, 0.4);
+      const oy = (1 - sek(p)) * 160;
+      const ez = p > 0.3 && p < 0.55 ? 1 - Math.sin((p - 0.3) / 0.25 * Math.PI) * 0.18 : 1;   // yere değince ezilir
+      return K.koltuk(x, 1280, { oy, sy: ez, sx: 2 - ez });
+    }).join("");
+    const iplik = 20 + 130 * sek(ilerle(t, 1.1, 0.8)) + (t > 1.9 ? Math.sin(adim * 1.3) * 6 : 0);
+    const esne = Math.sin(Math.PI * ilerle(t, 1.3, 0.9));
+    const takvim = Math.sin(adim * 0.9) * 2 - 5;
+
+    el.sk.innerHTML = `
+      <rect width="1080" height="1920" class="zemin"/>
+      <rect x="0" y="780" width="1080" height="620" class="tram-mavi" opacity=".55"/>
+      <path d="M-10,1400 L1090,1400" class="hat" filter="url(#titrek)"/>
+      <rect x="0" y="1400" width="1080" height="520" class="m-sari"/>
+      <rect x="0" y="1400" width="1080" height="520" class="tram-pembe" opacity=".35"/>
+      <g transform="translate(610 836) rotate(-2)">${K.ciz([["sari", `<rect x="-230" y="-50" width="460" height="100" rx="20"/>`]])}
+        <text x="0" y="22" text-anchor="middle" style="font:800 62px var(--font-baslik);fill:var(--riso-kontur)">SELİN KUAFÖR</text></g>
+      ${[400, 620, 840].map((x) => K.ayna(x, 1050, ((adim * 7) % 30) - 15)).join("")}
+      ${[400, 620, 840].map((x) => `<ellipse cx="${x}" cy="1504" rx="110" ry="22" class="tram-mavi"/>`).join("")}
+      ${koltuklar}
+      ${K.orumcek(522, 1150, iplik)}
+      <g transform="translate(150 900) rotate(${takvim.toFixed(1)})">${K.ciz([["kagit", `<rect x="-74" y="-70" width="148" height="150" rx="10"/>`], ["pembe", `<rect x="-74" y="-70" width="148" height="46" rx="10"/>`]])}
+        <text x="0" y="-36" text-anchor="middle" style="font:800 34px var(--font-baslik);fill:var(--riso-kagit)">SALI</text>
+        <text x="0" y="56" text-anchor="middle" style="font:800 78px var(--font-baslik);fill:var(--riso-kontur)">9</text></g>
+      ${K.selin(150, 1130, { rot: -6 + Math.sin(adim * 0.35) * 1.5 - esne * 3, bas: -esne * 10, esne })}`;
+
+    el.k1.style.opacity = 1;
+    damga(el.k2, t, 0.1);
+    damga(el.k3, t, 0.25, "rotate(-4deg)", 0.25, 2.4);
+    damga(el.k4, t, 0.55, "rotate(2deg)");
+    if (t < 1.6) el.kz.style.opacity = 0;
+    else { const u = t - 1.6; el.kz.style.opacity = adim % 6 < 5 ? 1 : 0.6; el.kz.style.transform = `translate(${(Math.sin(adim * 0.7) * 10).toFixed(1)}px, ${(-u * 50).toFixed(1)}px) rotate(-8deg)`; }
+    el.kalt.textContent = Array.from(ALT).slice(0, Math.round(ilerle(t, 1.5, 1.0) * ALT.length)).join("");
+  }
+
+  function giris(t, adim) {
+    const u = t - GIRIS;
+    const dus = sek(ilerle(u, 0, 0.4));
+    const aci = u > 0.4 ? 22 * Math.sin((u - 0.4) * 16) * Math.exp(-(u - 0.4) * 2.2) : 0;
+    const ding = u > 0.4 && u < 1.6 && adim % 2 === 0;
+    el.sg.innerHTML = `
+      <rect width="1080" height="1920" class="m-mavi"/>
+      <g transform="translate(540 560)"><path d="${K.isinlar(18, 900, adim * 0.04)}" class="m-sari" opacity=".9"/></g>
+      <rect width="1080" height="1920" class="tram-pembe" opacity=".18"/>
+      ${K.zil(540, 540 - (1 - dus) * 1100, { aci: 14 + aci })}
+      ${ding ? `<g class="hat" style="stroke-width:14" filter="url(#titrek)">
+        <path d="M210,330 l-80,-60 M190,470 l-110,-10 M220,610 l-90,50 M870,330 l80,-60 M890,470 l110,-10 M860,610 l90,50"/></g>` : ""}
+      <g transform="translate(${(-1100 * (1 - geri(ilerle(u, 0.85, 0.3)))).toFixed(1)} 0)"><g transform="translate(540 1335)">${K.ciz([["pembe", `<rect x="-330" y="-60" width="660" height="110" rx="55"/>`]])}</g></g>
+      ${u >= 1.05 ? `<g transform="translate(800 1560) rotate(${(9 - 200 * (1 - geri(ilerle(u, 1.05, 0.35)))).toFixed(1)}) scale(${geri(ilerle(u, 1.05, 0.35)).toFixed(3)})">${K.ciz([["kontur", `<circle r="150"/>`]])}</g>` : ""}`;
+    damga(el.g1, t, GIRIS + 0.45, "rotate(-3deg)", 0.22, 2.2);
+    damga(el.g2, t, GIRIS + 0.6, "rotate(-3deg)", 0.22, 2.2);
+    el.g3.style.opacity = u >= 0.85 ? 1 : 0;
+    el.g3.style.transform = `translateX(${(-1100 * (1 - geri(ilerle(u, 0.85, 0.3)))).toFixed(1)}px)`;
+    if (u < 1.05) el.g4.style.opacity = 0;
+    else { const p = geri(ilerle(u, 1.05, 0.35)); el.g4.style.opacity = 1; el.g4.style.transform = `rotate(${(9 - 200 * (1 - p)).toFixed(1)}deg) scale(${p.toFixed(3)})`; }
+  }
+
+  // Geçiş perdesi: alttan yukarı çıkan zikzak kenarlı mavi (giriş sahnesi bu kenarın altında görünür).
+  function perde(t) {
+    const p = ilerle(t, GECIS, GIRIS - GECIS);
+    if (p <= 0 || p >= 1) { el.perde.innerHTML = ""; el.giris.style.clipPath = p >= 1 ? "none" : "inset(100% 0 0 0)"; return; }
+    const y = 1980 - p * 2120;
+    const noktalar = Array.from({ length: 13 }, (_, i) => [i * 90, y + (i % 2 ? 46 : -46)]);
+    el.giris.style.clipPath = `polygon(${noktalar.map(([x, yy]) => `${x}px ${yy.toFixed(0)}px`).join(",")},1080px 1920px,0 1920px)`;
+    el.perde.innerHTML = `<path d="M${noktalar.map(([x, yy]) => `${x},${yy.toFixed(0)}`).join(" L")}" class="hat" style="stroke-width:16" filter="url(#titrek)"/>`;
+  }
+
+  let son = -1;
+  function kare(t) {
+    const adim = Math.floor(t * FPS + 1e-6);
+    if (adim === son) return;
+    son = adim;
+    const ts = adim / FPS;
+    el.gurultu.forEach((g, i) => g.setAttribute("href", `gurultu-${(adim + i) % 3}.jpg`));
+    el.kanca.style.visibility = ts < GIRIS ? "visible" : "hidden";
+    el.giris.style.visibility = ts >= GECIS ? "visible" : "hidden";
+    if (ts < GIRIS) kanca(ts, adim);
+    if (ts >= GECIS) giris(Math.max(ts, GIRIS), adim);
+    perde(ts);
+  }
+
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const sur = { t: 0 };
+  tl.to(sur, { t: SURE, duration: SURE, ease: "none", onUpdate: () => kare(sur.t) }, 0);
+  window.__timelines["main"] = tl;
+  window.__kare = kare;
+  kare(0);
+})();
+</script>
+</body>
+</html>

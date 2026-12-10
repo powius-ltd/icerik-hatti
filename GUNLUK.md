@@ -174,6 +174,7 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-10 | Şirket Okulu görsel stili Yön 2 Kontur (kalın titrek çizgi + riso, 12 fps kısıtlı animasyon); Makas yedek | kanca karesi akışta en çok durduruyor, mizahı taşıyor | kullanıcı
 - 2026-12-10 | Şirket Okulu kitlesi KOBİ/esnaf sahipleri (ör. kuaför müşterisini nasıl artırır); görsel el yapımı çizgi film (HTML/SVG ya da 3D), AI ile üretilmiş görsel yok | "AI slop olmamalı" | kullanıcı
 - 2026-12-10 | Yeni konsept "Şirket Okulu": 5 sınıf (Satış, Pazarlama, Finans, Yönetim, AI Atölyesi), video kalıbı kanca → ≤2 sn seri girişi → ders → CTA; Higgsfield sürekli üretimde kullanılmaz | yazı-kart format izlenmiyor; kredi sürdürülemez (5 sn = 35 kredi) | kullanıcı
 - 2026-12-09 | Maskot: kendi karakterimiz, yön B "Tuş" (klavye tuşu gövde, dakik/kuru espri); Claude maskotu kullanılmaz; maskot konuşmaz, patron sesi anlatır | marka riski; kullanıcı 3 yön paftasından seçti (docs/tasarim/2026-12-09-maskot) | kullanıcı
