@@ -1,0 +1,33 @@
+/* Kaynak: docs/tasarim/2026-12-10-kontur-hareket/hf/index.html (303cb36), <style> bloğu; Şirket Okulu bölümlerinin ortak belirteç + sınıf dosyası.
+   Sabit renk YALNIZ burada (:root). Sahne bu belirteçleri sınıflarla okur. Kurallar: .claude/skills/sirket-okulu/bolumler/d-gorsel.md */
+:root{
+  --riso-kagit:#F6EFDF; --riso-kontur:#1E1A2C; --riso-pembe:#FF5C9E; --riso-mavi:#2F6BDB; --riso-sari:#FFD23A;
+  --riso-ten:#F2B489;
+  --hat-kalin:9px; --kayma-x:8px; --kayma-y:6px;
+  --font-baslik:"Baloo 2"; --font-el:"Patrick Hand";
+  /* Sınıf rengi (C3): bölüm sayfası <html data-sinif="..."> ile seçer. */
+  --sinif:var(--riso-pembe);
+}
+html[data-sinif="satis"]{--sinif:var(--riso-sari)}
+html[data-sinif="pazarlama"]{--sinif:var(--riso-pembe)}
+html[data-sinif="finans"]{--sinif:var(--riso-mavi)}
+html[data-sinif="yonetim"]{--sinif:var(--riso-kontur)}
+html[data-sinif="ai"]{--sinif:var(--riso-ten)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--riso-kagit)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.m-kagit{fill:var(--riso-kagit)} .m-pembe{fill:var(--riso-pembe)} .m-mavi{fill:var(--riso-mavi)}
+.m-sari{fill:var(--riso-sari)} .m-kontur{fill:var(--riso-kontur)} .m-ten{fill:var(--riso-ten)} .m-sinif{fill:var(--sinif)}
+.ortu{fill:var(--riso-kagit)}
+.murekkep{transform:translate(var(--kayma-x),var(--kayma-y));mix-blend-mode:multiply}
+.hat{fill:none;stroke:var(--riso-kontur);stroke-width:var(--hat-kalin);stroke-linejoin:round;stroke-linecap:round}
+.hat-ince{fill:none;stroke:var(--riso-kontur);stroke-width:4;stroke-linecap:round}
+.zemin{fill:var(--riso-kagit)}
+.tram-mavi{fill:url(#tram-mavi)} .tram-pembe{fill:url(#tram-pembe)}
+.sahne{position:absolute;inset:0}
+.baslik{font-family:var(--font-baslik);font-weight:800;color:var(--riso-kagit);-webkit-text-stroke:10px var(--riso-kontur);paint-order:stroke fill;
+  text-shadow:var(--kayma-x) var(--kayma-y) 0 var(--golge,var(--riso-mavi));line-height:1;letter-spacing:1px;filter:url(#titrek-yazi)}
+.el{font-family:var(--font-el);color:var(--riso-kontur)}
+/* Altyazı bandı (F3): alt kenarı güvenli sınırda (y 1248 = 1920-672), iki satırda yukarı büyür; statik. */
+.altyazi{position:absolute;left:120px;width:768px;bottom:672px;text-align:center;font-family:var(--font-baslik);font-weight:700;font-size:64px;line-height:1.1;
+  color:var(--riso-kontur);background:var(--riso-kagit);border:6px solid var(--riso-kontur);border-radius:28px;padding:14px 22px}
+.grenli{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background:url(gren-karo.png) repeat}

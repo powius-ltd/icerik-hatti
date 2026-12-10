@@ -1,0 +1,22 @@
+[
+  {"query": "salı için pazarlama sınıfı ders 3'ü çıkaralım, kuaför vakası olsun", "should_trigger": true},
+  {"query": "şirket okulu finans dersi: ciro değil nakit öldürür, fişini yaz", "should_trigger": true},
+  {"query": "kontur stilinde fırıncı karakteri lazım, sahneye ekle", "should_trigger": true},
+  {"query": "çizgi film serisinin yeni bölümünü render et, agir ile", "should_trigger": true},
+  {"query": "yönetim sınıfına amazon 2 pizza kuralı dersini hazırla", "should_trigger": true},
+  {"query": "okul serisinin zil ident sahnesi 2 sn'yi geçiyor düzelt", "should_trigger": true},
+  {"query": "esnaflara yönelik o elle çizilmiş riso videolardan bir tane daha yapalım perşembeye", "should_trigger": true},
+  {"query": "satış sınıfı ders 1 kare şeridine bak, yazılar okunuyor mu", "should_trigger": true},
+  {"query": "AI atölyesi cuma dersi için konu önerisi, çizgi film formatında", "should_trigger": true},
+  {"query": "pazarlama-01 bölümünün sahnesindeki koltuk animasyonunu 12 fps'e çek", "should_trigger": true},
+  {"query": "yarına claude code araç reels'i yapalım, 18:00'a zamanla", "should_trigger": false},
+  {"query": "hasan'ın testimonial videosundan kanca kes gövdeye ekle", "should_trigger": false},
+  {"query": "sosyal kanıt mix videosunu derle", "should_trigger": false},
+  {"query": "pixar tarzı 3d animasyon reklamı, seedance ile iki karakter diyalog", "should_trigger": false},
+  {"query": "yayin-saas için 9:16 reklam videosu senaryosu yaz", "should_trigger": false},
+  {"query": "instagram kapak görseli üret agy ile", "should_trigger": false},
+  {"query": "dünkü reels'i zernio ile şimdi paylaş", "should_trigger": false},
+  {"query": "tuş maskotunun 3d paftasını güncelle", "should_trigger": false},
+  {"query": "bu ffmpeg videosunu 9:16 kırp ve birleştir", "should_trigger": false},
+  {"query": "skool topluluğuna bugünün gönderisini yaz", "should_trigger": false}
+]
