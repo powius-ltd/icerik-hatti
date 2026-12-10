@@ -15,7 +15,7 @@
   ])}</g>`;
 
   const ayna = (x, y, parilti = 0) => `<g transform="translate(${x} ${y})">${ciz([["mavi", `<rect x="-82" y="-120" width="164" height="230" rx="80"/>`]])}
-    <path d="M-40,-50 l26,-30 M-46,-14 l50,-58" class="hat-ince" style="stroke:var(--riso-kagit);stroke-width:10" transform="translate(${parilti} 0)"/></g>`;
+    <path d="M-40,-50 l26,-30 M-46,-14 l50,-58" class="hat-ince ayna-parilti" style="stroke:var(--riso-kagit);stroke-width:10" transform="translate(${parilti} 0)"/></g>`;
 
   // rot: süpürgeye yaslanma açısı (ayak merkezli), bas: baş eğimi, esne: 0..1 ağız açıklığı
   const selin = (x, y, { rot = -6, bas = 0, esne = 0 } = {}) => `<g transform="translate(${x} ${y + 400}) rotate(${rot}) translate(0 -400)">
