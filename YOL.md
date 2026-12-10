@@ -34,7 +34,8 @@ Patron hesabı için tek yeni repo; parçalar viral-uyarla, kreatif-studyo, sosy
 ## Şimdi (≤ 2)
 **Açık (2 Ara):** günde 3 Reels (12/15/18, 22:00 bırakıldı), hareketli koyu şablon + kopyala-kullan konular; konu gündüz seçilir, fiş yazılır, gece `gece-12.sh takvim` üretir, sabah izle + zamanla. Açık: ses klonu kararı.
 **Hedef (kullanıcı, 7 Kas): günde 4 içerik; konular haftalık önceden belirlenip zamanlanır, kullanıcı yalnız izler.**
-- **[H] 18-kreatif-kurgu** (9 Ara, kullanıcı "düz şablondan öte kreatiflik"): her sahne ayrı kompozisyon (dev tipografi, gerçek ekrana zoom, önce/sonra, kamera hareketi, ses efekti, müziğe kesme) + ilk karede gerçek sonuç. Önce en iyi örneklerden teardown, sonra 1 video ile deneme. Maskot skeçi ayrı ücretli test (aşağıda Sonra). 0 $.
+- **[H] 19-sirket-okulu** (10 Ara, kullanıcı): Şirket Okulu Kontur çizgi filmi gece hattında; günde 2 ders + 1 farklı içerik, 30–40 sn, ayrı anlatıcı sesi, konular haftalık birlikte. SPEC: `docs/isler/19-sirket-okulu/SPEC.md`
+- [H] 18-kreatif-kurgu (kapanıyor: stil Kontur seçildi, 19'a geçti) (9 Ara, kullanıcı "düz şablondan öte kreatiflik"): her sahne ayrı kompozisyon (dev tipografi, gerçek ekrana zoom, önce/sonra, kamera hareketi, ses efekti, müziğe kesme) + ilk karede gerçek sonuç. Önce en iyi örneklerden teardown, sonra 1 video ile deneme. Maskot skeçi ayrı ücretli test (aşağıda Sonra). 0 $.
 - **[M] 16-haftalik-hat**: Pazar onaylı 28 konuluk hafta takvimi → gece toplu üretim → sabah izle + "tamam" → 12/15/18/22. Kullanıcıdan gerekenler tablosu SPEC'te. SPEC: `docs/isler/16-haftalik-hat/SPEC.md`
 
 ## Sonra

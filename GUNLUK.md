@@ -1,6 +1,7 @@
 # Günlük
 
 ## Bekleyen
+- 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta taslağı `docs/isler/19-sirket-okulu/KONU-HAVUZU.md`.
 - 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
 - Sabah 3 Ara: gece koşusu (`GUN=2026-12-03 … gece-12.sh takvim`) videolarını izle → kullanıcı "tamam" → 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem zamanla (`paylasim_onay: evet` + `reels.sh paylas <id> SS:DD 2026-12-03`); teslim `/home/dev/teslim/icerik-hatti/2026-12-03-dort-reels/`.
 - Düzelt (küçük): uret gürlük/kapak öncesi düşerse fişe video/kapak yazmıyor; sınırlayıcıdan sonra düşme beklenmiyor, olursa elle `video:`/`kapak:`.
@@ -174,6 +175,7 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-10 | Şirket Okulu üretimi: günde 2 ders + 1 farklı içerik (toplam 3), 30–40 sn, ayrı anlatıcı sesi (patron klonu değil), konular haftalık birlikte seçilir ve yayından önceki gece kuyruğa girer | seri kimliği + sürdürülebilir tempo | kullanıcı
 - 2026-12-10 | Şirket Okulu görsel stili Yön 2 Kontur (kalın titrek çizgi + riso, 12 fps kısıtlı animasyon); Makas yedek | kanca karesi akışta en çok durduruyor, mizahı taşıyor | kullanıcı
 - 2026-12-10 | Şirket Okulu kitlesi KOBİ/esnaf sahipleri (ör. kuaför müşterisini nasıl artırır); görsel el yapımı çizgi film (HTML/SVG ya da 3D), AI ile üretilmiş görsel yok | "AI slop olmamalı" | kullanıcı
 - 2026-12-10 | Yeni konsept "Şirket Okulu": 5 sınıf (Satış, Pazarlama, Finans, Yönetim, AI Atölyesi), video kalıbı kanca → ≤2 sn seri girişi → ders → CTA; Higgsfield sürekli üretimde kullanılmaz | yazı-kart format izlenmiyor; kredi sürdürülemez (5 sn = 35 kredi) | kullanıcı
