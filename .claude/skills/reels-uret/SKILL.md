@@ -39,7 +39,7 @@ Erişimi kanca değil kaydetme + paylaşma oranı belirliyor. Formül: **ücrets
 - `kelime`: öğenin göründüğü kelime, sahne `metin`inin **0'dan sayılan** kelime sırası (noktalama kelimeye yapışık sayılır).
 - `broll: BR-NN` otomatik seçimi ezer; klip sahneden kısa olamaz (gerekirse `setpts` ile yavaşlat). Videoya özel kayıtlar paylaşımdan sonra ortak arşivden (`/home/dev/cikti/aiscale-broll/kaynak/02_ARA_GORUNTU_BROLL`) çıkarılır, yoksa başka videolara atanır.
 - SVG'ler `tools/cizim-kod/reels-<id>.mjs` (960×780; `G` renkleri ve `reels-yardimci.mjs`, sabit renk yok); öğe sınıfı = `adimlar.hedef`.
-- Telaffuz: Claude → "Klad", Code → "Kod" (hat kendisi çevirir).
+- Telaffuz: Claude → "Kılaud", Code → "Kod" (hat kendisi çevirir).
 
 ## Testimonial kancası
 - Döküm: `/home/dev/cikti/aiscale-testimonial/dokum/<TST|SH>-NN.json` (kelime zamanlı). En güçlü 2–3 cümle (ters köşe + sonuç), toplam 6–9 sn; kesitler kelime sınırından `t0/t1`.

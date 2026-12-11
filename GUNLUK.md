@@ -1,8 +1,8 @@
 # Günlük
 
 ## Bekleyen
-- sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render ~5,4 sn/kare → 40 sn ≈ 43 dk (hedef ≤10 dk, ana oturumun hız işi); (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
-- 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta taslağı `docs/isler/19-sirket-okulu/KONU-HAVUZU.md`.
+- sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render hızı 6fd17af ile ~2 dk/5,6 sn'ye indi, hatta bağlama işi sürüyor; (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
+- 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta 14 konu onaylı (`docs/isler/19-sirket-okulu/KONU-HAVUZU.md`).
 - 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
 - Sabah 3 Ara: gece koşusu (`GUN=2026-12-03 … gece-12.sh takvim`) videolarını izle → kullanıcı "tamam" → 12:00 kotu-cevap, 15:00 animasyon-istem, 18:00 tek-istem zamanla (`paylasim_onay: evet` + `reels.sh paylas <id> SS:DD 2026-12-03`); teslim `/home/dev/teslim/icerik-hatti/2026-12-03-dort-reels/`.
 - Düzelt (küçük): uret gürlük/kapak öncesi düşerse fişe video/kapak yazmıyor; sınırlayıcıdan sonra düşme beklenmiyor, olursa elle `video:`/`kapak:`.
@@ -22,7 +22,11 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-12-11
+- Telaffuz: Claude → "Kılaud" (CLAUDE.md → "Kılaud em di"), sözlük + reels-uret skill + ses-ayar testi
+
 ## 2026-12-10
+- Kontur render hızı: 5,6 sn test 17 dk 30 sn → 1 dk 38 sn + 20 sn çoğaltma (12 fps + çoğaltma, adım sınırı hatası düzeltildi) · 6fd17af
 - sirket-okulu skill (skill-kur): müfredat 14 parça, onaylı 54 kural (+D10, B11, I5 deneme/karneden), kör deneme finans-01-nakit 10 sn kesit (render 10 dk 53 sn, ~5,4 sn/kare; ident ve altyazı F1 ihlali düzeltildi), karne GEÇTİ 0/9/10, Orta maddeler işlendi · 28e9518
 
 ## 2026-12-02
@@ -179,6 +183,8 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-11 | Claude seste "Kılaud" okunur | "Klad" yanlış duyuluyordu | kullanıcı
+- 2026-12-11 | Şirket Okulu ilk hafta 14 konu taslağı onaylandı; render hızının 3 adımı (hatta bağlama, paralel işçi denemesi, düşük yükte başlatma) yapılacak | kullanıcı "onun dışında okey" | kullanıcı
 - 2026-12-10 | Şirket Okulu üretimi: günde 2 ders + 1 farklı içerik (toplam 3), 30–40 sn, ayrı anlatıcı sesi (patron klonu değil), konular haftalık birlikte seçilir ve yayından önceki gece kuyruğa girer | seri kimliği + sürdürülebilir tempo | kullanıcı
 - 2026-12-10 | Şirket Okulu görsel stili Yön 2 Kontur (kalın titrek çizgi + riso, 12 fps kısıtlı animasyon); Makas yedek | kanca karesi akışta en çok durduruyor, mizahı taşıyor | kullanıcı
 - 2026-12-10 | Şirket Okulu kitlesi KOBİ/esnaf sahipleri (ör. kuaför müşterisini nasıl artırır); görsel el yapımı çizgi film (HTML/SVG ya da 3D), AI ile üretilmiş görsel yok | "AI slop olmamalı" | kullanıcı
