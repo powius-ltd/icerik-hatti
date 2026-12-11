@@ -23,6 +23,7 @@
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
 ## 2026-12-11
+- PARK (11 Ara, yönetici: 3 proje etkin): bitti → Kontur render hızı 6fd17af, Claude→"Kılaud" b64ff8e, sirket-okulu skill 28e9518 (alt oturum boşta, arşivlenebilir). Kalan → render hattı yarım dal `iht-19-render-hat` 8791559 (adımlı mod + kare çoğaltma + yük kapısı yazıldı; verify ve 1/2/3 işçi ölçümü koşulmadı, agir işleri silindi); sonra G2 kuaför P1 fişi → G4 sahne → G5 pilot → G6 gece-okul.sh. Karar → anlatıcı sesi (3 aday, ElevenLabs maliyeti), konu toplantısı günü/saati, hangi 2 slot, hafta sonu yayın, ident 2,4 sn > 2,3 sn, zil sesi, eval maliyeti.
 - Telaffuz: Claude → "Kılaud" (CLAUDE.md → "Kılaud em di"), sözlük + reels-uret skill + ses-ayar testi
 
 ## 2026-12-10
