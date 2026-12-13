@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "historyId": "87fb98d7-bf6e-4c59-b1a2-06fdc57849fa",
+  "currentRevision": "6a4f74b6-ad95-4a24-8718-fb4d221fb9bd",
+  "pendingChanges": false,
+  "files": {
+    "RAPOR.md": {
+      "hash": "94d4a1c6e66eea3aa29a258d33c9a48c4d41d8f5acab7a46b4b70482681506f7",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/94/94d4a1c6e66eea3aa29a258d33c9a48c4d41d8f5acab7a46b4b70482681506f7"
+    },
+    "index.html": {
+      "hash": "eca0db54dc64f4da276f55a627e5a89a185c9e441fe1afcafe83026b021ac9f0",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/ec/eca0db54dc64f4da276f55a627e5a89a185c9e441fe1afcafe83026b021ac9f0"
+    },
+    "kare-0.5.png": {
+      "hash": "9aa53951ca14340468b84af20e86a8e72d869a3a21ada039c00608bf5a7db4ad",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/9a/9aa53951ca14340468b84af20e86a8e72d869a3a21ada039c00608bf5a7db4ad"
+    },
+    "kare-2.png": {
+      "hash": "161ddd28712b6d6023a8c9923b768c89ab0449277e538bb44e942dd462a5ab3d",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/16/161ddd28712b6d6023a8c9923b768c89ab0449277e538bb44e942dd462a5ab3d"
+    },
+    "kare-4.5.png": {
+      "hash": "0d5392409310a3ab54dffedf76ee84cdc10f03d809dc7ddb4bc4112488daa685",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/0d/0d5392409310a3ab54dffedf76ee84cdc10f03d809dc7ddb4bc4112488daa685"
+    },
+    "vendor/three.LICENSE": {
+      "hash": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/4c/4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    "spike.mp4": {
+      "hash": "c9ad2413cb4b9f174d88679a1120c191b055a4e0509b1f1cd079034a0c115430",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/c9/c9ad2413cb4b9f174d88679a1120c191b055a4e0509b1f1cd079034a0c115430"
+    },
+    "vendor/three.cjs": {
+      "hash": "f41a071cca3809c22b09736cbddaa6898ae69be95aa9540c8b72def74925379c",
+      "content": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/f4/f41a071cca3809c22b09736cbddaa6898ae69be95aa9540c8b72def74925379c"
+    }
+  },
+  "revisions": {
+    "6a4f74b6-ad95-4a24-8718-fb4d221fb9bd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796864894770,
+      "endedAt": 1796864894778,
+      "files": {
+        "kareler-serit.png": {
+          "before": "/home/dev/.cache/hyperframes/history/87fb98d7-bf6e-4c59-b1a2-06fdc57849fa/blobs/10/1073dc389d7db1fccae285ee8ca09a04fd1faeb725a92c57f952440bea078f6a",
+          "after": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "6a4f74b6-ad95-4a24-8718-fb4d221fb9bd",
+      "id": "fa3009dd-c6ef-4411-bbcf-14874ef3ceeb"
+    },
+    "revisions": {
+      "6a4f74b6-ad95-4a24-8718-fb4d221fb9bd": [
+        {
+          "id": "fa3009dd-c6ef-4411-bbcf-14874ef3ceeb",
+          "scope": "project",
+          "report": "/home/dev/projeler/icerik-hatti/docs/tasarim/2026-12-09-3d-spike/.hyperframes/artifacts/checks/fa3009dd-c6ef-4411-bbcf-14874ef3ceeb.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": true,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1796865045008,
+          "contentHash": "5f9da80412c526d4425c53a107a26ee7655952449af3d3ff95c9eeb94692cbc1",
+          "revision": "6a4f74b6-ad95-4a24-8718-fb4d221fb9bd",
+          "inputFingerprint": "af0baeb82d1225f8dc6a7304435c65e03d588f886c3eb43fb47852efae269e95",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "74085db9-9658-42f1-9280-b61eae43fb33",
+      "completedAt": 1796840523815,
+      "output": "/home/dev/projeler/icerik-hatti/docs/tasarim/2026-12-09-3d-spike/spike-b.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
