@@ -51,19 +51,31 @@ Vaka iki türlü olabilir: "Ünlü" (bilinen bir şirket) ya da "Esnaf" (kurgu d
 ## İlk hafta önerisi (seçim toplantısına taslak)
 Pzt S1 + P1 · Sal P2 + F1 · Çar F2 + Y1 · Per Y4 + A1 · Cum S3 + P4 · Cmt F3 + A3 · Paz Y2 + S4
 
-## Takvim (15 Ara kararı: günde 2 ders, iki farklı sınıf, 12:00 + 19:00, 7 gün)
-Yayında: P1 (15 Ara, pilot) · F1 (15 Ara 19:00, finans-01-nakit).
-| Gün | 12:00 | 19:00 |
-|---|---|---|
-| Çar 16 Ara | S1 fiyattan sonra sus | Y1 ustabaşı |
-| Per 17 Ara | P2 IKEA akışı (ünlü, kaynak şart) | F2 %10 zam |
-| Cum 18 Ara | A1 WhatsApp cevapları | Y4 patron tatilde |
-| Cmt 19 Ara | S3 üç paket | P4 4,9 puan |
-| Paz 20 Ara | F3 zarar eden çok satan | A3 kötü yoruma cevap |
-| Pzt 21 Ara | Y2 iki pizza (ünlü, kaynak şart) | S4 yanına ne alalım |
-| Sal 22 Ara | P3 kuyruk | F4 görünmeyen gider |
-| Çar 23 Ara | S2 "pahalı" | Y3 10 dk brifing |
-| Per 24 Ara | A2 menü dili | F5 kendine maaş |
-| Cum 25 Ara | P5 iki fiyat | Y5 tek soruyla işe alım |
-| Cmt 26 Ara | S5 ilk 10 müşteri | A4 kampanya fikri |
-Havuz 26 Ara'da biter: 27 Ara'dan sonrası için yeni konular 22 Ara'ya kadar havuza eklenir.
+## Takvim (15 Ara kararı: günde 1 ders, sınıflar dönüşümlü; günün diğer 2 içeriği UGC + farklı)
+Yayında: P1 (15 Ara, pilot). F1 (finans-01-nakit) hazır: 16 Ara.
+| Gün | Ders |
+|---|---|
+| Çar 16 Ara | F1 nakit (hazır) |
+| Per 17 Ara | S1 fiyattan sonra sus |
+| Cum 18 Ara | Y1 ustabaşı |
+| Cmt 19 Ara | P2 IKEA akışı (ünlü, kaynak şart) |
+| Paz 20 Ara | F2 %10 zam |
+| Pzt 21 Ara | A1 WhatsApp cevapları |
+| Sal 22 Ara | Y4 patron tatilde |
+| Çar 23 Ara | S3 üç paket |
+| Per 24 Ara | P4 4,9 puan |
+| Cum 25 Ara | F3 zarar eden çok satan |
+| Cmt 26 Ara | A3 kötü yoruma cevap |
+| Paz 27 Ara | Y2 iki pizza (ünlü, kaynak şart) |
+| Pzt 28 Ara | S4 yanına ne alalım |
+| Sal 29 Ara | P3 kuyruk |
+| Çar 30 Ara | F4 görünmeyen gider |
+| Per 31 Ara | S2 "pahalı" |
+| Cum 1 Oca | Y3 10 dk brifing |
+| Cmt 2 Oca | A2 menü dili |
+| Paz 3 Oca | F5 kendine maaş |
+| Pzt 4 Oca | P5 iki fiyat |
+| Sal 5 Oca | Y5 tek soruyla işe alım |
+| Çar 6 Oca | S5 ilk 10 müşteri |
+| Per 7 Oca | A4 kampanya fikri |
+Havuz 7 Oca'de biter: sonrası için yeni konular 1 Oca'ya kadar havuza eklenir.

@@ -188,6 +188,7 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-15 | Günde 3 içerik: 1 seri (Şirket Okulu, günde 1 ders, sınıflar dönüşümlü) + 1 UGC + 1 farklı (animasyon vb.); "günde 2 ders" kararını ezer | kullanıcı: "günde 3 content, 1i seri 1 ugc biri de farklı" | kullanıcı, IHT sohbeti
 - 2026-12-15 | AISCALE UGC videoları organik hesaba (@aiscale_app) girer; 15 Kas "UGC organiğe atılmaz" kararını kaldırır | kullanıcı: "Evet, organiğe girsin" | kullanıcı, IHT sohbeti
 - 2026-12-11 | Claude seste "Kılaud" okunur | "Klad" yanlış duyuluyordu | kullanıcı
 - 2026-12-15 | Şirket Okulu anlatıcısı Derya (NNn9dv8zq2kUo7d3JSGG), hız 1,15x | kullanıcı "kadın sesi random", izleyince 1,15x istedi | oturum
