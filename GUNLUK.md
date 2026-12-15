@@ -23,7 +23,7 @@
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
 ## 2026-12-15
-- Şirket Okulu pilotu (pazarlama-01-kuafor-sali) dev-box-2'de üretildi: Derya (multilingual v2) + 1,15x atempo, 32,7 sn, −14,3 LUFS; render 1,73 sn/kare; Zernio 6b214bd23f201bd53fda1176, 15 Ara 18:00 zamanlandı · edc65fd 1b2cba9 62c2849
+- Şirket Okulu pilotu (pazarlama-01-kuafor-sali) dev-box-2'de üretildi: Derya (multilingual v2) + 1,15x atempo, 32,7 sn, −14,3 LUFS; render 1,73 sn/kare; kullanıcı isteğiyle 18:00 zamanlaması silinip hemen yayınlandı: https://www.instagram.com/reel/Dg-PGDNIYKI/ · Zernio 6b214d7fcb8d2947a4b6a98c · edc65fd 1b2cba9 62c2849
 - Eleven v4 hesapta açık; Claude okunuş denemesi (Claude/Klod/Kılaud) kullanıcıya "hâlâ hafif sıkıntılı" geldi: farm öncesi ses standardı kararı açık.
 
 ## 2026-12-11
