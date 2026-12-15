@@ -1,0 +1,407 @@
+{
+ "sesId": "NNn9dv8zq2kUo7d3JSGG",
+ "model": "eleven_v4",
+ "karakter": 436,
+ "usd": 0.03488,
+ "bolumler": [
+  {
+   "bolum": "kanca",
+   "metin": "Satışı ikiye katladı, kasası boşaldı.",
+   "bas": 0,
+   "son": 2.88
+  },
+  {
+   "bolum": "ident",
+   "metin": "Şirket Okulu, finans sınıfı.",
+   "bas": 3.28,
+   "son": 5.2
+  },
+  {
+   "bolum": "ders-vaka",
+   "metin": "Hasan Usta'nın fırınına bir kafe zinciri geldi: her ay bin ekmek. Ödeme altmış gün sonra.",
+   "bas": 5.6,
+   "son": 11.84
+  },
+  {
+   "bolum": "ders-vaka",
+   "metin": "Ama un, kira ve maaş bu ay peşin. Defterde otuz bin lira kâr var, kasada eksi yetmiş bin.",
+   "bas": 12,
+   "son": 19.12
+  },
+  {
+   "bolum": "ders-ilke",
+   "metin": "Kâr kâğıtta olur, fatura kasadaki parayla ödenir.",
+   "bas": 19.16,
+   "son": 22.52
+  },
+  {
+   "bolum": "ders-cevir",
+   "metin": "Sen olsan? Bu ay kime vadeli sattın? Tahsilat tarihi ödeme tarihinden sonraysa, açık var.",
+   "bas": 22.72,
+   "son": 29.48
+  },
+  {
+   "bolum": "cta",
+   "metin": "Bu dersin Claude istemi için yorumlara SEMİNER yaz.",
+   "bas": 29.68,
+   "son": 33.2
+  }
+ ],
+ "damgalar": [
+  {
+   "text": "Satışı",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "ikiye",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "text": "katladı,",
+   "start": 0.88,
+   "end": 1.68
+  },
+  {
+   "text": "kasası",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "text": "boşaldı.",
+   "start": 2.16,
+   "end": 2.88
+  },
+  {
+   "text": "Şirket",
+   "start": 3.28,
+   "end": 3.68
+  },
+  {
+   "text": "Okulu,",
+   "start": 3.76,
+   "end": 4.24
+  },
+  {
+   "text": "finans",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "sınıfı.",
+   "start": 4.72,
+   "end": 5.2
+  },
+  {
+   "text": "Hasan",
+   "start": 5.6,
+   "end": 5.92
+  },
+  {
+   "text": "Usta'nın",
+   "start": 5.96,
+   "end": 6.32
+  },
+  {
+   "text": "fırınına",
+   "start": 6.4,
+   "end": 6.88
+  },
+  {
+   "text": "bir",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "kafe",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "zinciri",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "geldi:",
+   "start": 7.84,
+   "end": 8.56
+  },
+  {
+   "text": "her",
+   "start": 8.64,
+   "end": 8.8
+  },
+  {
+   "text": "ay",
+   "start": 8.88,
+   "end": 9.04
+  },
+  {
+   "text": "bin",
+   "start": 9.12,
+   "end": 9.28
+  },
+  {
+   "text": "ekmek.",
+   "start": 9.36,
+   "end": 9.84
+  },
+  {
+   "text": "Ödeme",
+   "start": 10.16,
+   "end": 10.56
+  },
+  {
+   "text": "altmış",
+   "start": 10.64,
+   "end": 10.96
+  },
+  {
+   "text": "gün",
+   "start": 11.04,
+   "end": 11.2
+  },
+  {
+   "text": "sonra.",
+   "start": 11.28,
+   "end": 11.84
+  },
+  {
+   "text": "Ama",
+   "start": 12,
+   "end": 12.24
+  },
+  {
+   "text": "un,",
+   "start": 12.4,
+   "end": 12.72
+  },
+  {
+   "text": "kira",
+   "start": 12.8,
+   "end": 13.12
+  },
+  {
+   "text": "ve",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "maaş",
+   "start": 13.36,
+   "end": 13.76
+  },
+  {
+   "text": "bu",
+   "start": 13.84,
+   "end": 14
+  },
+  {
+   "text": "ay",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "peşin.",
+   "start": 14.24,
+   "end": 14.96
+  },
+  {
+   "text": "Defterde",
+   "start": 15.04,
+   "end": 15.6
+  },
+  {
+   "text": "otuz",
+   "start": 15.68,
+   "end": 15.84
+  },
+  {
+   "text": "bin",
+   "start": 15.92,
+   "end": 16.08
+  },
+  {
+   "text": "lira",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "text": "kâr",
+   "start": 16.4,
+   "end": 16.64
+  },
+  {
+   "text": "var,",
+   "start": 16.72,
+   "end": 17.2
+  },
+  {
+   "text": "kasada",
+   "start": 17.28,
+   "end": 17.76
+  },
+  {
+   "text": "eksi",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "yetmiş",
+   "start": 18.16,
+   "end": 18.48
+  },
+  {
+   "text": "bin.",
+   "start": 18.56,
+   "end": 19.12
+  },
+  {
+   "text": "Kâr",
+   "start": 19.16,
+   "end": 19.36
+  },
+  {
+   "text": "kâğıtta",
+   "start": 19.44,
+   "end": 19.84
+  },
+  {
+   "text": "olur,",
+   "start": 19.92,
+   "end": 20.4
+  },
+  {
+   "text": "fatura",
+   "start": 20.44,
+   "end": 20.8
+  },
+  {
+   "text": "kasadaki",
+   "start": 20.88,
+   "end": 21.36
+  },
+  {
+   "text": "parayla",
+   "start": 21.44,
+   "end": 21.76
+  },
+  {
+   "text": "ödenir.",
+   "start": 21.84,
+   "end": 22.52
+  },
+  {
+   "text": "Sen",
+   "start": 22.72,
+   "end": 22.88
+  },
+  {
+   "text": "olsan?",
+   "start": 22.96,
+   "end": 23.52
+  },
+  {
+   "text": "Bu",
+   "start": 23.68,
+   "end": 23.76
+  },
+  {
+   "text": "ay",
+   "start": 23.84,
+   "end": 24
+  },
+  {
+   "text": "kime",
+   "start": 24.04,
+   "end": 24.24
+  },
+  {
+   "text": "vadeli",
+   "start": 24.32,
+   "end": 24.72
+  },
+  {
+   "text": "sattın?",
+   "start": 24.76,
+   "end": 25.52
+  },
+  {
+   "text": "Tahsilat",
+   "start": 25.56,
+   "end": 26.08
+  },
+  {
+   "text": "tarihi",
+   "start": 26.12,
+   "end": 26.56
+  },
+  {
+   "text": "ödeme",
+   "start": 26.6,
+   "end": 26.88
+  },
+  {
+   "text": "tarihinden",
+   "start": 26.96,
+   "end": 27.6
+  },
+  {
+   "text": "sonraysa,",
+   "start": 27.68,
+   "end": 28.4
+  },
+  {
+   "text": "açık",
+   "start": 28.64,
+   "end": 28.88
+  },
+  {
+   "text": "var.",
+   "start": 28.96,
+   "end": 29.48
+  },
+  {
+   "text": "Bu",
+   "start": 29.68,
+   "end": 29.76
+  },
+  {
+   "text": "dersin",
+   "start": 29.92,
+   "end": 30.24
+  },
+  {
+   "text": "Claude",
+   "start": 30.32,
+   "end": 30.56
+  },
+  {
+   "text": "istemi",
+   "start": 30.68,
+   "end": 30.96
+  },
+  {
+   "text": "için",
+   "start": 31.04,
+   "end": 31.28
+  },
+  {
+   "text": "yorumlara",
+   "start": 31.36,
+   "end": 31.92
+  },
+  {
+   "text": "SEMİNER",
+   "start": 32.08,
+   "end": 32.56
+  },
+  {
+   "text": "yaz.",
+   "start": 32.6,
+   "end": 33.2
+  }
+ ]
+}

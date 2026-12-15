@@ -6,7 +6,7 @@ ders: 1
 yayin_gunu: 2026-12-16
 fis_onay: evet
 paylasim_onay: hayir
-ses: yok (sessiz deneme)
+ses: elevenlabs eleven_v4, Derya (NNn9dv8zq2kUo7d3JSGG), Claude → Klod
 ---
 # Finans Sınıfı · Ders 1: Ciro değil nakit öldürür
 
@@ -22,7 +22,7 @@ Zamanlar: tahmini (B8 oranı)
 | bas–son | bölüm | okunuş metni | ekran yazısı (≤6 kelime) | anahtar poz (E4) | parça(lar) |
 |---|---|---|---|---|---|
 | 0,0–3,0 | kanca | Satışı ikiye katladı, kasası boşaldı. | SATIŞ ARTTI, KASA BOŞ | ilk karede tam başlık; 0,3 sn'de KASA/BOŞ vurgu; kasa çekmecesi açılır, boş; ekmekler yığılır | `usta`, `kasa` |
-| 3,0–5,0 | ident | Şirket Okulu'nun finans sınıfındayız. | ŞİRKET OKULU · Finans · Ders 1 | zil düşer, sallanır | `Ident` (ortak) |
+| 3,0–5,0 | ident | Şirket Okulu, finans sınıfı. | ŞİRKET OKULU · Finans · Ders 1 | zil düşer, sallanır | `Ident` (ortak) |
 | 5,0–11,0 | ders-vaka | Hasan Usta'nın fırınına bir kafe zinciri geldi: her ay bin ekmek. Ödeme altmış gün sonra. | AYDA BİN EKMEK · ÖDEME 60 GÜN SONRA | ekmekler kasaya doğru dizilir (5) · takvim 60 döner (8) | `usta`, `ekmek` |
 | 11,0–19,0 | ders-vaka | Ama un, kira ve maaş bu ay peşin. Defterde otuz bin lira kâr var, kasada eksi yetmiş bin. | DEFTERDE KÂR +30.000 TL · KASADA −70.000 TL | defter +30 (11,2) · paralar kasadan çıkar UN/KİRA/MAAŞ (14,5) | `kasa`, `ekmek` |
 | 19,0–26,0 | ders-ilke | Kâr kâğıtta olur, fatura kasadaki parayla ödenir. | KÂR NAKİT DEĞİL (sınıf rengi) | kâğıt ≠ para yığını | `kasa` |

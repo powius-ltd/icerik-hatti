@@ -29,7 +29,7 @@
   </defs>
 </svg>
 
-<div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
   <!-- Her sahne: <div class="sahne" id="s-<ad>"> içinde kendi svg'si ve yazıları. data-layout-allow-* HF yerleşim uyarılarını kapatır. -->
   <div class="sahne" id="s-kanca" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
     <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
@@ -71,13 +71,16 @@
 <script>
 (() => {
   const K = window.Kontur, Y = window.KareY;
-  const FPS = 12, SURE = 40;
+  const FPS = 12, SURE = 40, GERCEK = 34;
+  // 15 Ara: sahne 40 sn tahmini zamanla yazıldı; gerçek ses (v4) 33,2 sn. Gerçek zaman → sahne zamanı parçalı doğrusal eşleme.
+  const ESLE = [[0,0],[3,3],[5.45,5],[8.6,8],[11.95,11],[15.0,14.5],[17.6,15],[19.1,19],[22.65,26],[25.6,28],[26.9,31],[28.6,32],[29.6,35],[34,40]];
+  const sahneZamani = (g) => { for (let i = 1; i < ESLE.length; i++) { const [g0, s0] = ESLE[i - 1], [g1, s1] = ESLE[i]; if (g <= g1) return s0 + (s1 - s0) * (g - g0) / (g1 - g0); } return SURE; };
   const $ = (id) => document.getElementById(id);
   const gurultu = [...document.querySelectorAll(".gurultu")];
   const ident = Ident.kur($("s-ident"), { sinif: "Finans", ders: 1 });
 
   // Altyazı (F3): fişteki okunuş metninden [bas, son, "metin"]; ses gelince ses.json kelime zamanlarına göre güncellenir (B9).
-  const ALTYAZI = [[0,3,"Satışı ikiye katladı, kasası boşaldı."],[5,8,"Hasan Usta'nın fırınına bir kafe zinciri geldi:"],[8,11,"her ay bin ekmek. Ödeme 60 gün sonra."],[11,14.5,"Ama un, kira ve maaş bu ay peşin."],[14.5,19,"Defterde 30 bin lira kâr var, kasada eksi 70 bin."],[19,26,"Kâr kâğıtta olur, fatura kasadaki parayla ödenir."],[26,29,"Sen olsan? Bu ay kime vadeli sattın?"],[29,35,"Tahsilat ödemeden sonraysa, açık var."],[35,40,"Bu dersin Claude istemi için yorumlara SEMİNER yaz."]];
+  const ALTYAZI = [[0, 1.76, "Satışı ikiye katladı,"], [1.76, 3.03, "kasası boşaldı."], [5.6, 6.96, "Hasan Usta'nın fırınına"], [6.96, 8.64, "bir kafe zinciri geldi:"], [8.64, 9.99, "her ay bin ekmek."], [10.16, 11.99, "Ödeme altmış gün sonra."], [12, 13.84, "Ama un, kira ve maaş"], [13.84, 15.04, "bu ay peşin."], [15.04, 17.28, "Defterde otuz bin lira kâr var,"], [17.28, 19.16, "kasada eksi yetmiş bin."], [19.16, 20.44, "Kâr kâğıtta olur,"], [20.44, 22.67, "fatura kasadaki parayla ödenir."], [22.72, 23.67, "Sen olsan?"], [23.68, 25.56, "Bu ay kime vadeli sattın?"], [25.56, 27.68, "Tahsilat tarihi ödeme tarihinden"], [27.68, 29.63, "sonraysa, açık var."], [29.68, 31.04, "Bu dersin Claude istemi"], [31.04, 33.35, "için yorumlara SEMİNER yaz."]];  // ses.json (eleven_v4) kelime zamanları
 
   // ---- SAHNE YAZIMI BURADA: fişteki zaman tablosu ile bire bir (b-senaryo.md) ----
   // Her sahne: { ad, bas, son, ciz(t, adim) }. t mutlak zaman (adım anı), adim = floor(t*12). Saf: yalnız t/adim'e bağlı.
@@ -166,7 +169,7 @@
     const adim = Math.floor(t * FPS + 1e-6);
     if (adim === son) return;           // aynı adım: aynı görüntü (saf, birikim yok)
     son = adim;
-    const ts = adim / FPS;
+    const tg = adim / FPS, ts = sahneZamani(tg);
     gurultu.forEach((g, i) => g.setAttribute("href", `gurultu-${(adim + i) % 3}.jpg`));
     for (const s of SAHNELER) {
       const el = $(`s-${s.ad}`), gor = ts >= s.bas && ts < s.son;
@@ -177,14 +180,14 @@
     $("s-ident").style.visibility = idGor ? "visible" : "hidden";
     if (idGor) ident.kare(Math.max(0, ts - IDENT_BAS), adim);
     Ident.perde($("s-ident"), $("perde"), Y.ilerle(ts, IDENT_BAS - PERDE, PERDE));
-    $("altyazi").textContent = Y.altyazi(ALTYAZI, ts);
+    $("altyazi").textContent = Y.altyazi(ALTYAZI, tg);
     $("altyazi").style.visibility = $("altyazi").textContent ? "visible" : "hidden";
   }
 
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
   const sur = { t: 0 };
-  tl.to(sur, { t: SURE, duration: SURE, ease: "none", onUpdate: () => kare(sur.t) }, 0);
+  tl.to(sur, { t: GERCEK, duration: GERCEK, ease: "none", onUpdate: () => kare(sur.t) }, 0);
   window.__timelines["main"] = tl;
   window.__kare = kare;
   kare(0);
