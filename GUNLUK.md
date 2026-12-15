@@ -1,6 +1,7 @@
 # Günlük
 
 ## Bekleyen
+- Karar (16 Ara sabah): F1 finans-01-nakit 16 Ara 12:00 zamanlansın mı (kuru koşu temiz, `--saat "2026-12-16 12:00" --onay finans-01-nakit.mp4`); 18:00 UGC V1 Pınar için açıklama yazılacak + onay; 21:00 "farklı" slotu için hazır video yok, kaynak seçilecek.
 - sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render hızı 6fd17af ile ~2 dk/5,6 sn'ye indi, hatta bağlama işi sürüyor; (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
 - 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta 14 konu onaylı (`docs/isler/19-sirket-okulu/KONU-HAVUZU.md`).
 - 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
