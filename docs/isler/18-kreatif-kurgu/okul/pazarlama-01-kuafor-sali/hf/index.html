@@ -28,7 +28,7 @@
   </defs>
 </svg>
 
-<div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="32.7" data-width="1080" data-height="1920">
   <div class="sahne" id="s-kanca" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
     <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-kanca" style="position:absolute;left:0;top:0"></svg>
     <div class="yazi baslik" id="k1" style="left:120px;width:768px;text-align:center;top:300px;font-size:144px;color:var(--sinif);--golge:var(--riso-sari);">SALI GÜNÜ</div>
@@ -75,7 +75,8 @@
 <script>
 (() => {
   const K = window.Kontur, Y = window.KareY;
-  const FPS = 12, SURE = 37.5;
+  const FPS = 12, SURE = 37.5;            // SURE: sahne zamanı (1,0x ses.json)
+  const HIZ = 1.15, GERCEK = 32.7;         // 15 Ara: ses 1,15x (atempo); gerçek süre = SURE / HIZ
   const $ = (id) => document.getElementById(id);
   const gurultu = [...document.querySelectorAll(".gurultu")];
   const ident = Ident.kur($("s-ident"), { sinif: "Pazarlama", ders: 1 });
@@ -287,7 +288,7 @@
     const adim = Math.floor(t * FPS + 1e-3);          // GSAP zamanı yuvarlar (t*12 = 0,999996): pay 1e-3 adım
     if (adim === son) return;
     son = adim;
-    const ts = adim / FPS;
+    const ts = Math.min(SURE, (adim / FPS) * HIZ);   // gerçek kare → sahne zamanı
     gurultu.forEach((g, i) => g.setAttribute("href", `gurultu-${(adim + i) % 3}.jpg`));
     for (const s of SAHNELER) {
       const el = $(`s-${s.ad}`), gor = ts >= s.bas && ts < s.son;
@@ -305,7 +306,7 @@
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
   const sur = { t: 0 };
-  tl.to(sur, { t: SURE, duration: SURE, ease: "none", onUpdate: () => kare(sur.t) }, 0);
+  tl.to(sur, { t: GERCEK, duration: GERCEK, ease: "none", onUpdate: () => kare(sur.t) }, 0);
   window.__timelines["main"] = tl;
   window.__kare = kare;
   kare(0);
