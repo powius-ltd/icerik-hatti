@@ -1,0 +1,423 @@
+{
+ "sesId": "NNn9dv8zq2kUo7d3JSGG",
+ "model": "eleven_multilingual_v2",
+ "karakter": 459,
+ "usd": 0.03672,
+ "bolumler": [
+  {
+   "bolum": "kanca",
+   "metin": "Selin'in koltukları neden salı günü bomboş?",
+   "bas": 0,
+   "son": 2.902
+  },
+  {
+   "bolum": "ident",
+   "metin": "Şirket Okulu, pazarlama sınıfı.",
+   "bas": 3.39,
+   "son": 5.642
+  },
+  {
+   "bolum": "giriş (\"bu benim\")",
+   "metin": "Senin dükkânında da böyle bir gün var, değil mi?",
+   "bas": 6.049,
+   "son": 8.8
+  },
+  {
+   "bolum": "ders-vaka",
+   "metin": "Selin önce indirim yaptı. Salıya yüzde yirmi. Gelen yine yok.",
+   "bas": 9.358,
+   "son": 14.536
+  },
+  {
+   "bolum": "ders-vaka",
+   "metin": "Sonra salıya bir isim verdi: anneler saati. Çocuklar okuldayken gel, çay benden.",
+   "bas": 15.093,
+   "son": 21.466
+  },
+  {
+   "bolum": "ders-ilke",
+   "metin": "İndirim kimseye gelmek için sebep vermez. Boş günü sebeple doldurursun.",
+   "bas": 21.908,
+   "son": 26.877
+  },
+  {
+   "bolum": "ders-cevir",
+   "metin": "Sen olsan? En boş günün hangisi? O güne bir isim ver, bir de sebep.",
+   "bas": 27.387,
+   "son": 32.705
+  },
+  {
+   "bolum": "cta",
+   "metin": "Bu dersin Claude istemi için yorumlara SEMİNER yaz.",
+   "bas": 33.146,
+   "son": 36.919
+  }
+ ],
+ "damgalar": [
+  {
+   "text": "Selin'in",
+   "start": 0,
+   "end": 0.453
+  },
+  {
+   "text": "koltukları",
+   "start": 0.511,
+   "end": 1.207
+  },
+  {
+   "text": "neden",
+   "start": 1.3,
+   "end": 1.591
+  },
+  {
+   "text": "salı",
+   "start": 1.66,
+   "end": 1.927
+  },
+  {
+   "text": "günü",
+   "start": 1.974,
+   "end": 2.159
+  },
+  {
+   "text": "bomboş?",
+   "start": 2.194,
+   "end": 2.902
+  },
+  {
+   "text": "Şirket",
+   "start": 3.39,
+   "end": 3.785
+  },
+  {
+   "text": "Okulu,",
+   "start": 3.866,
+   "end": 4.319
+  },
+  {
+   "text": "pazarlama",
+   "start": 4.412,
+   "end": 5.004
+  },
+  {
+   "text": "sınıfı.",
+   "start": 5.05,
+   "end": 5.642
+  },
+  {
+   "text": "Senin",
+   "start": 6.049,
+   "end": 6.351
+  },
+  {
+   "text": "dükkânında",
+   "start": 6.385,
+   "end": 7.024
+  },
+  {
+   "text": "da",
+   "start": 7.059,
+   "end": 7.129
+  },
+  {
+   "text": "böyle",
+   "start": 7.187,
+   "end": 7.43
+  },
+  {
+   "text": "bir",
+   "start": 7.477,
+   "end": 7.57
+  },
+  {
+   "text": "gün",
+   "start": 7.593,
+   "end": 7.837
+  },
+  {
+   "text": "var,",
+   "start": 7.883,
+   "end": 8.22
+  },
+  {
+   "text": "değil",
+   "start": 8.301,
+   "end": 8.464
+  },
+  {
+   "text": "mi?",
+   "start": 8.487,
+   "end": 8.8
+  },
+  {
+   "text": "Selin",
+   "start": 9.358,
+   "end": 9.66
+  },
+  {
+   "text": "önce",
+   "start": 9.752,
+   "end": 10.008
+  },
+  {
+   "text": "indirim",
+   "start": 10.089,
+   "end": 10.414
+  },
+  {
+   "text": "yaptı.",
+   "start": 10.495,
+   "end": 11.064
+  },
+  {
+   "text": "Salıya",
+   "start": 11.552,
+   "end": 11.947
+  },
+  {
+   "text": "yüzde",
+   "start": 12.016,
+   "end": 12.341
+  },
+  {
+   "text": "yirmi.",
+   "start": 12.388,
+   "end": 12.922
+  },
+  {
+   "text": "Gelen",
+   "start": 13.328,
+   "end": 13.665
+  },
+  {
+   "text": "yine",
+   "start": 13.851,
+   "end": 14.106
+  },
+  {
+   "text": "yok.",
+   "start": 14.164,
+   "end": 14.536
+  },
+  {
+   "text": "Sonra",
+   "start": 15.093,
+   "end": 15.395
+  },
+  {
+   "text": "salıya",
+   "start": 15.43,
+   "end": 15.708
+  },
+  {
+   "text": "bir",
+   "start": 15.766,
+   "end": 15.859
+  },
+  {
+   "text": "isim",
+   "start": 15.894,
+   "end": 16.173
+  },
+  {
+   "text": "verdi:",
+   "start": 16.242,
+   "end": 16.834
+  },
+  {
+   "text": "anneler",
+   "start": 17.322,
+   "end": 17.786
+  },
+  {
+   "text": "saati.",
+   "start": 17.867,
+   "end": 18.483
+  },
+  {
+   "text": "Çocuklar",
+   "start": 18.959,
+   "end": 19.388
+  },
+  {
+   "text": "okuldayken",
+   "start": 19.435,
+   "end": 20.062
+  },
+  {
+   "text": "gel,",
+   "start": 20.12,
+   "end": 20.468
+  },
+  {
+   "text": "çay",
+   "start": 20.584,
+   "end": 20.805
+  },
+  {
+   "text": "benden.",
+   "start": 20.863,
+   "end": 21.466
+  },
+  {
+   "text": "İndirim",
+   "start": 21.908,
+   "end": 22.279
+  },
+  {
+   "text": "kimseye",
+   "start": 22.326,
+   "end": 22.697
+  },
+  {
+   "text": "gelmek",
+   "start": 22.743,
+   "end": 23.115
+  },
+  {
+   "text": "için",
+   "start": 23.161,
+   "end": 23.359
+  },
+  {
+   "text": "sebep",
+   "start": 23.417,
+   "end": 23.742
+  },
+  {
+   "text": "vermez.",
+   "start": 23.812,
+   "end": 24.613
+  },
+  {
+   "text": "Boş",
+   "start": 24.996,
+   "end": 25.228
+  },
+  {
+   "text": "günü",
+   "start": 25.274,
+   "end": 25.449
+  },
+  {
+   "text": "sebeple",
+   "start": 25.495,
+   "end": 25.89
+  },
+  {
+   "text": "doldurursun.",
+   "start": 25.948,
+   "end": 26.877
+  },
+  {
+   "text": "Sen",
+   "start": 27.387,
+   "end": 27.596
+  },
+  {
+   "text": "olsan?",
+   "start": 27.713,
+   "end": 28.223
+  },
+  {
+   "text": "En",
+   "start": 28.398,
+   "end": 28.537
+  },
+  {
+   "text": "boş",
+   "start": 28.583,
+   "end": 28.781
+  },
+  {
+   "text": "günün",
+   "start": 28.839,
+   "end": 29.083
+  },
+  {
+   "text": "hangisi?",
+   "start": 29.141,
+   "end": 29.93
+  },
+  {
+   "text": "O",
+   "start": 30.441,
+   "end": 30.534
+  },
+  {
+   "text": "güne",
+   "start": 30.603,
+   "end": 30.778
+  },
+  {
+   "text": "bir",
+   "start": 30.824,
+   "end": 30.917
+  },
+  {
+   "text": "isim",
+   "start": 30.952,
+   "end": 31.242
+  },
+  {
+   "text": "ver,",
+   "start": 31.312,
+   "end": 31.66
+  },
+  {
+   "text": "bir",
+   "start": 31.753,
+   "end": 31.869
+  },
+  {
+   "text": "de",
+   "start": 31.904,
+   "end": 32.008
+  },
+  {
+   "text": "sebep.",
+   "start": 32.066,
+   "end": 32.705
+  },
+  {
+   "text": "Bu",
+   "start": 33.146,
+   "end": 33.285
+  },
+  {
+   "text": "dersin",
+   "start": 33.343,
+   "end": 33.726
+  },
+  {
+   "text": "Claude",
+   "start": 33.808,
+   "end": 34.295
+  },
+  {
+   "text": "istemi",
+   "start": 34.377,
+   "end": 34.783
+  },
+  {
+   "text": "için",
+   "start": 34.818,
+   "end": 35.073
+  },
+  {
+   "text": "yorumlara",
+   "start": 35.131,
+   "end": 35.642
+  },
+  {
+   "text": "SEMİNER",
+   "start": 35.712,
+   "end": 36.199
+  },
+  {
+   "text": "yaz.",
+   "start": 36.269,
+   "end": 36.919
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+../../ortak/kare-yardimci.js

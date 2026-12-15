@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- Şirket Okulu bölüm iskeleti (sirket-okulu skill, referans/iskelet.html). bolum-kur.sh kopyalar; büyük harfli yer tutucular doldurulur (kontrol: grep -n '__[A-Z]').
+     Kurallar: bolumler/h-render.md (H1 saf kare, H2 IIFE + __timelines), d-gorsel.md (D3 renk yalnız belirteç), e-hareket.md (E1 12 fps). -->
+<html lang="tr" data-resolution="portrait" data-sinif="pazarlama">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Şirket Okulu · Pazarlama Sınıfı · Ders 1</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="kontur.js"></script>
+<script src="kare-yardimci.js"></script>
+<script src="ident.js"></script>
+<link rel="stylesheet" href="ortak/ortak.css"/>
+<link rel="stylesheet" href="kontur.css"/>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Hat kaynaması (E2): 3 önceden çizilmiş gürültü görseli adımda döner; feTurbulence yok. -->
+    <filter id="titrek" x="-5%" y="-5%" width="110%" height="110%" primitiveUnits="userSpaceOnUse">
+      <feImage class="gurultu" href="gurultu-0.jpg" x="-1080" y="-1920" width="3240" height="5760" preserveAspectRatio="none" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="titrek-yazi" x="-5%" y="-10%" width="110%" height="120%" primitiveUnits="userSpaceOnUse">
+      <feImage class="gurultu" href="gurultu-1.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="none" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="tram-mavi" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><circle cx="7" cy="7" r="3.4" class="m-mavi"/></pattern>
+    <pattern id="tram-pembe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><circle cx="6" cy="6" r="2.6" class="m-pembe"/></pattern>
+  </defs>
+</svg>
+
+<div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920">
+  <div class="sahne" id="s-kanca" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-kanca" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="k1" style="left:120px;width:768px;text-align:center;top:300px;font-size:144px;color:var(--sinif);--golge:var(--riso-sari);">SALI GÜNÜ</div>
+    <div class="yazi baslik" id="k2" style="left:120px;width:768px;text-align:center;top:470px;font-size:96px;">KOLTUKLAR BOŞ</div>
+  </div>
+  <div class="sahne" id="s-giris" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-giris" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="g1" style="left:120px;width:768px;text-align:center;top:296px;font-size:104px;">SENİN DE</div>
+    <div class="yazi baslik" id="g2" style="left:120px;width:768px;text-align:center;top:410px;font-size:104px;">BÖYLE GÜNÜN</div>
+    <div class="yazi baslik" id="g3" style="left:120px;width:768px;text-align:center;top:524px;font-size:104px;color:var(--sinif);--golge:var(--riso-sari);">VAR MI?</div>
+  </div>
+  <div class="sahne" id="s-vaka1" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-vaka1" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="v1" style="left:120px;width:768px;text-align:center;top:300px;font-size:86px;">SALI %20 İNDİRİM</div>
+    <div class="yazi baslik" id="v2" style="left:120px;width:768px;text-align:center;top:420px;font-size:130px;color:var(--sinif);--golge:var(--riso-sari);">0 RANDEVU</div>
+  </div>
+  <div class="sahne" id="s-vaka2" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-vaka2" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="w1" style="left:120px;width:768px;text-align:center;top:300px;font-size:120px;">SALI =</div>
+    <div class="yazi baslik" id="w2" style="left:120px;width:768px;text-align:center;top:440px;font-size:100px;color:var(--sinif);--golge:var(--riso-sari);">ANNELER SAATİ</div>
+  </div>
+  <div class="sahne" id="s-ilke" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-ilke" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="i1" style="left:120px;width:768px;text-align:center;top:300px;font-size:100px;">İNDİRİM DEĞİL,</div>
+    <div class="yazi baslik" id="i2" style="left:120px;width:768px;text-align:center;top:430px;font-size:190px;color:var(--sinif);--golge:var(--riso-sari);">SEBEP</div>
+  </div>
+  <div class="sahne" id="s-cevir" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-cevir" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="c1" style="left:120px;width:768px;text-align:center;top:300px;font-size:94px;">EN BOŞ GÜNÜNE</div>
+    <div class="yazi baslik" id="c2" style="left:120px;width:768px;text-align:center;top:430px;font-size:170px;color:var(--sinif);--golge:var(--riso-sari);">İSİM VER</div>
+  </div>
+  <div class="sahne" id="s-cta" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="sv-cta" style="position:absolute;left:0;top:0"></svg>
+    <div class="yazi baslik" id="t1" style="left:120px;width:768px;text-align:center;top:290px;font-size:88px;">CLAUDE İSTEMİ</div>
+    <div class="yazi baslik" id="t2" style="left:120px;width:768px;text-align:center;top:396px;font-size:88px;color:var(--sinif);--golge:var(--riso-sari);">YORUMA YAZ:</div>
+    <div class="yazi baslik" id="t3" style="left:120px;width:768px;text-align:center;top:532px;font-size:140px;">SEMİNER</div>
+  </div>
+  <div class="sahne" id="s-ident" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></div>
+  <svg viewBox="0 0 1080 1920" width="1080" height="1920" id="perde" style="position:absolute;left:0;top:0" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></svg>
+  <div class="altyazi" id="altyazi" data-layout-allow-overlap data-layout-allow-occlusion></div>
+  <div class="grenli"></div>
+</div>
+
+<script>
+(() => {
+  const K = window.Kontur, Y = window.KareY;
+  const FPS = 12, SURE = 37.5;
+  const $ = (id) => document.getElementById(id);
+  const gurultu = [...document.querySelectorAll(".gurultu")];
+  const ident = Ident.kur($("s-ident"), { sinif: "Pazarlama", ders: 1 });
+
+  // Altyazı (F3, B9): ses.json kelime zamanlarından, ≤2 satır; "Claude" gösterim yazımı.
+  const ALTYAZI = [
+    [0.00, 1.66, "Selin'in koltukları neden"],
+    [1.66, 3.15, "salı günü bomboş?"],
+    [3.39, 4.74, "Şirket Okulu, pazarlama sınıfı."],
+    [6.05, 8.30, "Senin dükkânında da böyle bir gün var,"],
+    [8.30, 9.05, "değil mi?"],
+    [9.36, 11.31, "Selin önce indirim yaptı."],
+    [11.55, 13.17, "Salıya yüzde yirmi."],
+    [13.33, 14.79, "Gelen yine yok."],
+    [15.09, 17.08, "Sonra salıya bir isim verdi:"],
+    [17.32, 18.73, "anneler saati."],
+    [18.96, 20.58, "Çocuklar okuldayken gel,"],
+    [20.58, 21.72, "çay benden."],
+    [21.91, 23.16, "İndirim kimseye gelmek"],
+    [23.16, 24.86, "için sebep vermez."],
+    [25.00, 27.13, "Boş günü sebeple doldurursun."],
+    [27.39, 28.40, "Sen olsan?"],
+    [28.40, 30.18, "En boş günün hangisi?"],
+    [30.44, 31.75, "O güne bir isim ver,"],
+    [31.75, 32.95, "bir de sebep."],
+    [33.15, 34.82, "Bu dersin Claude istemi"],
+    [34.82, 37.17, "için yorumlara SEMİNER yaz."]
+  ];
+
+  // ---- Yardımcılar (parça değil): ölçek, katman, yazım ----
+  const olcek = (x, y, s, i) => `<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">${i}</g>`;   // (x,y) noktası sabit kalır
+  const selinAt = (x, ayak, s, o) => olcek(x, ayak, s, K.selin(x, ayak - 418, o));
+  const koltukAt = (x, ayak, s, o) => olcek(x, ayak, s, K.koltuk(x, ayak - 248, o));
+  const yaz = (d, h) => { if (d.__h !== h) { d.innerHTML = h; d.__h = h; } };
+  const katman = (ad, adlar) => {
+    const svg = $(`sv-${ad}`); svg.innerHTML = adlar.map((a) => `<g data-k="${a}"></g>`).join("");
+    return Object.fromEntries(adlar.map((a) => [a, svg.querySelector(`[data-k="${a}"]`)]));
+  };
+
+  // ---- Yeni parça 1: afis (vitrin kâğıdı; yazı parametre, buruşma pozu) ----
+  const afis = (x, y, { satir = ["%20"], s = 1, rot = 0, buruk = 0, w = 330, h = 170, boyut = 100 } = {}) => {
+    const hw = w / 2, hh = h / 2;
+    const N = [[-hw, -hh], [0, -hh], [hw, -hh], [hw, 0], [hw, hh], [0, hh], [-hw, hh], [-hw, 0]];
+    const yol = buruk <= 0 ? `<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" rx="8"/>`
+      : `<path d="M${N.map(([px, py], i) => { const k = 1 - 0.6 * buruk * (0.55 + 0.9 * Y.sozde(i + 3)); return `${(px * k).toFixed(1)},${(py * k).toFixed(1)}`; }).join(" L")}Z"/>`;
+    const yazi = buruk < 0.35 ? satir.map((l, i) => `<text x="0" y="${((i - (satir.length - 1) / 2) * boyut * 0.95 + boyut * 0.34).toFixed(1)}" text-anchor="middle" style="font:800 ${boyut}px var(--font-baslik);fill:var(--riso-kontur)" transform="scale(${(1 - buruk).toFixed(2)})">${l}</text>`).join("") : "";
+    const kat = buruk > 0 ? `<path d="M-30,-20 l40,30 M20,-40 l-20,60 M50,0 l-60,20" class="hat-ince"/>` : "";
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})">${K.ciz([["sari", yol]])}${yazi}${kat}${buruk <= 0 ? K.ciz([["pembe", `<rect x="-34" y="${-hh - 16}" width="68" height="30" rx="6" transform="rotate(-4)"/>`]]) : ""}</g>`;
+  };
+  // ---- Yeni parça 2: saat (duvar saati; ibreler adıma bağlı) ----
+  const saat = (x, y, { r = 62, sn = 0, dk = 0 } = {}) => {
+    const u = (a, L) => `${(Math.sin(a * Math.PI / 180) * L).toFixed(1)},${(-Math.cos(a * Math.PI / 180) * L).toFixed(1)}`;
+    const isaret = Array.from({ length: 12 }, (_, i) => `M${u(i * 30, r * 0.8)} L${u(i * 30, r * 0.92)}`).join(" ");
+    return `<g transform="translate(${x} ${y})">${K.ciz([["sari", `<circle r="${r + 10}"/>`], ["kagit", `<circle r="${r}"/>`]])}<path d="${isaret}" class="hat-ince" style="stroke-width:5"/>
+      <path d="M0,0 L${u(dk, r * 0.5)}" class="hat" style="stroke-width:9"/><path d="M0,0 L${u(sn, r * 0.78)}" class="hat-ince" style="stroke-width:6"/>${K.ciz([["kontur", `<circle r="7"/>`]])}</g>`;
+  };
+
+  const ZEMIN = `<rect width="1080" height="1920" class="zemin"/><rect x="0" y="640" width="1080" height="420" class="tram-mavi" opacity=".5"/>
+    <rect x="0" y="1060" width="1080" height="860" class="m-sari"/><rect x="0" y="1060" width="1080" height="860" class="tram-pembe" opacity=".35"/>
+    <path d="M-10,1060 L1090,1060" class="hat" filter="url(#titrek)"/>`;
+  const VITRIN = `<rect x="320" y="700" width="590" height="340" class="tram-mavi" opacity=".4"/><rect x="320" y="700" width="590" height="340" class="hat" filter="url(#titrek)"/>`;
+  const KX = [420, 615, 810];                       // vitrindeki koltuk x'leri (ayak y 1030, ölçek .38)
+  // Saat tıklaması: yarım saniyede bir 30° sıçrar (outBack); son: hızlı akış için ayrı
+  const tikSn = (t) => { const k = Math.floor(t * 2); return (k - 1 + Y.geri(Y.ilerle(t, k / 2, 0.16))) * 30; };
+  const damga = Y.damga, vurgu = Y.vurgu, ilerle = Y.ilerle, geri = Y.geri;
+
+  // ---- 1) KANCA 0–3.69: üç boş koltuk, duvar saati tıklıyor, Selin tezgâha çene dayamış ----
+  let kk;
+  function kanca(t, adim) {
+    if (!kk) {
+      kk = katman("kanca", ["arka", "ayna", "koltuk", "saat", "selin", "tezgah"]);
+      kk.arka.innerHTML = ZEMIN;
+      kk.ayna.innerHTML = [300, 500, 700].map((x) => olcek(x, 745, 0.55, K.ayna(x, 745, 0))).join("");
+      kk.par = [...kk.ayna.querySelectorAll(".ayna-parilti")];
+      kk.tezgah.innerHTML = K.ciz([["pembe", `<rect x="800" y="880" width="300" height="190" rx="16"/>`]]);
+    }
+    kk.par.forEach((p) => p.setAttribute("transform", `translate(${((adim * 7) % 30) - 15} 0)`));
+    yaz(kk.koltuk, [300, 500, 700].map((x, i) => koltukAt(x, 1040, 0.6, { oy: Math.sin(Math.PI * ilerle(t, 2.2 + i * 0.15, 0.35)) * 40 })).join(""));
+    yaz(kk.saat, saat(150, 760, { sn: tikSn(t), dk: 200 + t * 3 }));
+    yaz(kk.selin, selinAt(930, 1040, 0.6, { rot: -6 + Math.sin(adim * 0.35) * 1.5, bas: 14 + Math.sin(adim * 0.3) * 2, esne: 0 }));
+    vurgu($("k2"), t, 0.51, "rotate(-1.5deg)");
+    vurgu($("k1"), t, 1.66, "rotate(-3deg)", 0.25, 1.22);
+  }
+
+  // ---- 3) GİRİŞ 5.69–9.06: kamera Selin'e yaklaşır, Selin seyirciye bakar ----
+  let gk;
+  function giris(t, adim) {
+    if (!gk) {
+      gk = katman("giris", ["arka", "selin"]);
+      gk.arka.innerHTML = ZEMIN + [190, 890].map((x) => olcek(x, 800, 0.7, K.ayna(x, 800, 0))).join("");
+    }
+    const z = geri(ilerle(t, 5.69, 1.2));
+    const konus = t > 6.35 && t < 8.3 ? 0.35 + 0.5 * Math.abs(Math.sin(adim * 1.3)) : (t >= 8.3 && t < 8.8 ? 0.6 : 0);
+    yaz(gk.selin, selinAt(540, 1050, 0.5 + 0.16 * z, { rot: -6 * (1 - ilerle(t, 6.4, 0.5)) + Math.sin(adim * 0.35), bas: t > 8.3 ? 10 : Math.sin(adim * 0.3) * 3, esne: konus }));
+    damga($("g1"), t, 6.05, "rotate(-2deg)", 0.22, 1.9);
+    damga($("g2"), t, 6.9, "rotate(1.5deg)", 0.22, 1.9);
+    damga($("g3"), t, 8.15, "rotate(-3deg)", 0.22, 2.2);
+  }
+
+  // ---- 4) DERS-VAKA 9.06–14.81: indirim kâğıdı yapışır, koltuklar boş, saat döner ----
+  let v1;
+  function vaka1(t, adim) {
+    if (!v1) {
+      v1 = katman("vaka1", ["arka", "koltuk", "afis", "saat", "selin"]);
+      v1.arka.innerHTML = ZEMIN + VITRIN;
+      v1.koltuk.innerHTML = KX.map((x) => koltukAt(x, 1030, 0.38, {})).join("");
+    }
+    const q = geri(ilerle(t, 11.55, 0.45));
+    yaz(v1.afis, t < 11.55 ? "" : afis(250 + 365 * q, 900 - 110 * q, { s: 1 + 0.7 * (1 - q), rot: -25 * (1 - q), boyut: 100 }));
+    const hizli = t >= 13.33;
+    yaz(v1.saat, saat(990, 800, { r: 52, sn: hizli ? (adim * 37) % 360 : tikSn(t), dk: 200 + t * 3 + (hizli ? (t - 13.33) * 240 : 0) }));
+    yaz(v1.selin, selinAt(140, 1050, 0.5, { rot: -4 + Math.sin(adim * 0.35) * 1.5, bas: 8 + Math.sin(adim * 0.3) * 2, esne: t > 13.33 ? 0.5 : 0 }));
+    damga($("v1"), t, 9.36, "rotate(-2deg)", 0.22, 1.9);
+    damga($("v2"), t, 13.33, "rotate(2deg)", 0.22, 2.2);
+  }
+
+  // ---- 5) DERS-VAKA 14.81–21.69: afiş değişir "ANNELER SAATİ", çay buğusu, koltuklar dolar ----
+  let v2;
+  function vaka2(t, adim) {
+    if (!v2) {
+      v2 = katman("vaka2", ["arka", "koltuk", "musteri", "eski", "yeni", "fincan", "saat", "selin"]);
+      v2.arka.innerHTML = ZEMIN + VITRIN;
+      v2.koltuk.innerHTML = KX.map((x) => koltukAt(x, 1030, 0.38, {})).join("");
+    }
+    const yk = 1030 - 248, ten = ["sari", "kontur", "sari"];
+    yaz(v2.musteri, KX.map((x, i) => {
+      const p = geri(ilerle(t, 20.6 + i * 0.3, 0.3)); if (p <= 0) return "";
+      return olcek(x, 1030, 0.38, olcek(x, yk + 120, Math.max(p, 0.01), K.ciz([["ten", `<circle cx="${x}" cy="${yk - 40}" r="40"/>`],
+        ["kontur", `<path d="M${x - 44},${yk - 40} Q${x - 48},${yk - 96} ${x},${yk - 92} Q${x + 48},${yk - 96} ${x + 44},${yk - 40} Q${x + 30},${yk - 70} ${x},${yk - 68} Q${x - 30},${yk - 70} ${x - 44},${yk - 40}Z"/>`],
+        [ten[i], `<path d="M${x - 56},${yk + 10} Q${x},${yk - 14} ${x + 56},${yk + 10} L${x + 60},${yk + 110} L${x - 60},${yk + 110}Z"/>`]])));
+    }).join(""));
+    const bu = ilerle(t, 16.4, 0.5), dus = Math.max(0, t - 16.9);
+    yaz(v2.eski, t < 17.32 && 790 + dus * dus * 900 < 1300 ? afis(615, 790 + dus * dus * 900, { s: 0.95, rot: dus * 60, buruk: bu }) : "");
+    const yk2 = 1 + 0.7 * (1 - geri(ilerle(t, 17.32, 0.3)));
+    yaz(v2.yeni, t < 17.32 ? "" : afis(615, 795, { satir: ["ANNELER", "SAATİ"], s: yk2, rot: -3, boyut: 66, h: 180 }));
+    const cay = t >= 20.58, buh = [0, 1, 2].map((i) => { const dx = Math.sin(adim * 0.8 + i * 2) * 5; return `<path d="M${i * 20 - 20 + dx},-50 q12,-16 0,-32 q-12,-16 0,-32" class="hat-ince"/>`; }).join("");
+    yaz(v2.fincan, cay ? `<g transform="translate(255 1000)">${K.ciz([["pembe", `<ellipse cx="0" cy="12" rx="52" ry="12"/>`], ["kagit", `<path d="M-32,-40 L32,-40 L26,8 L-26,8Z"/>`]])}<path d="M32,-30 q26,4 0,28" class="hat-ince"/>${buh}</g>` : "");
+    yaz(v2.saat, saat(990, 800, { r: 52, sn: tikSn(t), dk: 200 + t * 3 }));
+    yaz(v2.selin, selinAt(140, 1050, 0.5, { rot: -4 + Math.sin(adim * 0.35) * 1.5 - (cay ? 4 : 0), bas: cay ? -6 : 4 + Math.sin(adim * 0.3) * 2, esne: t > 20.58 && t < 21.4 ? 0.6 : 0 }));
+    damga($("w1"), t, 15.43, "rotate(-2deg)", 0.22, 1.9);
+    damga($("w2"), t, 17.32, "rotate(2deg)", 0.22, 2.0);
+  }
+
+  // ---- 6) DERS-İLKE 21.69–27.13: "%20" kâğıdı buruşup düşer; sebep afişi ışınlarla oturur ----
+  let ik;
+  function ilke(t, adim) {
+    if (!ik) {
+      ik = katman("ilke", ["arka", "isin", "eski", "yeni"]);
+      ik.arka.innerHTML = `<rect width="1080" height="1920" class="zemin"/><rect x="0" y="640" width="1080" height="560" class="tram-mavi" opacity=".4"/>`;
+      ik.isin.innerHTML = `<g transform="translate(540 870)"><path class="m-sari" opacity=".9"/></g><rect x="0" y="640" width="1080" height="430" class="tram-pembe" opacity=".15"/>`;
+      ik.isinP = ik.isin.querySelector("path");
+    }
+    const p = geri(ilerle(t, 25.0, 0.4));
+    ik.isinP.setAttribute("d", p > 0 ? K.isinlar(14, 700 * Math.min(p, 1), adim * 0.03) : "");
+    const bu = ilerle(t, 22.4, 0.5), dus = Math.max(0, t - 23.3), y = 870 + dus * dus * 1500;
+    yaz(ik.eski, t < 25.0 && y < 1500 ? afis(540, y, { s: 1.25, rot: dus * 90, buruk: bu }) : "");
+    yaz(ik.yeni, t < 25.0 ? "" : afis(540, 870, { satir: ["ANNELER", "SAATİ"], s: 1.25 + 0.6 * (1 - p), rot: -3, boyut: 66, h: 180 }));
+    damga($("i1"), t, 21.91, "rotate(-2deg)", 0.22, 1.9);
+    damga($("i2"), t, 25.0, "rotate(2deg)", 0.25, 2.2);
+  }
+
+  // ---- 7) DERS-ÇEVİR 27.13–32.93: takvimde bir gün daire içine alınır, boş etiket asılır ----
+  let ck;
+  function cevir(t, adim) {
+    if (!ck) {
+      ck = katman("cevir", ["arka", "takvim", "daire", "etiket"]);
+      ck.arka.innerHTML = ZEMIN;
+      ck.takvim.innerHTML = K.ciz([["kagit", `<rect x="120" y="700" width="840" height="190" rx="14"/>`], ["pembe", `<rect x="120" y="700" width="840" height="46" rx="14"/>`]])
+        + [12, 13, 14, 15, 16, 17, 18].map((d, i) => `<text x="${180 + i * 120}" y="842" text-anchor="middle" style="font:800 68px var(--font-baslik);fill:var(--riso-kontur)">${d}</text>`).join("")
+        + `<path d="M${180},746 L${180},890 M${300},746 L${300},890 M${420},746 L${420},890 M${540},746 L${540},890 M${660},746 L${660},890 M${780},746 L${780},890 M${900},746 L${900},890" class="hat-ince" style="stroke-width:2" opacity=".35"/>`;
+    }
+    const pd = ilerle(t, 29.95, 0.5);
+    yaz(ck.daire, pd <= 0 ? "" : `<ellipse cx="420" cy="810" rx="68" ry="60" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 - pd * 100).toFixed(1)}" class="hat" style="stroke:var(--riso-pembe);stroke-width:12" filter="url(#titrek)" transform="rotate(-20 420 810)"/>`);
+    const u = ilerle(t, 30.95, 0.55), dy = (1 - Y.sek(u)) * -180, sal = t > 31.5 ? 6 * Math.sin((t - 31.5) * 9) * Math.exp(-(t - 31.5) * 1.1) : 0;
+    yaz(ck.etiket, t < 30.95 ? "" : `<g transform="translate(420 ${(884 + dy).toFixed(1)}) rotate(${sal.toFixed(1)})"><path d="M0,0 L0,40" class="hat-ince"/>${K.ciz([["sari", `<path d="M-80,40 L80,40 L80,150 L-80,150 Z"/>`]])}<path d="M-50,80 L50,80 M-50,115 L30,115" class="hat-ince" style="stroke-dasharray:10 8" opacity=".6"/>${K.ciz([["kagit", `<circle cx="0" cy="62" r="7"/>`]])}</g>`);
+    damga($("c1"), t, 28.4, "rotate(-2deg)", 0.22, 1.9);
+    damga($("c2"), t, 30.95, "rotate(2deg)", 0.25, 2.2);
+  }
+
+  // ---- 8) CTA 32.93–SURE: Selin, yorum balonu damga ----
+  let tk;
+  function cta(t, adim) {
+    if (!tk) {
+      tk = katman("cta", ["arka", "balon", "selin"]);
+      tk.arka.innerHTML = ZEMIN;
+    }
+    const p = geri(ilerle(t, 35.71, 0.3));
+    yaz(tk.balon, p <= 0 ? "" : `<g transform="translate(540 600) scale(${(1.6 - 0.6 * Math.min(p, 1)).toFixed(3)}) translate(-540 -600)">${K.ciz([["sinif", `<path d="M130,520 L890,520 Q950,520 950,580 L950,640 Q950,700 890,700 L640,700 L560,760 L560,700 L130,700 Q70,700 70,640 L70,580 Q70,520 130,520Z"/>`]])}</g>`);
+    yaz(tk.selin, selinAt(540, 1050, 0.6, { rot: -3 + Math.sin(adim * 0.35) * 2, bas: Math.sin(adim * 0.3) * 4, esne: t > 35.7 && t < 36.9 ? 0.3 + 0.5 * Math.abs(Math.sin(adim * 1.3)) : 0 }));
+    vurgu($("t1"), t, 33.81, "rotate(-2deg)", 0.25, 1.2);
+    damga($("t2"), t, 35.13, "rotate(1.5deg)", 0.22, 1.9);
+    damga($("t3"), t, 35.71, "rotate(-2deg)", 0.25, 2.0);
+  }
+
+  // Sahne sınırları söz aralarında (ses.json): kanca perdeyle, ident 3.69–5.69 (perde 3.39: ident sözü 3.39'da başlar, C1).
+  const SAHNELER = [
+    { ad: "kanca", bas: 0, son: 3.69, ciz: kanca },
+    { ad: "giris", bas: 5.69, son: 9.06, ciz: giris },
+    { ad: "vaka1", bas: 9.06, son: 14.81, ciz: vaka1 },
+    { ad: "vaka2", bas: 14.81, son: 21.69, ciz: vaka2 },
+    { ad: "ilke", bas: 21.69, son: 27.13, ciz: ilke },
+    { ad: "cevir", bas: 27.13, son: 32.93, ciz: cevir },
+    { ad: "cta", bas: 32.93, son: SURE + 1, ciz: cta },
+  ];
+  const IDENT_BAS = 3.69, PERDE = 0.3;
+
+  let son = -1;
+  function kare(t) {
+    const adim = Math.floor(t * FPS + 1e-3);          // GSAP zamanı yuvarlar (t*12 = 0,999996): pay 1e-3 adım
+    if (adim === son) return;
+    son = adim;
+    const ts = adim / FPS;
+    gurultu.forEach((g, i) => g.setAttribute("href", `gurultu-${(adim + i) % 3}.jpg`));
+    for (const s of SAHNELER) {
+      const el = $(`s-${s.ad}`), gor = ts >= s.bas && ts < s.son;
+      el.style.visibility = gor ? "visible" : "hidden";
+      if (gor) s.ciz(ts, adim);
+    }
+    const idGor = ts >= IDENT_BAS - PERDE && ts < IDENT_BAS + Ident.SURE;
+    $("s-ident").style.visibility = idGor ? "visible" : "hidden";
+    if (idGor) ident.kare(Math.max(0, ts - IDENT_BAS), adim);
+    Ident.perde($("s-ident"), $("perde"), Y.ilerle(ts, IDENT_BAS - PERDE, PERDE));
+    $("altyazi").textContent = Y.altyazi(ALTYAZI, ts);
+    $("altyazi").style.visibility = $("altyazi").textContent ? "visible" : "hidden";
+  }
+
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const sur = { t: 0 };
+  tl.to(sur, { t: SURE, duration: SURE, ease: "none", onUpdate: () => kare(sur.t) }, 0);
+  window.__timelines["main"] = tl;
+  window.__kare = kare;
+  kare(0);
+})();
+</script>
+</body>
+</html>
