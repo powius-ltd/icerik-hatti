@@ -51,7 +51,7 @@ Vaka iki türlü olabilir: "Ünlü" (bilinen bir şirket) ya da "Esnaf" (kurgu d
 ## İlk hafta önerisi (seçim toplantısına taslak)
 Pzt S1 + P1 · Sal P2 + F1 · Çar F2 + Y1 · Per Y4 + A1 · Cum S3 + P4 · Cmt F3 + A3 · Paz Y2 + S4
 
-## Takvim (15 Ara kararı: günde 1 ders, sınıflar dönüşümlü; günün diğer 2 içeriği UGC + farklı)
+## Takvim (15 Ara kararı: günde 1 ders, 12:00, sınıflar dönüşümlü; 18:00 UGC, 21:00 farklı)
 Yayında: P1 (15 Ara, pilot). F1 (finans-01-nakit) hazır: 16 Ara.
 | Gün | Ders |
 |---|---|
