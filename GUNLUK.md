@@ -22,6 +22,10 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-12-15
+- Şirket Okulu pilotu (pazarlama-01-kuafor-sali) dev-box-2'de üretildi: Derya (multilingual v2) + 1,15x atempo, 32,7 sn, −14,3 LUFS; render 1,73 sn/kare; Zernio 6b214bd23f201bd53fda1176, 15 Ara 18:00 zamanlandı · edc65fd 1b2cba9 62c2849
+- Eleven v4 hesapta açık; Claude okunuş denemesi (Claude/Klod/Kılaud) kullanıcıya "hâlâ hafif sıkıntılı" geldi: farm öncesi ses standardı kararı açık.
+
 ## 2026-12-11
 - PARK (11 Ara, yönetici: 3 proje etkin): bitti → Kontur render hızı 6fd17af, Claude→"Kılaud" b64ff8e, sirket-okulu skill 28e9518 (alt oturum boşta, arşivlenebilir). Kalan → render hattı yarım dal `iht-19-render-hat` 8791559 (adımlı mod + kare çoğaltma + yük kapısı yazıldı; verify ve 1/2/3 işçi ölçümü koşulmadı, agir işleri silindi); sonra G2 kuaför P1 fişi → G4 sahne → G5 pilot → G6 gece-okul.sh. Karar → anlatıcı sesi (3 aday, ElevenLabs maliyeti), konu toplantısı günü/saati, hangi 2 slot, hafta sonu yayın, ident 2,4 sn > 2,3 sn, zil sesi, eval maliyeti.
 - Telaffuz: Claude → "Kılaud" (CLAUDE.md → "Kılaud em di"), sözlük + reels-uret skill + ses-ayar testi
@@ -185,6 +189,9 @@
 
 ## Kararlar
 - 2026-12-11 | Claude seste "Kılaud" okunur | "Klad" yanlış duyuluyordu | kullanıcı
+- 2026-12-15 | Şirket Okulu anlatıcısı Derya (NNn9dv8zq2kUo7d3JSGG), hız 1,15x | kullanıcı "kadın sesi random", izleyince 1,15x istedi | oturum
+- 2026-12-15 | Kanca kaynağı kullanıcının anatomi belgesi (pazarlama_sistemi v2: tip/amaç/kanal/tetikleyici) | kullanıcı "anatomi bu" | oturum
+- 2026-12-15 | Ident cümlesi "Şirket Okulu, pazarlama sınıfı." (2 sn'ye sığsın) | ident penceresi | oturum
 - 2026-12-11 | Şirket Okulu ilk hafta 14 konu taslağı onaylandı; render hızının 3 adımı (hatta bağlama, paralel işçi denemesi, düşük yükte başlatma) yapılacak | kullanıcı "onun dışında okey" | kullanıcı
 - 2026-12-10 | Şirket Okulu üretimi: günde 2 ders + 1 farklı içerik (toplam 3), 30–40 sn, ayrı anlatıcı sesi (patron klonu değil), konular haftalık birlikte seçilir ve yayından önceki gece kuyruğa girer | seri kimliği + sürdürülebilir tempo | kullanıcı
 - 2026-12-10 | Şirket Okulu görsel stili Yön 2 Kontur (kalın titrek çizgi + riso, 12 fps kısıtlı animasyon); Makas yedek | kanca karesi akışta en çok durduruyor, mizahı taşıyor | kullanıcı
