@@ -190,6 +190,8 @@
 ## Kararlar
 - 2026-12-11 | Claude seste "Kılaud" okunur | "Klad" yanlış duyuluyordu | kullanıcı
 - 2026-12-15 | Şirket Okulu anlatıcısı Derya (NNn9dv8zq2kUo7d3JSGG), hız 1,15x | kullanıcı "kadın sesi random", izleyince 1,15x istedi | oturum
+- 2026-12-15 | Şirket Okulu: günde 2 ders, iki farklı sınıf, 12:00 + 19:00, 7 gün; takvim KONU-HAVUZU.md | farm hedefi | kullanıcı
+- 2026-12-15 | Şirket Okulu sesi eleven_v4 Derya (Claude → "Klod"), sonradan hızlandırma yok | v4 kendiliğinden canlı | kullanıcı
 - 2026-12-15 | Kanca kaynağı kullanıcının anatomi belgesi (pazarlama_sistemi v2: tip/amaç/kanal/tetikleyici) | kullanıcı "anatomi bu" | oturum
 - 2026-12-15 | Ident cümlesi "Şirket Okulu, pazarlama sınıfı." (2 sn'ye sığsın) | ident penceresi | oturum
 - 2026-12-11 | Şirket Okulu ilk hafta 14 konu taslağı onaylandı; render hızının 3 adımı (hatta bağlama, paralel işçi denemesi, düşük yükte başlatma) yapılacak | kullanıcı "onun dışında okey" | kullanıcı
