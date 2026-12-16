@@ -194,6 +194,7 @@
 
 ## Kararlar
 - 2026-12-16 | Claude sesli okunuşu "Kılaud" (Klod değil) | kullanıcı: "K-I-L-A-U-D gibi" | IHT sohbeti
+- 2026-12-16 | dev-box-2 yalnız AISCALE Insta stüdyosu: yayın hatları (Seri, UGC, Farklı, Animasyon) + Ar-Ge (GPU açık kaynak, Three.js); sohbetler "IHT · …" adlı | kullanıcı: "burayı sadece bu amaçla kullanacağız" | IHT · Yönetici
 - 2026-12-16 | Her yayın hattı ayrı alt sohbet (seri/UGC/farklı); IHT sohbeti yönetici, takvim ve GUNLUK burada | kullanıcı: "subchat'leri açalım, burayı yönetici olarak düzeltelim" | IHT sohbeti
 - 2026-12-15 | Yayın saatleri: 12:00 seri (Şirket Okulu), 18:00 UGC, 21:00 farklı; 15:00 ve 22:00 kullanılmaz; 29 Ara yeniden ölçülür | 74 gönderi: 12:00 medyan 1.128, 15:00 174, 22:00+ 230 (`docs/analitik/2026-12-15-saatler.md`) | kullanıcı, IHT sohbeti
 - 2026-12-15 | Günde 3 içerik: 1 seri (Şirket Okulu, günde 1 ders, sınıflar dönüşümlü) + 1 UGC + 1 farklı (animasyon vb.); "günde 2 ders" kararını ezer | kullanıcı: "günde 3 content, 1i seri 1 ugc biri de farklı" | kullanıcı, IHT sohbeti
