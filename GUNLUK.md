@@ -1,7 +1,7 @@
 # Günlük
 
 ## Bekleyen
-- Karar (16 Ara sabah): F1 finans-01-nakit 16 Ara 12:00 zamanlansın mı (kuru koşu temiz, `--saat "2026-12-16 12:00" --onay finans-01-nakit.mp4`); 18:00 UGC V1 Pınar için açıklama yazılacak + onay; 21:00 "farklı" slotu için hazır video yok, kaynak seçilecek.
+- Alt sohbetler (16 Ara): seri-hatti (12:00), ugc-hatti (18:00), farkli-hatti (21:00) kullanıcı mülakatında; 7 günlük stok hedefi. F1 ve hazır UGC'ler kullanıcı kararıyla rafta (F1 akışı kötü, UGC erken, eski Claude videoları telaffuz).
 - sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render hızı 6fd17af ile ~2 dk/5,6 sn'ye indi, hatta bağlama işi sürüyor; (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
 - 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta 14 konu onaylı (`docs/isler/19-sirket-okulu/KONU-HAVUZU.md`).
 - 18-kreatif-kurgu: ilk adım örnek teardown (`arayuz:ornek-alma`) + SPEC; 3 Ara'nın 3 videosu hâlâ izlenmeyi bekliyor (paylaşım onayı yok), yeni sunucuda `npm ci` gerekli.
@@ -22,6 +22,9 @@
 - rclone ortak client_id 2026'da kapanıyor: kendi Google client_id'si (~10 dk).
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
+
+## 2026-12-16
+- Dürüst cevap (hareketli koyu şablon, 39,5 sn, 591 kr ~0,18 $) 21:00'e zamanlandı · Zernio 6b22827afb2d3c0a9863e1fa; kullanıcı "güzel olmuş, ses okey". Rakip Chrome taraması `docs/arastirma/2026-12-16-rakip-ig-chrome.md` (Jordan Lee @jordanlee__, Liam Ottley; Iman Gadzhi IG'de durmuş).
 
 ## 2026-12-15
 - Şirket Okulu pilotu (pazarlama-01-kuafor-sali) dev-box-2'de üretildi: Derya (multilingual v2) + 1,15x atempo, 32,7 sn, −14,3 LUFS; render 1,73 sn/kare; kullanıcı isteğiyle 18:00 zamanlaması silinip hemen yayınlandı: https://www.instagram.com/reel/Dg-PGDNIYKI/ · Zernio 6b214d7fcb8d2947a4b6a98c · edc65fd 1b2cba9 62c2849
@@ -189,6 +192,8 @@
 - Önce Sat Reels'i (eski animasyonlu sürüm) Zernio ile @aiscale_app'te yayında (12:07, kapak 1 sn): https://www.instagram.com/reel/DfJzA4BAifE/ · Zernio 6ae5af76fd91af9436d2f21a. ManyChat SEMİNER kuralı bu gönderide denenmedi.
 
 ## Kararlar
+- 2026-12-16 | Claude sesli okunuşu "Kılaud" (Klod değil) | kullanıcı: "K-I-L-A-U-D gibi" | IHT sohbeti
+- 2026-12-16 | Her yayın hattı ayrı alt sohbet (seri/UGC/farklı); IHT sohbeti yönetici, takvim ve GUNLUK burada | kullanıcı: "subchat'leri açalım, burayı yönetici olarak düzeltelim" | IHT sohbeti
 - 2026-12-15 | Yayın saatleri: 12:00 seri (Şirket Okulu), 18:00 UGC, 21:00 farklı; 15:00 ve 22:00 kullanılmaz; 29 Ara yeniden ölçülür | 74 gönderi: 12:00 medyan 1.128, 15:00 174, 22:00+ 230 (`docs/analitik/2026-12-15-saatler.md`) | kullanıcı, IHT sohbeti
 - 2026-12-15 | Günde 3 içerik: 1 seri (Şirket Okulu, günde 1 ders, sınıflar dönüşümlü) + 1 UGC + 1 farklı (animasyon vb.); "günde 2 ders" kararını ezer | kullanıcı: "günde 3 content, 1i seri 1 ugc biri de farklı" | kullanıcı, IHT sohbeti
 - 2026-12-15 | AISCALE UGC videoları organik hesaba (@aiscale_app) girer; 15 Kas "UGC organiğe atılmaz" kararını kaldırır | kullanıcı: "Evet, organiğe girsin" | kullanıcı, IHT sohbeti
