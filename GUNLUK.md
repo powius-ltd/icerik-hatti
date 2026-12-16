@@ -24,7 +24,7 @@
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
 ## 2026-12-16
-- Dürüst cevap (hareketli koyu şablon, 39,5 sn, 591 kr ~0,18 $) 21:00'e zamanlandı · Zernio 6b22827afb2d3c0a9863e1fa; kullanıcı "güzel olmuş, ses okey". Rakip Chrome taraması `docs/arastirma/2026-12-16-rakip-ig-chrome.md` (Jordan Lee @jordanlee__, Liam Ottley; Iman Gadzhi IG'de durmuş).
+- Dürüst cevap (hareketli koyu şablon, 39,5 sn, 591 kr ~0,18 $) kullanıcı "direkt gir" ile 21:00 zamanlaması iptal, hemen yayında: https://www.instagram.com/reel/DhAo2U8JAbV/ · Zernio 6b22882b740377d9f0a97b61; kullanıcı "güzel olmuş, ses okey". Rakip Chrome taraması `docs/arastirma/2026-12-16-rakip-ig-chrome.md` (Jordan Lee @jordanlee__, Liam Ottley; Iman Gadzhi IG'de durmuş).
 
 ## 2026-12-15
 - Şirket Okulu pilotu (pazarlama-01-kuafor-sali) dev-box-2'de üretildi: Derya (multilingual v2) + 1,15x atempo, 32,7 sn, −14,3 LUFS; render 1,73 sn/kare; kullanıcı isteğiyle 18:00 zamanlaması silinip hemen yayınlandı: https://www.instagram.com/reel/Dg-PGDNIYKI/ · Zernio 6b214d7fcb8d2947a4b6a98c · edc65fd 1b2cba9 62c2849
