@@ -1,6 +1,7 @@
 # Günlük
 
 ## Bekleyen
+- Pazarlamadan brif (17 Ara): @aiscale_app için her videoya 6 kabul ölçütü (kopyala-kullan, ilk kare sonuç, "kaydet + takip et" kapanışı, seri numarası, özgünlük, ≤5 hashtag) + haftalık ölçüm `/home/dev/projeler/pazarlama/musteriler/aiscale/03-instagram.md`; seri/UGC/farklı hat fişlerinde uygulanacak (karar burada).
 - Alt sohbetler (16 Ara): seri-hatti (12:00), ugc-hatti (18:00), farkli-hatti (21:00) kullanıcı mülakatında; 7 günlük stok hedefi. F1 ve hazır UGC'ler kullanıcı kararıyla rafta (F1 akışı kötü, UGC erken, eski Claude videoları telaffuz).
 - sirket-okulu skill: Karar: (1) ident anlatısı ~2,4 sn > ident penceresi 2,3 sn: cümle mi kısalsın, `Ident.SURE` mi uzasın; (2) Kontur bölümüne ses bağlayan hat adımı yok (`uret` şablon sayfası üretir) + zil ses dosyası yok; (3) render hızı 6fd17af ile ~2 dk/5,6 sn'ye indi, hatta bağlama işi sürüyor; (4) eval vakaları koşulmadı (maliyet onayı). Kaynak: `/home/dev/beyin/kaynaklar/sirket-okulu/06-karne-sirket-okulu.md`.
 - 19-sirket-okulu: Karar: anlatıcı sesi (3 aday dinlenecek), haftalık konu toplantısı günü/saati, hangi 2 slot Şirket Okulu, hafta sonu yayın var mı. İlk hafta 14 konu onaylı (`docs/isler/19-sirket-okulu/KONU-HAVUZU.md`).
