@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: onaylandi
 # 17 Ara 18:00, kopyala-kullan (yönetici 17 Ara: "konuyu sen seç"). Analitik: keşfe çıkan tür hazır istem + ekranda sonuç. Ocak zam dönemine denk. Rakam/iddia yok; istem bizim. CTA SEMİNER.
 sahneler:

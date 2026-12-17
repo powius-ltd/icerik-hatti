@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: onaylandi
 # 21:00 "farklı" hattı, TL maliyet ve getiri hesabı (kullanıcı 16 Ara: "Evet, TL maliyet"; 17 Ara 21:00). Dayanak: TR rakip raporu aday 10.
 # Olgu: App Store TR, Claude Pro aylık ₺999,99 (apps.apple.com/tr/app/claude/id6473753684, son sürüm 14 Ara 2026, 16 Ara okundu). Web fiyatı 20 $ + vergi; TL karşılığı doğrulanamadığı için videoda yalnız App Store fiyatı geçiyor ("telefondan alınca").
