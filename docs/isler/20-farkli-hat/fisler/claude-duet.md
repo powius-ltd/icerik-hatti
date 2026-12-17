@@ -6,7 +6,7 @@ kaynak:
 hesap: varsayilan
 gorsel_yon: karma
 fis_onay: evet
-paylasim_onay: hayir
+paylasim_onay: evet
 durum: onaylandi
 # 17 Ara 21:00, haber-tepki (yönetici 17 Ara: "konuyu sen seç"). Olgu: https://claude.com/changelog/claude-duet-out-of-research-preview (10 Ara 2026, bekleme listesi kalktı) + https://support.claude.com/en/articles/17631495-get-started-with-claude-duet. Pro/Max/Ultra/Team, ek ücret yok; 153 ülke, Türkiye dahil (AB/İngiltere/İsviçre hariç); kullanım limitinden düşer; mail gönderme/ödeme öncesi onay ister, zamanlanmış rutinler her zaman sormaz. İkincil: letsdatascience.com, neoteo.com. Türkçe desteği doğrulanamadı → videoda iddia yok. Rakam yok.
 sahneler:
