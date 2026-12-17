@@ -24,6 +24,9 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-12-17
+- Claude Duet haber tepkisi (farklı hattı, 33,4 sn) kullanıcı "çıkalım direkt" ile ~11:40 yayında: https://www.instagram.com/reel/DhC5UkgsNYj/ · Zernio 6b23b0479ae780ddc039206f. TL maliyet ve zam duyurusu (18:00 kopyala-kullan) hazır, onay bekliyor.
+
 ## 2026-12-16
 - Dürüst cevap (hareketli koyu şablon, 39,5 sn, 591 kr ~0,18 $) kullanıcı "direkt gir" ile 21:00 zamanlaması iptal, hemen yayında: https://www.instagram.com/reel/DhAo2U8JAbV/ · Zernio 6b22882b740377d9f0a97b61; kullanıcı "güzel olmuş, ses okey". Rakip Chrome taraması `docs/arastirma/2026-12-16-rakip-ig-chrome.md` (Jordan Lee @jordanlee__, Liam Ottley; Iman Gadzhi IG'de durmuş).
 - Claude widget haber-tepki (farklı hattı, 40,6 sn): kullanıcı isteğiyle 21:00 beklenmeden ~20:30 yayında: https://www.instagram.com/reel/DhBIOTIhrCu/ · Zernio 6b22c8a57e6ea717b99d6ee5 (21:00 zamanlısı 6b22c83d… silindi, 404). Bugün 2 video; Zernio’da zamanlı kalmadı; 17 Ara 21:00 konusu açık.
