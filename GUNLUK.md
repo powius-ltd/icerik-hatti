@@ -24,6 +24,9 @@
 - ManyChat SEMİNER kuralı yeni gönderilerde DM atmıyor: gngr.gngr 2 Kas (Kalem) ve 3 Kas (Çok pahalı) "Seminer" yazdı, DM gitmedi. Kullanıcı panelden bakmalı.
 - 3 Kas videolarının analitiği 5 Kas'ta eşit yaşta yeniden alınacak; HyperFrames verisi Zernio'da henüz yoktu (202).
 
+## 2026-12-18
+- UGC Melek (Teamfluencer hazır kurgu, 38,9 sn, `arsiv/ugc-teamfluencer-videolar`) kullanıcı "en hazırı direkt çıkalım" ile 14:28'de yayında: https://www.instagram.com/reel/DhFpSyMurcF/ · Zernio 6b2518aa25c2f077ed81cd09. Hazır stok: Seri S1 fiyat-sus (19860cb), yıl karnesi + Quick Write (76c780a); ElevenLabs kotası bitti, ses Higgsfield hazır sesleri.
+
 ## 2026-12-17
 - Claude Duet haber tepkisi (farklı hattı, 33,4 sn) kullanıcı "çıkalım direkt" ile ~11:40 yayında: https://www.instagram.com/reel/DhC5UkgsNYj/ · Zernio 6b23b0479ae780ddc039206f. Zam duyurusu (kopyala-kullan) 18:00 · Zernio 6b23f5cbd705feb72fca1542; TL maliyet 21:00 · Zernio 6b23f5d44a40eeb2f67318a3 (kullanıcı "zamanlayalım").
 
