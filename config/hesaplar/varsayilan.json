@@ -99,6 +99,8 @@
       { "display": "OpenMontage", "spoken": "Opın Montaj" },
       { "display": "Claude", "spoken": "Kılaud" },
       { "display": "widget", "spoken": "vicet" },
+      { "display": "Quick", "spoken": "Kuik" },
+      { "display": "Write", "spoken": "Rayt" },
         { "display": "Code", "spoken": "Kod" },
       { "display": "GitHub", "spoken": "Githab" },
       { "display": "HyperFrames", "spoken": "Hayper Freymz" },
